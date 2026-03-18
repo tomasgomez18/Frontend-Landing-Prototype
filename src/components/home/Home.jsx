@@ -2,6 +2,7 @@ import React from 'react'
 import "./Home.css";
 import Hero from '../hero/Hero';
 import Projects from '../proyects/Projects';
+import Location from '../location/Location';
 
 export const Home = () => {
   return (
@@ -10,7 +11,7 @@ export const Home = () => {
         <Hero />
       </div>
       <div id="proyecto">
-      <Projects />
+        <Projects />
       </div>
       <div id="ubicacion">
         <Location />
