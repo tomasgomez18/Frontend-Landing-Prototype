@@ -23,10 +23,8 @@ const unidades = [
     detalle: "Unidad premium con suite principal y vestidor. Amplio living comedor."
   }
 ];
-
 export const Plans = () => {
   const [selected, setSelected] = useState(unidades[0]);
-
   return (
     <section id="planos" className="planos-section">
       <div className="planos-container">
@@ -35,8 +33,6 @@ export const Plans = () => {
           <span className="planos-tag">Arquitectura</span>
           <h2 className="planos-title">Plantas e <span>Inversión</span></h2>
         </div>
-
-        {/* Selector de Unidades */}
         <div className="planos-tabs">
           {unidades.map((u) => (
             <button 
@@ -48,8 +44,6 @@ export const Plans = () => {
             </button>
           ))}
         </div>
-
-        {/* Visualizador de Plano */}
         <div className="planos-viewer">
           <AnimatePresence mode="wait">
             <motion.div 
@@ -68,12 +62,9 @@ export const Plans = () => {
                   <span>Click para ampliar</span>
                 </div>
               </div>
-
-              {/* Lado Ficha Técnica (Glassmorphism) */}
               <div className="plano-specs">
                 <h3>{selected.tipo}</h3>
                 <p className="plano-desc">{selected.detalle}</p>
-                
                 <div className="specs-grid">
                   <div className="spec-item">
                     <Square size={20} />
@@ -97,7 +88,10 @@ export const Plans = () => {
                     </div>
                   </div>
                 </div>
-
+                <button className="btn-view-image">
+                  <Maximize2 size={18} />
+                  Ver Imagen del Plano
+                </button>
                 <button className="btn-brochure">
                   <FileText size={18} />
                   Descargar Brochure PDF
