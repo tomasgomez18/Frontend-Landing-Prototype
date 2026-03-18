@@ -67,12 +67,12 @@ export const Hero = ({
             />
           </div>
         )}
-        <video 
+        <video
           ref={videoRef}
           autoPlay={autoplayVideo}
-          muted 
-          loop 
-          playsInline 
+          muted
+          loop
+          playsInline
           poster="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070"
           onLoadedData={() => setIsVideoLoaded(true)}
           className={`hero-video ${isVideoLoaded ? 'loaded' : ''}`}
@@ -113,7 +113,7 @@ export const Hero = ({
         </div>
         {showInfoCard && (
           <div className="hero-info-card" aria-label="Estadísticas de la empresa">
-          <div className="info-item">
+            <div className="info-item">
               <div className="info-icon-wrapper">
                 <Award size={24} strokeWidth={1.5} />
               </div>
@@ -121,11 +121,11 @@ export const Hero = ({
                 <span className="info-val">
                   <AnimatedCounter prefix="+" end={15} delay={1200} />
                 </span>
-            <span className="info-lab">Años de Trayectoria</span>
-          </div>
+                <span className="info-lab">Años de Trayectoria</span>
+              </div>
             </div>
             <div className="info-sep" aria-hidden="true"></div>
-          <div className="info-item">
+            <div className="info-item">
               <div className="info-icon-wrapper">
                 <Building2 size={24} strokeWidth={1.5} />
               </div>
@@ -133,10 +133,10 @@ export const Hero = ({
                 <span className="info-val">
                   <AnimatedCounter end={320} delay={1200} />
                 </span>
-            <span className="info-lab">Departamentos Entregados</span>
+                <span className="info-lab">Departamentos Entregados</span>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
         )}
       </div>
       <div className="hero-scroll-line" aria-label="Indicador de scroll">

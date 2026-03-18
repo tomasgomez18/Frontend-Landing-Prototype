@@ -108,8 +108,8 @@
 .hero-main-title span {
   background: linear-gradient(135deg, #ffffff, #94a3b8, #ffffff);
   background-size: 200% 200%;
-  -webkit-background-clip: text; 
-  background-clip: text;        
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradientShift 5s ease-in-out infinite;
 }
