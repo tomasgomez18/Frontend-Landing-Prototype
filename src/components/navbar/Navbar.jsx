@@ -34,18 +34,18 @@ export const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  const scrollToSection = (sectionId) => {
+ const scrollToSection = (sectionId) => {
   if (window.lenis) {
     window.lenis.scrollTo(`#${sectionId}`, {
       offset: 0,
       duration: 1,    
       immediate: false,
     });
-      setIsMobileMenuOpen(false);
+    setIsMobileMenuOpen(false);
   } else {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  }
+};
   return (
     <>
       <nav className={`nav-desktop ${isScrolled ? 'nav-side' : 'nav-top'}`}>

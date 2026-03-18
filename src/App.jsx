@@ -23,7 +23,7 @@ useEffect(() => {
 }, [])
   return (
     <main>
-      <Navbar />
+      <Navbar />  
       <Home />
     </main>
   )
