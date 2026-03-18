@@ -1,13 +1,31 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import Lenis from '@studio-freight/lenis'
 import { Navbar } from './components/navbar/Navbar'
-import {Home} from './components/home/Home'
+import { Home } from './components/home/Home'
 
 export const App = () => {
+useEffect(() => {
+  const lenis = new Lenis({
+    duration: 1.0, 
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+  })
+  window.lenis = lenis; 
+  function raf(time) {
+    lenis.raf(time)
+    requestAnimationFrame(raf)
+  }
+  requestAnimationFrame(raf)
+  return () => {
+    lenis.destroy()
+    window.lenis = null;
+  }
+}, [])
   return (
-    <div>
-      <Navbar />
+    <main>
+      <Navbar />  
       <Home />
-    </div>
+    </main>
   )
 }
 

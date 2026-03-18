@@ -22,10 +22,10 @@ export const Navbar = () => {
         id: section.id,
         element: document.getElementById(section.id),
       }));
-      const currentSection = sectionElements.find(({ element }) => {
+      const currentSection = [...sectionElements].reverse().find(({ element }) => {
         if (element) {
           const rect = element.getBoundingClientRect();
-          return rect.top <= 250 && rect.bottom >= 250;
+          return rect.top <= window.innerHeight / 2 && rect.bottom >= 100;
         }
         return false;
       });
@@ -34,13 +34,18 @@ export const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setIsMobileMenuOpen(false);
-    }
-  };
+ const scrollToSection = (sectionId) => {
+  if (window.lenis) {
+    window.lenis.scrollTo(`#${sectionId}`, {
+      offset: 0,
+      duration: 1,    
+      immediate: false,
+    });
+    setIsMobileMenuOpen(false);
+  } else {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  }
+};
   return (
     <>
       <nav className={`nav-desktop ${isScrolled ? 'nav-side' : 'nav-top'}`}>
@@ -70,7 +75,6 @@ export const Navbar = () => {
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-        
         <div className={`nav-mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
           {sections.map((section) => {
             const Icon = section.icon;
