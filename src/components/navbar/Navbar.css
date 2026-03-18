@@ -28,6 +28,19 @@
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%);
+  animation: navRevealBottom 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+}
+@keyframes navRevealBottom {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(40px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    filter: blur(0);
+  }
 }
 .icon-wrapper {
   width: 45px;
@@ -37,17 +50,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.4); /* Fondo translúcido para fundirse con el nav */
+  background: rgba(255, 255, 255, 0.4); 
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #475569;
   position: relative;
   z-index: 2;
 }
 .nav-button.active .icon-wrapper {
-  background: #ffffff; /* Blanco sólido para resaltar el activo */
+  background: #ffffff; 
   color: #0f172a;
   border-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra sutil para despegarlo del fondo */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   transform: scale(1.1);
 }
 .nav-label {
@@ -88,6 +101,20 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  animation: navRevealTop 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
+@keyframes navRevealTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
 }
 .nav-mobile-header {
   display: flex;
@@ -123,7 +150,7 @@
 .mobile-button.active {
   background: #ffffff; 
   color: #0f172a;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Consistencia con la sombra en móviles */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 @media (min-width: 768px) {
   .nav-desktop { display: block; }
