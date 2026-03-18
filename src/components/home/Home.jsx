@@ -9,7 +9,12 @@ export const Home = () => {
       <div id="inicio">
         <Hero />
       </div>
+      <div id="proyecto">
       <Projects />
+      </div>
+      <div id="ubicacion">
+        <Location />
+      </div>
     </>
   )
 }
