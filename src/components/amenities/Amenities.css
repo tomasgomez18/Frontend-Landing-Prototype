@@ -1,0 +1,91 @@
+.amenities-section {
+  padding: 120px 0;
+  background-color: #0f172a; 
+}
+.amenities-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.amenities-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+.amenities-header .tag {
+  color: #94a3b8;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.amenities-header .title {
+  color: white;
+  font-size: 3rem;
+  margin-top: 10px;
+}
+.amenities-header .title span {
+  font-weight: 300;
+  color: #64748b;
+}
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.amenity-card {
+  height: 350px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.amenity-img-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.amenity-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+  filter: brightness(0.6);
+}
+.amenity-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  gap: 15px;
+  transition: all 0.4s ease;
+}
+.amenity-icon {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+}
+.amenity-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.8);
+}
+.amenity-card:hover .amenity-icon {
+  background: white;
+  color: #0f172a;
+  transform: translateY(-5px);
+}
+.amenity-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+@media (max-width: 900px) {
+  .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .amenities-grid { grid-template-columns: 1fr; }
+}
