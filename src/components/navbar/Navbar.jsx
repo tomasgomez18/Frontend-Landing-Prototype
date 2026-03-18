@@ -48,7 +48,7 @@ export const Navbar = () => {
 };
   return (
     <>
-      <nav className={`nav-desktop ${isScrolled ? 'nav-side' : 'nav-top'}`}>
+      <nav className="nav-desktop nav-bottom">
         <div className="nav-container">
           {sections.map((section) => {
             const Icon = section.icon;
