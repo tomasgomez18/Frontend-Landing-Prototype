@@ -1,9 +1,11 @@
 import React from 'react'
-import Hero from '../hero/Hero';
-import Projects from '../proyects/Projects';
-import Location from '../location/Location';
-import Plans from '../plans/Plans';
+import { Hero } from '../hero/Hero';
+import { Projects } from '../proyects/Projects';
+import { Location } from '../location/Location';
+import { Plans } from '../plans/Plans';
 import { Amenities } from '../amenities/Amenities';
+import { Gallery } from '../gallery/Gallery';
+import { Contact } from '../contact/Contact';
 
 export const Home = () => {
   return (
@@ -22,6 +24,12 @@ export const Home = () => {
       </div>
       <div id="planos">
         <Plans />
+      </div>
+      <div id="galeria">
+        <Gallery />
+      </div>
+      <div id="contacto">
+        <Contact />
       </div>
     </>
   )

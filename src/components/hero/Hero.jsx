@@ -46,10 +46,11 @@ export const Hero = ({
     }
   }, [autoplayVideo]);
   const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId)?.scrollIntoView({ 
-      behavior: 'smooth',
-      block: 'start'
-    });
+    if (window.lenis) {
+      window.lenis.scrollTo(`#${sectionId}`, { offset: 0, duration: 1 });
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
   return (
     <section 
@@ -104,7 +105,7 @@ export const Hero = ({
             </button>
             <button 
               className="btn-link"
-              onClick={() => scrollToSection('ubicaciones')}
+              onClick={() => scrollToSection('ubicacion')}
               aria-label="Ver ubicaciones"
             >
               Ver Ubicaciones
