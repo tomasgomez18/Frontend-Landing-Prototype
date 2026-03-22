@@ -1,47 +1,35 @@
 import React, { useState, useEffect } from "react";
-import {
-  Home,
-  Building2,
-  MapPin,
-  Sparkles,
-  LayoutGrid,
-  Image,
-  Mail,
-} from "lucide-react";
 import "./Navbar.css";
+import { sections } from "../../utils/navigation";
 
-const sections = [
-  { id: "inicio", label: "Inicio", icon: Home },
-  { id: "proyecto", label: "Proyecto", icon: Building2 },
-  { id: "ubicacion", label: "Ubicación", icon: MapPin },
-  { id: "amenidades", label: "Amenidades", icon: Sparkles },
-  { id: "planos", label: "Planos", icon: LayoutGrid },
-  { id: "galeria", label: "Galería", icon: Image },
-  { id: "contacto", label: "Contacto", icon: Mail },
-];
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 100);
-      const sectionElements = sections.map((section) => ({
-        id: section.id,
-        element: document.getElementById(section.id),
-      }));
-      const currentSection = [...sectionElements]
-        .reverse()
-        .find(({ element }) => {
-          if (element) {
-            const rect = element.getBoundingClientRect();
-            return rect.top <= window.innerHeight / 2 && rect.bottom >= 100;
-          }
-          return false;
-        });
-      if (currentSection) setActiveSection(currentSection.id);
     };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          // Detecta qué sección está pasando por el centro de la pantalla
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -40% 0px" },
+    );
+
+    sections.forEach((section) => {
+      const element = document.getElementById(section.id);
+      if (element) observer.observe(element);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
   }, []);
   const scrollToSection = (sectionId) => {
     if (window.lenis) {
@@ -68,9 +56,10 @@ export const Navbar = () => {
                 key={section.id}
                 onClick={() => scrollToSection(section.id)}
                 className={`nav-button ${isActive ? "active" : ""}`}
+                aria-label={section.label}
               >
                 <div className="icon-wrapper">
-                  <Icon size={20} strokeWidth={2} />
+                  <Icon size={20} strokeWidth={2} aria-hidden="true" />
                 </div>
                 <span className="nav-label">{section.label}</span>
               </button>
