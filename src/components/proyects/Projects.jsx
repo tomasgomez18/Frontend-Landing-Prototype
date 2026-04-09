@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import './Projects.css';
 import Plans from '../plans/Plans'; 
+import Location from '../location/Location'; 
+import CasasDelRio from '../../assets/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf';
+import DuplexLibertad from '../../assets/pdf/MOLCA-Duplex Libertad-brochure.pdf';
 
 const projectsData = [
   {
@@ -10,10 +13,18 @@ const projectsData = [
     status: "Entrega Inmediata",
     category: "Casas del Rio",
     image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000",
+    brochureUrl: CasasDelRio,
     planos: [
-      { id: 101, tipo: "1 Dormitorio Sky", sup: "54m²", ambientes: "2", baños: "1", img: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=1000", detalle: "Vista al frente, terminaciones premium." },
-      { id: 102, tipo: "2 Dormitorios Sky", sup: "85m²", ambientes: "3", baños: "2", img: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=1000", detalle: "Piso alto con balcón terraza." }
-    ]
+      { id: 101, tipo: "Unidad A", sup: "120m²", ambientes: "3", baños: "2", img: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=1000", detalle: "Casa con galería y asador." }
+    ],
+    mapData: {
+      embedUrl:"https://maps.app.goo.gl/XZmZg2dbMKSggiFF7",
+      points: [
+        { name: "Río San Lorenzo", time: "2 min", icon: "MapPin" },
+        { name: "Quebrada", time: "5 min", icon: "Car" },
+        { name: "Centro Salta", time: "15 min", icon: "Clock" }
+      ]
+    }
   },
   {
     id: 2,
@@ -22,31 +33,18 @@ const projectsData = [
     status: "Entrega Inmediata",
     category: "Duplex Libertad",
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1000",
+    brochureUrl: DuplexLibertad,
     planos: [
-      { id: 201, tipo: "Suite Luxury", sup: "120m²", ambientes: "4", baños: "3", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000", detalle: "Exclusividad total frente al parque." }
-    ]
-  },
-  {
-    id: 3,
-    name: "Residencias del Parque",
-    location: "Yerba Buena",
-    status: "Entrega Inmediata",
-    category: "comercial",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1000",
-    planos: [
-      { id: 201, tipo: "Suite Luxury", sup: "120m²", ambientes: "4", baños: "3", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000", detalle: "Exclusividad total frente al parque." }
-    ]
-  },
-  {
-    id: 4,
-    name: "Residencias del Parque",
-    location: "Yerba Buena",
-    status: "Entrega Inmediata",
-    category: "industrial",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1000",
-    planos: [
-      { id: 201, tipo: "Suite Luxury", sup: "120m²", ambientes: "4", baños: "3", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000", detalle: "Exclusividad total frente al parque." }
-    ]
+      { id: 201, tipo: "Duplex Tipo A", sup: "95m²", ambientes: "3", baños: "2", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000", detalle: "Dos plantas, cochera propia." }
+    ],
+    mapData: {
+      embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
+      points: [
+        { name: "Av. Principal", time: "1 min", icon: "MapPin" },
+        { name: "Colegio San Lorenzo", time: "4 min", icon: "Car" },
+        { name: "Centro Comercial", time: "3 min", icon: "Clock" }
+      ]
+    }
   }
 ];
 
@@ -59,10 +57,8 @@ export const Projects = () => {
     : projectsData.filter(p => p.category === filter);
 
   if (viewingProject) {
-    const isCasaDelRio = viewingProject.id === 1;
-    const isDuplex = viewingProject.id === 2;
     return (
-      <section className={`projects-section ${isCasaDelRio ? 'theme-casadelrio' : ''} ${isDuplex ? 'theme-duplex' : ''}`}>
+      <section className="projects-section">
         <div className="projects-container">
           <button 
             className="back-btn" 
@@ -71,10 +67,18 @@ export const Projects = () => {
           >
             ← Volver a Proyectos
           </button>
+          
           <Plans 
             data={viewingProject.planos} 
             projectName={viewingProject.name} 
+            brochureUrl={viewingProject.brochureUrl}
           />
+          {viewingProject.mapData && (
+            <Location 
+              customData={viewingProject.mapData} 
+              isProjectView={true} 
+            />
+          )}
         </div>
       </section>
     );
@@ -109,10 +113,7 @@ export const Projects = () => {
                 <div className="card-info">
                   <h3>{project.name}</h3>
                   <p>{project.location}</p>
-                  <button 
-                    className="card-btn" 
-                    onClick={() => setViewingProject(project)}
-                  >
+                  <button className="card-btn" onClick={() => setViewingProject(project)}>
                     Ver Detalles
                   </button>
                 </div>
