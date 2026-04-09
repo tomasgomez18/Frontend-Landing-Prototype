@@ -1,7 +1,8 @@
 .projects-section {
   padding: 100px 0;
-  background-color: #faf9f6; /* Color hueso claro */
+  background-color: #faf9f6; 
   min-height: 100vh;
+  transition: background-color 0.5s ease;
 }
 .projects-container {
   max-width: 1300px;
@@ -136,4 +137,92 @@
   .project-card {
     height: 400px;
   }
+}
+.theme-casadelrio {
+  background-color: #f2f3ec !important; 
+}
+.theme-casadelrio .back-btn {
+  color: #5B6327 !important;
+}
+.theme-casadelrio .planos-title,
+.theme-casadelrio h3 {
+  color: #5B6327 !important;
+}
+.theme-casadelrio .planos-title span {
+  color: #8b9454 !important; 
+}
+.theme-casadelrio .planos-tag {
+  color: #5B6327 !important;
+  background-color: #e5e7da !important;
+}
+.theme-casadelrio .tab-btn {
+  color: #5B6327 !important;
+}
+.theme-casadelrio .tab-btn.active {
+  background: #5B6327 !important;
+  color: white !important;
+  border-color: #5B6327 !important;
+}
+.theme-casadelrio .btn-brochure {
+  background: #5B6327 !important;
+  color: white !important;
+}
+.theme-casadelrio .spec-item svg {
+  color: #5B6327 !important;
+}
+.theme-casadelrio .spec-item span {
+  color: #8b9454 !important;
+}
+.theme-casadelrio .img-overlay {
+  background: rgba(91, 99, 39, 0.7) !important;
+}
+.theme-casadelrio .btn-brochure:hover {
+  background: #4a5120 !important; 
+}
+.theme-casadelrio .plano-img-wrapper {
+  box-shadow: 0 20px 40px rgba(91, 99, 39, 0.15) !important; 
+}
+.theme-duplex {
+  background-color: #f5f4f2 !important; 
+}
+.theme-duplex .back-btn {
+  color: #5C5955 !important;
+}
+.theme-duplex .planos-title,
+.theme-duplex h3 {
+  color: #5C5955 !important;
+}
+.theme-duplex .planos-title span {
+  color: #8c8985 !important; 
+}
+.theme-duplex .planos-tag {
+  color: #5C5955 !important;
+  background-color: #e5e4e2 !important;
+}
+.theme-duplex .tab-btn {
+  color: #5C5955 !important;
+}
+.theme-duplex .tab-btn.active {
+  background: #5C5955 !important;
+  color: white !important;
+  border-color: #5C5955 !important;
+}
+.theme-duplex .btn-brochure {
+  background: #5C5955 !important;
+  color: white !important;
+}
+.theme-duplex .spec-item svg {
+  color: #5C5955 !important;
+}
+.theme-duplex .spec-item span {
+  color: #8c8985 !important;
+}
+.theme-duplex .img-overlay {
+  background: rgba(92, 89, 85, 0.7) !important; 
+}
+.theme-duplex .btn-brochure:hover {
+  background: #4a4744 !important;
+}
+.theme-duplex .plano-img-wrapper {
+  box-shadow: 0 20px 40px rgba(92, 89, 85, 0.15) !important; 
 }
