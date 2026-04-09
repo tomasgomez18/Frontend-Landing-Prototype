@@ -7,7 +7,6 @@ const sections = [
   { id: 'proyecto', label: 'Proyecto', icon: Building2 },
   { id: 'ubicacion', label: 'Ubicación', icon: MapPin },
   { id: 'amenidades', label: 'Amenidades', icon: Sparkles },
-  { id: 'planos', label: 'Planos', icon: LayoutGrid },
   { id: 'galeria', label: 'Galería', icon: Image },
   { id: 'contacto', label: 'Contacto', icon: Mail },
 ];
