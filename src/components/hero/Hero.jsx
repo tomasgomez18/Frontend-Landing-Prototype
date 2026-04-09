@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Award, Building2 } from 'lucide-react';
+import { Award, Square, Building2 } from 'lucide-react';
 import './Hero.css';
 
 const AnimatedCounter = ({ end, duration = 2000, prefix = "", suffix = "", delay = 0 }) => {
@@ -52,6 +52,7 @@ export const Hero = ({
       document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+  
   return (
     <section 
       id="inicio" 
@@ -113,39 +114,49 @@ export const Hero = ({
           </div>
         </div>
         {showInfoCard && (
-          <div className="hero-info-card" aria-label="Estadísticas de la empresa">
+          <div className="hero-info-card" aria-label="Estadísticas de la empresa" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', alignItems: 'flex-start' }}>
             <div className="info-item">
               <div className="info-icon-wrapper">
                 <Award size={24} strokeWidth={1.5} />
               </div>
               <div className="info-text-wrapper">
                 <span className="info-val">
-                  <AnimatedCounter prefix="+" end={15} delay={1200} />
+                  <AnimatedCounter prefix="+ " end={20} delay={1200} />
                 </span>
                 <span className="info-lab">Años de Trayectoria</span>
               </div>
             </div>
-            <div className="info-sep" aria-hidden="true"></div>
             <div className="info-item">
               <div className="info-icon-wrapper">
                 <Building2 size={24} strokeWidth={1.5} />
               </div>
               <div className="info-text-wrapper">
                 <span className="info-val">
-                  <AnimatedCounter end={320} delay={1200} />
+                  <AnimatedCounter prefix="+ " end={250} delay={1200} />
                 </span>
-                <span className="info-lab">Departamentos Entregados</span>
+                <span className="info-lab">Proyectos entregados</span>
+              </div>
+            </div>
+            <div className="info-item">
+              <div className="info-icon-wrapper">
+                <Square size={24} strokeWidth={1.5} />
+              </div>
+              <div className="info-text-wrapper">
+                <span className="info-val">
+                  <AnimatedCounter prefix="+ " end={450000} delay={1200} />
+                </span>
+                <span className="info-lab">Metros cuadrados entregados</span>
               </div>
             </div>
           </div>
         )}
       </div>
       <div className="hero-scroll-line" aria-label="Indicador de scroll">
-        <span>Scroll</span>
+        <span>MOLCA DESAROLLADORA.</span>
         <div className="line"></div>
       </div>
     </section>
-  );
+  ); 
 };
 
 export default Hero;

@@ -14,7 +14,7 @@ export const Navbar = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          // Detecta qué sección está pasando por el centro de la pantalla
+          // Detecta qué sección está pasando por el centro de la pant
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
