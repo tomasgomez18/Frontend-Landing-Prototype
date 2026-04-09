@@ -5,7 +5,6 @@ import "./Navbar.css";
 const sections = [
   { id: 'inicio', label: 'Inicio', icon: Home },
   { id: 'proyecto', label: 'Proyecto', icon: Building2 },
-  { id: 'ubicacion', label: 'Ubicación', icon: MapPin },
   { id: 'amenidades', label: 'Amenidades', icon: Sparkles },
   { id: 'galeria', label: 'Galería', icon: Image },
   { id: 'contacto', label: 'Contacto', icon: Mail },
