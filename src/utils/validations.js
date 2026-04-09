@@ -1,21 +1,42 @@
+import { z } from "zod";
+
+export const contactSchema = z.object({
+  nombre: z
+    .string({ required_error: "El nombre es obligatorio" })
+    .trim()
+    .min(1, "El nombre es obligatorio")
+    .min(3, "El nombre debe tener al menos 3 caracteres"),
+  email: z
+    .string({ required_error: "El email es obligatorio" })
+    .trim()
+    .min(1, "El email es obligatorio")
+    .email("El formato de email no es válido"),
+  telefono: z
+    .string()
+    .trim()
+    .regex(/^\d*$/, "Solo se permiten números")
+    .optional()
+    .nullable(), 
+  mensaje: z
+    .string({ required_error: "Por favor, cuéntanos tu consulta" })
+    .trim()
+    .min(1, "Por favor, cuéntanos tu consulta"),
+});
+
+
 export const validateContactForm = (values) => {
-  let errors = {};
-  if (!values.nombre.trim()) {
-    errors.nombre = "El nombre es obligatorio";
-  } else if (values.nombre.length < 3) {
-    errors.nombre = "El nombre debe tener al menos 3 caracteres";
+  const result = contactSchema.safeParse(values);
+  const errors = {};
+
+  if (!result.success) {
+
+    result.error.issues.forEach((issue) => {
+      const field = issue.path[0];
+      if (!errors[field]) {
+        errors[field] = issue.message;
+      }
+    });
   }
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!values.email) {
-    errors.email = "El email es obligatorio";
-  } else if (!emailRegex.test(values.email)) {
-    errors.email = "El formato de email no es válido";
-  }
-  if (values.telefono && !/^\d+$/.test(values.telefono)) {
-    errors.telefono = "Solo se permiten números";
-  }
-  if (!values.mensaje.trim()) {
-    errors.mensaje = "Por favor, cuéntanos tu consulta";
-  }
+
   return errors;
 };

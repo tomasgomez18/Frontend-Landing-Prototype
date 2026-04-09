@@ -1,127 +1,128 @@
-import React, { useState } from 'react';
-import './Projects.css';
-import Plans from '../plans/Plans'; 
-
-const projectsData = [
-  {
-    id: 1,
-    name: "Casas del Rio",
-    location: "San Lorenzo, Salta",
-    status: "Entrega Inmediata",
-    category: "Casas del Rio",
-    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000",
-    planos: [
-      { id: 101, tipo: "1 Dormitorio Sky", sup: "54m²", ambientes: "2", baños: "1", img: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=1000", detalle: "Vista al frente, terminaciones premium." },
-      { id: 102, tipo: "2 Dormitorios Sky", sup: "85m²", ambientes: "3", baños: "2", img: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=1000", detalle: "Piso alto con balcón terraza." }
-    ]
-  },
-  {
-    id: 2,
-    name: "Duplex Libertad",
-    location: "San Lorenzo, Salta",
-    status: "Entrega Inmediata",
-    category: "Duplex Libertad",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1000",
-    planos: [
-      { id: 201, tipo: "Suite Luxury", sup: "120m²", ambientes: "4", baños: "3", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000", detalle: "Exclusividad total frente al parque." }
-    ]
-  },
-  {
-    id: 3,
-    name: "Residencias del Parque",
-    location: "Yerba Buena",
-    status: "Entrega Inmediata",
-    category: "comercial",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1000",
-    planos: [
-      { id: 201, tipo: "Suite Luxury", sup: "120m²", ambientes: "4", baños: "3", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000", detalle: "Exclusividad total frente al parque." }
-    ]
-  },
-  {
-    id: 4,
-    name: "Residencias del Parque",
-    location: "Yerba Buena",
-    status: "Entrega Inmediata",
-    category: "industrial",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1000",
-    planos: [
-      { id: 201, tipo: "Suite Luxury", sup: "120m²", ambientes: "4", baños: "3", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000", detalle: "Exclusividad total frente al parque." }
-    ]
-  }
-];
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
+import "./Projects.css";
+import { projectsData } from "../../utils/projects";
 
 export const Projects = () => {
-  const [filter, setFilter] = useState('todos');
-  const [viewingProject, setViewingProject] = useState(null); 
+  const [filter, setFilter] = useState("todos");
+  const filteredProjects =
+    filter === "todos"
+      ? projectsData
+      : projectsData.filter((p) => p.category === filter);
 
-  const filteredProjects = filter === 'todos' 
-    ? projectsData 
-    : projectsData.filter(p => p.category === filter);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  if (viewingProject) {
-    const isCasaDelRio = viewingProject.id === 1;
-    const isDuplex = viewingProject.id === 2;
-    return (
-      <section className={`projects-section ${isCasaDelRio ? 'theme-casadelrio' : ''} ${isDuplex ? 'theme-duplex' : ''}`}>
-        <div className="projects-container">
-          <button 
-            className="back-btn" 
-            onClick={() => setViewingProject(null)}
-            style={{ marginBottom: '2rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: 'inherit', fontWeight: 'bold' }}
-          >
-            ← Volver a Proyectos
-          </button>
-          <Plans 
-            data={viewingProject.planos} 
-            projectName={viewingProject.name} 
-          />
-        </div>
-      </section>
-    );
-  }
+  const openModal = (project) => {
+    setSelectedProject(project);
+    setIsModalOpen(true);
+  };
 
   return (
-    <section id="proyecto" className="projects-section">
-      <div className="projects-container">
-        <div className="projects-header">
-          <span className="subtitle">Portfolio</span>
-          <h2 className="title">Desarrollos que <span>marcan la diferencia</span></h2>
-          <div className="filter-group">
-            {['todos', 'Casas del Rio', 'Duplex Libertad', 'comercial', 'industrial'].map((cat) => (
-              <button 
-                key={cat}
-                className={`filter-btn ${filter === cat ? 'active' : ''}`}
-                onClick={() => setFilter(cat)}
-              >
-                {cat.charAt(0).toUpperCase() + cat.slice(1)}
-              </button>
-            ))}
+    <>
+      <section id="proyecto" className="projects-section">
+        <div className="projects-container">
+          <div className="projects-header">
+            <span className="subtitle">Portfolio</span>
+            <h2 className="title">
+              Desarrollos que <span>marcan la diferencia</span>
+            </h2>
+            <div className="filter-group">
+              {["todos", "residencial", "premium", "comercial"].map((cat) => (
+                <button
+                  key={cat}
+                  className={`filter-btn ${filter === cat ? "active" : ""}`}
+                  onClick={() => setFilter(cat)}
+                >
+                  {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="projects-grid">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project) => (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.4 }}
+                  className="project-card"
+                  onClick={() => openModal(project)}
+                >
+                  <div className="card-image">
+                    <img src={project.image} alt={project.name} />
+                    <div className="card-status">{project.status}</div>
+                  </div>
+                  <div className="card-overlay">
+                    <div className="card-info">
+                      <h3>{project.name}</h3>
+                      <p>{project.location}</p>
+                      <button className="card-btn">Ver Detalles</button>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
-        <div className="projects-grid" style={{ display: 'grid', gridTemplateColumns: filter === 'todos' ? 'repeat(4, 1fr)' : '1fr', gap: '1.5rem' }}>
-          {filteredProjects.map((project) => (
-            <div key={project.id} className="project-card">
-              <div className="card-image">
-                <img src={project.image} alt={project.name} />
-                <div className="card-status">{project.status}</div>
+      </section>
+
+      {/* Modal de Detalles del Proyecto */}
+      <AnimatePresence>
+        {isModalOpen && selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsModalOpen(false)}
+            className="project-modal-backdrop"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="project-modal-content"
+            >
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="project-modal-close"
+              >
+                <X size={24} />
+              </button>
+
+              <img
+                src={selectedProject.image}
+                alt={selectedProject.name}
+                className="project-modal-image"
+              />
+
+              <div className="project-modal-body">
+                <span className="project-modal-status">
+                  {selectedProject.status}
+                </span>
+                <h3 className="project-modal-title">{selectedProject.name}</h3>
+                <p className="project-modal-location">
+                  {selectedProject.location}
+                </p>
+                <p className="project-modal-desc">
+                  Este proyecto es un desarrollo{" "}
+                  <strong>{selectedProject.category}</strong> de categoría,
+                  destacando por su ubicación estratégica en{" "}
+                  {selectedProject.location}. Con su diseño moderno y altos
+                  estándares de construcción, brinda la mejor experiencia para
+                  sus usuarios y residentes.
+                </p>
               </div>
-              <div className="card-overlay">
-                <div className="card-info">
-                  <h3>{project.name}</h3>
-                  <p>{project.location}</p>
-                  <button 
-                    className="card-btn" 
-                    onClick={() => setViewingProject(project)}
-                  >
-                    Ver Detalles
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
