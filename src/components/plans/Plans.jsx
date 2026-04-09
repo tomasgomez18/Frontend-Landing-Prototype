@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Maximize2, FileText, BedDouble, Bath, Square } from 'lucide-react';
 import './Plans.css';
 
-export const Plans = ({ data, projectName }) => {
+export const Plans = ({ data, projectName, brochureUrl }) => {
   const [selected, setSelected] = useState(null);
   useEffect(() => {
     if (data && data.length > 0) {
@@ -61,9 +61,15 @@ export const Plans = ({ data, projectName }) => {
                   <div><span>Baños</span><p>{selected.baños}</p></div>
                 </div>
               </div>
-              <button className="btn-brochure">
-                <FileText size={18} /> Descargar Brochure
-              </button>
+              {brochureUrl ? (
+                <a href={brochureUrl} download target="_blank" rel="noopener noreferrer" className="btn-brochure" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
+                  <FileText size={18} /> Descargar Brochure
+                </a>
+              ) : (
+                <button className="btn-brochure" disabled style={{ opacity: 0.5, cursor: 'not-allowed' }}>
+                  <FileText size={18} /> Brochure no disponible
+                </button>
+              )}
             </div>
           </motion.div>
         </AnimatePresence>

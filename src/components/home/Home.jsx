@@ -15,9 +15,6 @@ export const Home = () => {
       <div id="proyecto">
         <Projects />
       </div>
-      <div id="ubicacion">
-        <Location />
-      </div>
       <div id="amenidades">
         <Amenities />
       </div>
