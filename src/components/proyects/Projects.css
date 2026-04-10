@@ -4,15 +4,18 @@
   min-height: 100vh;
   transition: background-color 0.5s ease;
 }
+
 .projects-container {
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 40px;
 }
+
 .projects-header {
   text-align: center;
   margin-bottom: 60px;
 }
+
 .projects-header .subtitle {
   text-transform: uppercase;
   letter-spacing: 3px;
@@ -20,16 +23,19 @@
   color: #64748b;
   font-weight: 700;
 }
+
 .projects-header .title {
   font-size: clamp(2rem, 4vw, 3.5rem);
   color: #0f172a;
   margin-top: 10px;
   letter-spacing: -2px;
 }
+
 .projects-header .title span {
   color: #94a3b8;
   font-weight: 400;
 }
+
 .filter-group {
   display: flex;
   justify-content: center;
@@ -37,6 +43,7 @@
   margin-top: 30px;
   flex-wrap: wrap;
 }
+
 .filter-btn {
   all: unset;
   padding: 8px 20px;
@@ -47,16 +54,19 @@
   cursor: pointer;
   transition: all 0.3s ease;
 }
+
 .filter-btn.active {
   background: #0f172a;
   color: white;
   border-color: #0f172a;
 }
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 30px;
 }
+
 .project-card {
   position: relative;
   height: 500px;
@@ -64,16 +74,19 @@
   overflow: hidden;
   cursor: pointer;
 }
+
 .card-image {
   width: 100%;
   height: 100%;
   transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1) !important;
 }
+
 .card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
 .card-status {
   position: absolute;
   top: 20px;
@@ -87,30 +100,35 @@
   color: #0f172a;
   z-index: 5;
 }
+
 .card-overlay {
   position: absolute;
   inset: 0;
- background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
   display: flex;
   align-items: flex-end;
   padding: 40px;
   opacity: 0;
   transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1) !important;
 }
+
 .card-info {
   transform: translateY(20px);
   transition: all 0.4s ease;
   color: white;
 }
+
 .card-info h3 {
   font-size: 1.8rem;
   margin-bottom: 5px;
 }
+
 .card-info p {
   font-size: 14px;
   color: #cbd5e1;
   margin-bottom: 20px;
 }
+
 .card-btn {
   all: unset;
   padding: 10px 20px;
@@ -121,108 +139,136 @@
   font-weight: 600;
   letter-spacing: 1px;
 }
+
 .project-card:hover .card-overlay {
   opacity: 1;
 }
+
 .project-card:hover .card-info {
   transform: translateY(0);
 }
+
 .project-card:hover .card-image {
   transform: scale(1.1);
 }
-@media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-  .project-card {
-    height: 400px;
-  }
+
+.projects-section-details {
+  padding: 60px 0;
+  min-height: 100vh;
+  transition: background-color 0.5s ease;
+}
+
+.back-btn {
+  all: unset;
+  margin-bottom: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: translateX(-5px);
 }
 .theme-casadelrio {
-  background-color: #f2f3ec !important; 
+  background-color: #f2f3ec !important;
 }
-.theme-casadelrio .back-btn {
-  color: #5B6327 !important;
-}
+
+.theme-casadelrio .back-btn,
 .theme-casadelrio .planos-title,
-.theme-casadelrio h3 {
-  color: #5B6327 !important;
+.theme-casadelrio .plano-specs h3,
+.theme-casadelrio .spec-item svg,
+.theme-casadelrio .point-icon svg,
+.theme-casadelrio .location-title {
+  color: #5D632B !important;
 }
-.theme-casadelrio .planos-title span {
-  color: #8b9454 !important; 
-}
-.theme-casadelrio .planos-tag {
-  color: #5B6327 !important;
+
+.theme-casadelrio .planos-tag,
+.theme-casadelrio .location-tag {
+  color: #5D632B !important;
   background-color: #e5e7da !important;
 }
-.theme-casadelrio .tab-btn {
-  color: #5B6327 !important;
-}
-.theme-casadelrio .tab-btn.active {
-  background: #5B6327 !important;
+
+.theme-casadelrio .tab-btn.active,
+.theme-casadelrio .btn-brochure,
+.theme-casadelrio .btn-google-maps {
+  background-color: #5D632B !important;
   color: white !important;
-  border-color: #5B6327 !important;
+  border-color: #5D632B !important;
 }
-.theme-casadelrio .btn-brochure {
-  background: #5B6327 !important;
-  color: white !important;
-}
-.theme-casadelrio .spec-item svg {
-  color: #5B6327 !important;
-}
-.theme-casadelrio .spec-item span {
-  color: #8b9454 !important;
-}
-.theme-casadelrio .img-overlay {
-  background: rgba(91, 99, 39, 0.7) !important;
-}
+
 .theme-casadelrio .btn-brochure:hover {
-  background: #4a5120 !important; 
+  background-color: #4A4F22 !important;
 }
-.theme-casadelrio .plano-img-wrapper {
-  box-shadow: 0 20px 40px rgba(91, 99, 39, 0.15) !important; 
-}
+
 .theme-duplex {
-  background-color: #f5f4f2 !important; 
+  background-color: #f5f4f2 !important;
 }
-.theme-duplex .back-btn {
-  color: #5C5955 !important;
-}
+
+.theme-duplex .back-btn,
 .theme-duplex .planos-title,
-.theme-duplex h3 {
+.theme-duplex .plano-specs h3,
+.theme-duplex .spec-item svg,
+.theme-duplex .point-icon svg,
+.theme-duplex .location-title {
   color: #5C5955 !important;
 }
-.theme-duplex .planos-title span {
-  color: #8c8985 !important; 
-}
-.theme-duplex .planos-tag {
+
+.theme-duplex .planos-tag,
+.theme-duplex .location-tag {
   color: #5C5955 !important;
   background-color: #e5e4e2 !important;
 }
-.theme-duplex .tab-btn {
-  color: #5C5955 !important;
-}
-.theme-duplex .tab-btn.active {
-  background: #5C5955 !important;
+
+.theme-duplex .tab-btn.active,
+.theme-duplex .btn-brochure,
+.theme-duplex .btn-google-maps {
+  background-color: #5C5955 !important;
   color: white !important;
   border-color: #5C5955 !important;
 }
-.theme-duplex .btn-brochure {
-  background: #5C5955 !important;
+.theme-mitre {
+  background-color: #f2efee !important;
+}
+
+.theme-mitre .back-btn,
+.theme-mitre .planos-title,
+.theme-mitre .plano-specs h3,
+.theme-mitre .spec-item svg,
+.theme-mitre .point-icon svg,
+.theme-mitre .location-title {
+  color: #5d4d4a !important;
+}
+
+.theme-mitre .planos-tag,
+.theme-mitre .location-tag {
+  color: #5d4d4a !important;
+  background-color: #e2dbda !important;
+}
+
+.theme-mitre .tab-btn.active,
+.theme-mitre .btn-brochure,
+.theme-mitre .btn-google-maps {
+  background-color: #5d4d4a !important;
   color: white !important;
+  border-color: #5d4d4a !important;
 }
-.theme-duplex .spec-item svg {
-  color: #5C5955 !important;
+
+.theme-mitre .btn-brochure:hover {
+  background-color: #463a38 !important;
 }
-.theme-duplex .spec-item span {
-  color: #8c8985 !important;
+
+.theme-mitre .img-overlay {
+  background: rgba(93, 77, 74, 0.7) !important;
 }
-.theme-duplex .img-overlay {
-  background: rgba(92, 89, 85, 0.7) !important; 
+
+.theme-mitre .planos-title span,
+.theme-mitre .spec-item span {
+  color: #7a6a67 !important;
 }
-.theme-duplex .btn-brochure:hover {
-  background: #4a4744 !important;
-}
-.theme-duplex .plano-img-wrapper {
-  box-shadow: 0 20px 40px rgba(92, 89, 85, 0.15) !important; 
+
+.theme-mitre .plano-img-wrapper {
+  box-shadow: 0 20px 40px rgba(93, 77, 74, 0.1) !important;
 }
