@@ -86,7 +86,7 @@ export const Hero = ({
       <div className="hero-container">
         <div className="hero-content-box">
           <div className="hero-badge">
-            <span className="hero-badge-text">Proyects</span>
+            <span className="hero-badge-text">Proyectos exclusivos</span>
           </div>
           <h1 className="hero-main-title">
             Arquitectura que <br />
