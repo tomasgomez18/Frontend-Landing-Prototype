@@ -13,6 +13,9 @@ export const Location = ({ customData, isProjectView = false }) => {
   const defaultMap = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.1022202952467!2d-65.20932822415174!3d-26.83669619014521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94225c0ec907106d%3A0x6331908d1324707!2sSan%20Miguel%20de%20Tucum%C3%A1n%2C%20Tucum%C3%A1n!5e0!3m2!1ses!2sar!4v1710000000000!5m2!1ses!2sar";
   const points = customData ? customData.points : defaultPoints;
   const mapUrl = customData ? customData.embedUrl : defaultMap;
+  const defaultLink = "https://www.google.com/maps/place/San+Miguel+de+Tucum%C3%A1n";
+  const mapLink = customData?.linkUrl || (customData ? mapUrl : defaultLink);
+
   const getIcon = (iconName) => {
     switch(iconName) {
       case 'MapPin': return <MapPin size={18}/>;
@@ -65,7 +68,7 @@ export const Location = ({ customData, isProjectView = false }) => {
           </motion.div>
           <motion.a 
             variants={itemVariants}
-            href={mapUrl.replace('/embed?', '/search?')} // Intento de link directo
+            href={mapLink} 
             target="_blank"
             className="btn-google-maps"
             style={{ 
