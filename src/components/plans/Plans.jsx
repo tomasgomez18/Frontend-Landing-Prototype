@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Maximize2, FileText, BedDouble, Bath, Square } from 'lucide-react';
+import { FileText, BedDouble, Bath, Square } from 'lucide-react';
 import './Plans.css';
 
 export const Plans = ({ data, projectName, brochureUrl }) => {
   const [selected, setSelected] = useState(null);
+
   useEffect(() => {
     if (data && data.length > 0) {
       setSelected(data[0]);
     }
   }, [data]);
-  if (!data || data.length === 0) {
-    return <p>No hay planos disponibles para este proyecto.</p>;
-  }
-  if (!selected) return null;
+
+  if (!data || data.length === 0 || !selected) return null;
+
   return (
     <div className="planos-content-wrapper">
       <div className="planos-header" style={{ textAlign: 'left', marginBottom: '2rem' }}>
@@ -32,6 +32,7 @@ export const Plans = ({ data, projectName, brochureUrl }) => {
           </button>
         ))}
       </div>
+
       <div className="planos-viewer">
         <AnimatePresence mode="wait">
           <motion.div 
@@ -39,11 +40,13 @@ export const Plans = ({ data, projectName, brochureUrl }) => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.4 }}
             className="planos-content"
           >
             <div className="plano-img-wrapper">
               <img src={selected.img} alt={selected.tipo} />
             </div>
+            
             <div className="plano-specs">
               <h3>{selected.tipo}</h3>
               <p className="plano-desc">{selected.detalle}</p>
@@ -54,19 +57,25 @@ export const Plans = ({ data, projectName, brochureUrl }) => {
                 </div>
                 <div className="spec-item">
                   <BedDouble size={20} />
-                  <div><span>Ambientes</span><p>{selected.ambientes}</p></div>
+                  <div><span>Dormitorios</span><p>{selected.dormitorios}</p></div>
                 </div>
                 <div className="spec-item">
                   <Bath size={20} />
                   <div><span>Baños</span><p>{selected.baños}</p></div>
                 </div>
               </div>
+              
               {brochureUrl ? (
-                <a href={brochureUrl} download target="_blank" rel="noopener noreferrer" className="btn-brochure" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
+                <a 
+                  href={brochureUrl} 
+                  download 
+                  className="btn-brochure" 
+                  style={{ textDecoration: 'none' }}
+                >
                   <FileText size={18} /> Descargar Brochure
                 </a>
               ) : (
-                <button className="btn-brochure" disabled style={{ opacity: 0.5, cursor: 'not-allowed' }}>
+                <button className="btn-brochure" disabled style={{ opacity: 0.5 }}>
                   <FileText size={18} /> Brochure no disponible
                 </button>
               )}
