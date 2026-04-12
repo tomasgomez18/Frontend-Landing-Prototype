@@ -1,29 +1,62 @@
-import React from 'react'
-import { Hero } from '../hero/Hero';
-import { Projects } from '../proyects/Projects';
-import { Location } from '../location/Location';
-import { Amenities } from '../amenities/Amenities';
-import { Gallery } from '../gallery/Gallery';
-import { Contact } from '../contact/Contact';
+import React, { useState, Suspense, lazy } from "react";
+import { Hero } from "../hero/Hero";
+import { Projects } from "../proyects/Projects";
 
-export const Home = () => {
+// Carga diferida (Lazy Loading) para los componentes que no se ven inicialmente
+const Gallery = lazy(() =>
+  import("../gallery/Gallery").then((module) => ({ default: module.Gallery })),
+);
+const Contact = lazy(() =>
+  import("../contact/Contact").then((module) => ({ default: module.Contact })),
+);
+const Footer = lazy(() =>
+  import("../hero/Footer").then((module) => ({ default: module.Footer })),
+);
+
+export const Home = ({ isViewingProject, setIsViewingProject }) => {
   return (
     <>
-      <div id="inicio">
-        <Hero />
-      </div>
+      {!isViewingProject && (
+        <div id="inicio">
+          <Hero />
+        </div>
+      )}
       <div id="proyecto">
-        <Projects />
+        <Projects onProjectView={setIsViewingProject} />
       </div>
-      <div id="amenidades">
+      {/* <div id="amenidades">
         <Amenities />
-      </div>
-      <div id="galeria" style={{ marginTop: '-80px', position: 'relative', zIndex: 2 }}>
-        <Gallery />
-      </div>
+      </div> */}
+      {!isViewingProject && (
+        <div
+          id="galeria"
+          style={{ marginTop: "-80px", position: "relative", zIndex: 2 }}
+        >
+          <Suspense
+            fallback={
+              <div
+                style={{ minHeight: "50vh", backgroundColor: "#faf9f6" }}
+              ></div>
+            }
+          >
+            <Gallery />
+          </Suspense>
+        </div>
+      )}
       <div id="contacto">
-        <Contact />
+        <Suspense
+          fallback={
+            <div
+              style={{ minHeight: "50vh", backgroundColor: "#0f172a" }}
+            ></div>
+          }
+        >
+          <Contact />
+        </Suspense>
       </div>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </>
-  )
-}
+  );
+};
