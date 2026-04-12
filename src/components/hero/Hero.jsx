@@ -106,6 +106,9 @@ export const Hero = ({
       </div>
       <div className="hero-container">
         <div className="hero-content-box">
+          <div className="hero-badge">
+            <span className="hero-badge-text">Proyectos exclusivos</span>
+          </div>
           <h1 className="hero-main-title">
             Arquitectura que <br />
             <span className="hero-gradient-text">trasciende</span> el tiempo.
