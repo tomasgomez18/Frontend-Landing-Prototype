@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Send } from "lucide-react";
 import "./Contact.css";
 import { validateContactForm } from "../../utils/validations";
 import { siteConfig } from "../../utils/config";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 export const Contact = () => {
   const [formValues, setFormValues] = useState({
@@ -17,7 +18,9 @@ export const Contact = () => {
     <section id="contacto" className="contact-section">
       <div className="contact-container">
         <div className="contact-header">
-          <span className="contact-tag">Contacto</span>
+          <div className="hero-badge" style={{ marginBottom: "20px" }}>
+            <span className="hero-badge-text">Contacto</span>
+          </div>
           <h2 className="contact-title">
             Iniciemos una <span>conversación</span>
           </h2>
@@ -58,6 +61,14 @@ export const Contact = () => {
                 <h4>Email de Consultas</h4>
                 <p>{siteConfig.contact.email}</p>
               </div>
+            </div>
+
+            <div className="contact-logo-wrapper">
+              <img
+                src="/img/molca1.png"
+                alt="Molca Desarrolladora"
+                className="contact-brand-logo"
+              />
             </div>
           </motion.div>
           <motion.div
@@ -144,6 +155,7 @@ export const Contact = () => {
                 )}
               </div>
               <button type="submit" className="submit-btn">
+                <span className="pulse-dot"></span>
                 Enviar Solicitud
                 <Send size={18} />
               </button>
@@ -151,6 +163,7 @@ export const Contact = () => {
           </motion.div>
         </div>
       </div>
+      <WhatsAppButton />
     </section>
   );
 };
