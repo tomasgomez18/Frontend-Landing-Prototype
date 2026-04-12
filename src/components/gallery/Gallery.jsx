@@ -1,70 +1,236 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Maximize } from 'lucide-react';
-import './Gallery.css';
+import React, { useState, useEffect, useRef } from "react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import "./Gallery.css";
+import { getImageUrl } from "../../utils/cloudinary";
 
-const images = [
-  { id: 1, url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Fachada Principal", size: "large" },
-  { id: 2, url: "https://images.unsplash.com/photo-1600210492493-0946911123ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Living y Comedor", size: "small" },
-  { id: 3, url: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Cocina Comedor", size: "small" },
-  { id: 4, url: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Dormitorio Suite", size: "wide" },
-  { id: 5, url: "https://images.unsplash.com/photo-1620626011761-996317b8d101?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Baño Principal", size: "small" },
-  { id: 6, url: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Terrazas y Vistas", size: "large" },
-  { id: 7, url: "https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Lobby y Recepción", size: "small" },
-  { id: 8, url: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Piscina Exterior", size: "small" },
-  { id: 9, url: "https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: "Espacios Comunes", size: "small" },
+// --- ARMA TU GALERÍA AQUÍ ---
+// Ahora las imágenes vienen optimizadas directamente desde Cloudinary
+// size puede ser: "large", "wide" o "small" para hacer el estilo revista.
+const galleryImages = [
+  {
+    id: 1,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011686/EM5_sbohsd.jpg",
+    ),
+    title: "Edificio Mitre",
+    size: "large",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011874/LOGO3_uxscee.png",
+    ),
+  },
+  {
+    id: 2,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011298/CR8_qagyii.webp",
+    ),
+    title: "Casas del Río",
+    size: "wide",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012173/LOGO4_cvwbtm.png",
+    ),
+  },
+  {
+    id: 3,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011484/DL5_lz0xql.png",
+    ),
+    title: "Duplex Libertad",
+    size: "small",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",
+    ),
+  },
+  {
+    id: 4,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012106/CR4_xiwqge.png",
+    ),
+    title: "Casas del Río",
+    size: "small",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012173/LOGO4_cvwbtm.png",
+    ),
+  },
+  // --- Agregamos más imágenes para que el carrusel tenga contenido ---
+  {
+    id: 5,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011553/EM2_insew0.png",
+    ),
+    title: "Edificio Mitre",
+    size: "large",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011874/LOGO3_uxscee.png",
+    ),
+  },
+  {
+    id: 6,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011707/EM6_xoi1rr.jpg",
+    ),
+    title: "Edificio Mitre",
+    size: "small",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011874/LOGO3_uxscee.png",
+    ),
+  },
+  {
+    id: 7,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011372/CR7_yg9gua.png",
+    ),
+    title: "Casas del Río",
+    size: "wide",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012173/LOGO4_cvwbtm.png",
+    ),
+  },
+  {
+    id: 8,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011455/DL2_v35as8.png",
+    ),
+    title: "Duplex Libertad",
+    size: "small",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",
+    ),
+  },
 ];
+
 export const Gallery = () => {
-  const [selectedImg, setSelectedImg] = useState(null);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const carouselRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const scrollCarousel = (direction) => {
+    if (carouselRef.current) {
+      // Desplaza un ancho completo de la vista de la galería
+      const scrollAmount = carouselRef.current.clientWidth;
+      carouselRef.current.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  // --- Efecto para el Auto-Scroll del Carrusel ---
+  useEffect(() => {
+    if (selectedImage || isHovered) return; // Pausar si el lightbox está abierto o el mouse está encima
+
+    const interval = setInterval(() => {
+      if (carouselRef.current) {
+        const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+        // Si llegó al final del carrusel, vuelve al principio. Si no, avanza.
+        if (scrollLeft + clientWidth >= scrollWidth - 10) {
+          carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          scrollCarousel(1);
+        }
+      }
+    }, 4000); // 4000 ms = 4 segundos (puedes cambiar este número a tu gusto)
+
+    return () => clearInterval(interval);
+  }, [selectedImage, isHovered]);
+
+  // Efecto para bloquear el scroll de la página cuando el modal está abierto
+  useEffect(() => {
+    if (selectedImage) {
+      document.body.style.overflow = "hidden";
+      document.body.classList.add("lightbox-active"); // Oculta el navbar
+      if (window.lenis) window.lenis.stop(); // Detiene el smooth scroll
+    } else {
+      document.body.style.overflow = "unset";
+      document.body.classList.remove("lightbox-active"); // Muestra el navbar
+      if (window.lenis) window.lenis.start(); // Reactiva el smooth scroll
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+      document.body.classList.remove("lightbox-active");
+      if (window.lenis) window.lenis.start(); // Seguro por si el componente se desmonta
+    };
+  }, [selectedImage]);
+
   return (
     <section id="galeria" className="gallery-section">
       <div className="gallery-container">
-        
         <div className="gallery-header">
-          <span className="gallery-tag">Visuales</span>
-          <h2 className="gallery-title">Galería <span>Exclusiva</span></h2>
+          <span className="gallery-tag">Galería Exclusiva</span>
+          <h2 className="gallery-title">
+            Descubre <span>Nuestros Espacios</span>
+          </h2>
         </div>
-        <div className="gallery-grid">
-          {images.map((img, index) => (
-            <motion.div 
-              key={img.id}
-              className={`gallery-item ${img.size}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true, margin: "50px" }}
-              onClick={() => setSelectedImg(img)}
-            >
-              <img src={img.url} alt={img.title} />
-              <div className="gallery-overlay">
-                <Maximize color="white" size={32} strokeWidth={1} />
-                <p>{img.title}</p>
+
+        <div
+          className="gallery-carousel-wrapper"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <button
+            className="carousel-nav-btn prev"
+            onClick={() => scrollCarousel(-1)}
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          <div className="gallery-grid" ref={carouselRef}>
+            {galleryImages.map((img) => (
+              <div
+                key={img.id}
+                className={`gallery-item ${img.size}`}
+                onClick={() => setSelectedImage(img)}
+              >
+                <img src={img.src} alt={img.title} loading="lazy" />
+                <div className="gallery-overlay">
+                  {img.logo && (
+                    <img
+                      src={img.logo}
+                      alt="Logo Proyecto"
+                      className="gallery-project-logo"
+                    />
+                  )}
+                  <p>{img.title}</p>
+                </div>
               </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
+
+          <button
+            className="carousel-nav-btn next"
+            onClick={() => scrollCarousel(1)}
+          >
+            <ChevronRight size={24} />
+          </button>
         </div>
-        <AnimatePresence>
-          {selectedImg && (
-            <motion.div 
-              className="lightbox"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.3 } }}
-              onClick={() => setSelectedImg(null)}
+
+        {/* Lightbox con Marca de Agua */}
+        {selectedImage && (
+          <div className="lightbox">
+            <button
+              className="close-btn"
+              onClick={() => setSelectedImage(null)}
             >
-              <button className="close-btn"><X size={40} /></button>
-              <motion.img 
-                src={selectedImg.url}
-                alt={selectedImg.title}
-                initial={{ scale: 0.8, y: 50, opacity: 0 }}
-                animate={{ scale: 1, y: 0, opacity: 1, transition: { type: "spring", damping: 25, stiffness: 300 } }}
-                exit={{ y: 50, opacity: 0 }}
-              />
-              <p className="lightbox-caption">{selectedImg.title}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <X size={24} />
+            </button>
+
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.title}
+              className="lightbox-main-img"
+            />
+            <p className="lightbox-caption">{selectedImage.title}</p>
+
+            {/* Marca de agua de la empresa Molca */}
+            <img
+              src="/img/molca1.png"
+              alt="Molca Desarrolladora"
+              className="lightbox-watermark"
+            />
+          </div>
+        )}
       </div>
     </section>
   );
 };
+
+export default Gallery;

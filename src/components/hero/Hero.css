@@ -71,6 +71,19 @@
 .hero-content-box {
   max-width: 700px;
 }
+.hero-top-logo-wrapper {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 10;
+}
+.hero-brand-logo {
+  max-width: 200px; /* Tamaño sutil y elegante */
+  height: auto;
+  opacity: 0.9;
+  filter: brightness(0) invert(1); /* Lo vuelve blanco puro para que resalte sobre el video */
+  animation: elegantReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
 .hero-badge {
   display: inline-block;
   padding: 8px 20px;
@@ -106,7 +119,7 @@
   animation: elegantReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
 }
 .hero-main-title span {
-  background: linear-gradient(135deg, #ffffff, #94a3b8, #ffffff);
+  background: linear-gradient(135deg, #ffffff, #3b6db4, #ffffff);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -202,6 +215,7 @@
   border-radius: 30px;
   flex-direction: column;
   gap: 25px;
+  align-items: flex-start;
   animation: elegantReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 1s both, float 6s ease-in-out infinite 2.2s;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
@@ -315,13 +329,15 @@
 @media (max-width: 768px) {
   .hero-container {
     padding: 0 20px;
-    text-align: center;
-    justify-content: center;
   }
   .hero-content-box {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+  }
+  .hero-top-logo-wrapper {
+    top: 20px;
+    left: 20px;
   }
   .hero-badge {
     font-size: 11px;
@@ -329,25 +345,31 @@
   }
   .hero-main-title {
     font-size: 2.2rem;
+    line-height: 1.15; /* Da respiro entre las líneas del título */
+    margin-bottom: 15px;
   }
   
   .hero-description {
-    font-size: 1rem;
+    font-size: 0.95rem; /* Un texto ligeramente más delicado */
+    line-height: 1.6;
+    max-width: 90%; /* Evita que el texto choque con los bordes del celular */
     margin-bottom: 30px;
   }
   .hero-btns-wrapper {
     flex-direction: column;
-    width: 100%;
-    gap: 15px;
+    width: auto;
+    gap: 20px;
+    align-items: flex-start;
   }
   .btn-main {
-    width: 100%;
+    width: auto; /* Quita el ancho exagerado */
+    min-width: 240px; /* Mantiene un tamaño elegante y proporcionado */
     text-align: center;
     padding: 14px 32px;
   }
   .btn-link {
-    justify-content: center;
-    width: 100%;
+    justify-content: flex-start;
+    width: auto;
   } 
   .hero-scroll-line {
     left: 20px;
@@ -356,7 +378,7 @@
 }
 @media (max-width: 480px) {
   .hero-main-title {
-    font-size: 1.8rem;
+    font-size: 2rem; /* Le devolvemos un poquito de presencia al título en pantallas muy chicas */
   }
   .hero-container {
     padding: 0 15px;

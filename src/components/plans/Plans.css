@@ -45,15 +45,42 @@
 
 .plano-img-wrapper {
   background: white;
-  padding: 30px;
+  position: relative;
   border-radius: 20px;
   box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+  overflow: hidden;
 }
 
 .plano-img-wrapper img {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* --- Indicadores del Carrusel --- */
+.carousel-indicators {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.carousel-dot {
+  width: 25px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  background: rgba(255, 255, 255, 0.95);
+  width: 40px;
 }
 
 .plano-specs h3 {
