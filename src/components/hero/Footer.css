@@ -1,0 +1,56 @@
+.footer-section {
+  background-color: #080c17; /* Un tono apenas más oscuro que la sección de contacto para hacer contraste */
+  padding: 50px 0 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05); /* Sutil línea separadora */
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-logo {
+  max-width: 130px;
+  height: auto;
+  opacity: 0.5; /* Lo hacemos sutil para no robar protagonismo */
+  filter: brightness(0) invert(1); /* Lo vuelve blanco puro */
+  transition: opacity 0.3s ease;
+}
+
+.footer-logo:hover {
+  opacity: 0.9; /* Se ilumina al pasar el mouse */
+}
+
+.footer-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px; /* Separación sutil entre el copyright y tu firma */
+}
+
+.footer-copyright {
+  color: #64748b;
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.footer-developer {
+  color: #475569; /* Un tono un poco más oscuro y sutil */
+  font-size: 0.75rem; /* Letra un poco más chica */
+  text-align: center;
+  margin: 0;
+}
+
+.footer-developer span {
+  color: #94a3b8; /* Destaca tu marca */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}

@@ -1,17 +1,25 @@
 .projects-section {
   padding: 100px 0;
-  background-color: #faf9f6; /* Color hueso claro */
+  background-color: #faf9f6; 
   min-height: 100vh;
+  transition: background-color 0.5s ease;
 }
+
+.projects-section.is-viewing-details {
+  padding: 60px 0;
+}
+
 .projects-container {
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 40px;
 }
+
 .projects-header {
   text-align: center;
   margin-bottom: 60px;
 }
+
 .projects-header .subtitle {
   text-transform: uppercase;
   letter-spacing: 3px;
@@ -19,194 +27,388 @@
   color: #64748b;
   font-weight: 700;
 }
+
 .projects-header .title {
   font-size: clamp(2rem, 4vw, 3.5rem);
   color: #0f172a;
   margin-top: 10px;
   letter-spacing: -2px;
 }
+
 .projects-header .title span {
   color: #94a3b8;
   font-weight: 400;
 }
-.filter-group {
+
+.projects-carousel-wrapper {
+  position: relative;
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 30px;
-  flex-wrap: wrap;
+  align-items: center;
 }
-.filter-btn {
-  all: unset;
-  padding: 8px 20px;
-  border: 1px solid #e2e8f0;
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-.filter-btn.active {
-  background: #0f172a;
-  color: white;
-  border-color: #0f172a;
-}
+
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  display: flex;
   gap: 30px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Oculta la barra en Firefox */
+  -ms-overflow-style: none; /* Oculta la barra en IE/Edge */
+  scroll-behavior: smooth;
+  padding-bottom: 20px; /* Evita que la sombra de las tarjetas se corte */
+  width: 100%;
 }
+
+.projects-grid::-webkit-scrollbar {
+  display: none; /* Oculta la barra en Chrome/Safari/Edge */
+}
+
 .project-card {
   position: relative;
+  flex: 0 0 auto;
+  width: 350px;
   height: 500px;
   border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
+  scroll-snap-align: center;
 }
+
+.carousel-nav-btn {
+  position: absolute;
+  z-index: 10;
+  background: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #0f172a;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.carousel-nav-btn:hover {
+  background: #0f172a;
+  color: white;
+}
+
+.carousel-nav-btn.prev {
+  left: -25px;
+}
+
+.carousel-nav-btn.next {
+  right: -25px;
+}
+
+/* --- Adaptación para celulares --- */
+@media (max-width: 768px) {
+  .carousel-nav-btn {
+    display: none; /* En celulares deslizan con el dedo de forma natural */
+  }
+  .project-card {
+    width: 80vw; /* La tarjeta ocupa el 85% para que asome la siguiente */
+  }
+}
+
 .card-image {
   width: 100%;
   height: 100%;
   transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1) !important;
 }
+
 .card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
 .card-status {
   position: absolute;
   top: 20px;
   right: 20px;
   padding: 6px 14px;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
+  background: rgba(117, 124, 117, 0.992); /* Fondo oscuro translúcido estilo "Glass" */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Borde sutil blanco */
   border-radius: 50px;
   font-size: 11px;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 500;
+  color: #ffffff; /* Texto blanco */
   z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
+
+/* Puntito verde parpadeante */
+.card-status::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #20f204; /* Verde esmeralda */
+  box-shadow: 0 0 8px #05f009;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
 .card-overlay {
   position: absolute;
   inset: 0;
- background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
   display: flex;
   align-items: flex-end;
   padding: 40px;
   opacity: 0;
   transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1) !important;
 }
+
 .card-info {
   transform: translateY(20px);
   transition: all 0.4s ease;
   color: white;
+  width: 100%;
+  text-align: center; /* Centramos también el título y el párrafo */
 }
+
+.card-logo {
+  width: 80%; /* Permite que se adapte en celulares sin desbordarse */
+  max-width: 300px; /* Limita el tamaño en computadoras */
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 50px auto;
+  /* MAGIA: Si tus logos son de color oscuro, esto los vuelve blancos para que contrasten. 
+     Si ya son blancos o quieres mantener el color original, borra la línea de abajo 👇 */
+  filter: brightness(0) invert(1); 
+}
+.project-card:hover .card-logo {
+  transform: scale(1.4); /* Hace que el logo se agrande un 10% al poner el mouse */
+  transition: transform 2s ease; /* Hace que el crecimiento sea suave */
+}
+
 .card-info h3 {
   font-size: 1.8rem;
   margin-bottom: 5px;
 }
+
 .card-info p {
   font-size: 14px;
   color: #cbd5e1;
   margin-bottom: 20px;
 }
+
 .card-btn {
   all: unset;
-  padding: 10px 20px;
-  border: 1px solid white;
-  border-radius: 4px;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.15); /* Fondo blanco translúcido */
+  backdrop-filter: blur(12px); /* Efecto vidrio esmerilado */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4); /* Borde blanco sutil */
+  border-radius: 50px; /* Bordes bien redondeados */
   font-size: 12px;
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
+
+.card-btn:hover {
+  background: rgba(255, 255, 255, 0.3); /* Se vuelve más blanco al pasar el mouse */
+  transform: translateY(-2px); /* Pequeño salto hacia arriba */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidad */
+}
+
 .project-card:hover .card-overlay {
   opacity: 1;
 }
+
 .project-card:hover .card-info {
   transform: translateY(0);
 }
+
 .project-card:hover .card-image {
-  transform: scale(1.1);
-}
-@media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-  .project-card {
-    height: 400px;
-  }
+  transform: scale(1.07);
 }
 
-/* --- Modal de Proyectos --- */
-.project-modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-}
-.project-modal-content {
-  position: relative;
-  max-width: 700px;
-  width: 100%;
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-}
-.project-modal-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: rgba(0, 0, 0, 0.6);
-  border: none;
-  color: white;
+.back-btn {
+  all: unset;
+  margin-bottom: 2rem;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: translateX(-5px);
+}
+.theme-casadelrio {
+  background-color: #e8ebd8 !important;
+}
+
+.theme-casadelrio .back-btn,
+.theme-casadelrio .planos-title,
+.theme-casadelrio .plano-specs h3,
+.theme-casadelrio .spec-item svg,
+.theme-casadelrio .point-icon svg,
+.theme-casadelrio .location-title {
+  color: #5D632B !important;
+}
+
+.theme-casadelrio .planos-tag,
+.theme-casadelrio .location-tag {
+  color: #5D632B !important;
+  background-color: #e5e7da !important;
+}
+
+.theme-casadelrio .tab-btn.active,
+.theme-casadelrio .btn-brochure,
+.theme-casadelrio .btn-google-maps {
+  background-color: #5D632B !important;
+  color: white !important;
+  border-color: #5D632B !important;
+}
+
+.theme-casadelrio .btn-brochure:hover {
+  background-color: #4A4F22 !important;
+}
+
+.theme-duplex {
+  background-color: #ebe9e4 !important;
+}
+
+.theme-duplex .back-btn,
+.theme-duplex .planos-title,
+.theme-duplex .plano-specs h3,
+.theme-duplex .spec-item svg,
+.theme-duplex .point-icon svg,
+.theme-duplex .location-title {
+  color: #5C5955 !important;
+}
+
+.theme-duplex .planos-tag,
+.theme-duplex .location-tag {
+  color: #5C5955 !important;
+  background-color: #e5e4e2 !important;
+}
+
+.theme-duplex .tab-btn.active,
+.theme-duplex .btn-brochure,
+.theme-duplex .btn-google-maps {
+  background-color: #5C5955 !important;
+  color: white !important;
+  border-color: #5C5955 !important;
+}
+.theme-mitre {
+  background-color: #e8e2e0 !important;
+}
+
+.theme-mitre .back-btn,
+.theme-mitre .planos-title,
+.theme-mitre .plano-specs h3,
+.theme-mitre .spec-item svg,
+.theme-mitre .point-icon svg,
+.theme-mitre .location-title {
+  color: #5d4d4a !important;
+}
+
+.theme-mitre .planos-tag,
+.theme-mitre .location-tag {
+  color: #5d4d4a !important;
+  background-color: #e2dbda !important;
+}
+
+.theme-mitre .tab-btn.active,
+.theme-mitre .btn-brochure,
+.theme-mitre .btn-google-maps {
+  background-color: #5d4d4a !important;
+  color: white !important;
+  border-color: #5d4d4a !important;
+}
+
+.theme-mitre .btn-brochure:hover {
+  background-color: #463a38 !important;
+}
+
+.theme-mitre .img-overlay {
+  background: rgba(93, 77, 74, 0.7) !important;
+}
+
+.theme-mitre .planos-title span,
+.theme-mitre .spec-item span {
+  color: #7a6a67 !important;
+}
+
+.theme-mitre .plano-img-wrapper {
+  box-shadow: 0 20px 40px rgba(93, 77, 74, 0.1) !important;
+}
+
+/* =========================================
+   TEMA 4: NUEVO PROYECTO (Plantilla)
+   Cambia los colores cuando tengas el diseño
+========================================= */
+.theme-nuevo {
+  background-color: #f8fafc !important; /* Color de fondo principal */
+}
+
+.theme-nuevo .back-btn,
+.theme-nuevo .planos-title,
+.theme-nuevo .plano-specs h3,
+.theme-nuevo .spec-item svg,
+.theme-nuevo .point-icon svg,
+.theme-nuevo .location-title {
+  color: #334155 !important; /* Color de textos e iconos */
+}
+
+.theme-nuevo .planos-tag,
+.theme-nuevo .location-tag {
+  color: #334155 !important; 
+  background-color: #e2e8f0 !important; /* Fondo de las pequeñas etiquetas */
+}
+
+.theme-nuevo .tab-btn.active,
+.theme-nuevo .btn-brochure,
+.theme-nuevo .btn-google-maps {
+  background-color: #334155 !important; /* Color de fondo de los botones */
+  color: white !important; 
+  border-color: #334155 !important;
+}
+
+/* Estandarizar el tamaño de las imágenes del detalle para que Edificio Mitre y los demás queden iguales */
+.plano-img-wrapper {
+  width: 100%;
+  height: 450px; /* Altura fija estándar */
+  max-height: 60vh; /* Hace que en celulares no sea gigante */
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  overflow: hidden;
 }
-.project-modal-image {
+
+.plano-img-wrapper img {
   width: 100%;
-  height: 350px;
-  object-fit: cover;
-}
-.project-modal-body {
-  padding: 30px;
-}
-.project-modal-status {
-  background: #0f172a;
-  color: white;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-.project-modal-title {
-  font-size: 2rem;
-  margin: 15px 0 5px 0;
-  color: #0f172a;
-}
-.project-modal-location {
-  color: #64748b;
-  font-size: 1.1rem;
-  margin: 0;
-}
-.project-modal-desc {
-  color: #475569;
-  margin-top: 20px;
-  line-height: 1.6;
+  height: 100%;
+  object-fit: cover; /* Imagen ocupando todo el contenedor como en Duplex Libertad */
+  padding: 0;
+  display: block;
 }

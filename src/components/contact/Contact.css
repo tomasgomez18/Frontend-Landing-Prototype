@@ -1,148 +1,225 @@
+/* Nuevo estilo Glassmorphism para Contacto */
 .contact-section {
-  padding: 120px 0;
-  background-color: #f8fafc; 
+  padding: 100px 0;
+  background-color: #0f172a; /* Fondo oscuro elegante */
+  position: relative;
+  overflow: hidden;
+  color: white;
 }
+
+/* Destello de luz de fondo para resaltar el efecto Glassmorphism */
+.contact-section::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
 .contact-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 40px;
+  position: relative;
+  z-index: 1;
 }
+
 .contact-header {
   text-align: center;
-  margin-bottom: 80px;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.contact-tag {
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 11px;
-  color: #94a3b8;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 10px;
-}
+
 .contact-title {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  letter-spacing: -2px;
-  color: #0f172a;
-  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -1px;
 }
+
 .contact-title span {
   font-weight: 300;
   color: #94a3b8;
 }
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
-  gap: 100px;
-}
-.contact-info {
-  display: flex;
-  flex-direction: column;
   gap: 40px;
 }
+
+/* --- Glassmorphism para las cajas --- */
+.contact-info,
+.contact-form-wrapper {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
 .info-item {
   display: flex;
-  gap: 20px;
   align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
 }
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
 .info-icon {
-  width: 50px;
-  height: 50px;
-  background: white;
-  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  padding: 15px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0f172a;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
 }
+
 .info-item h4 {
   font-size: 1.1rem;
-  font-weight: 700;
-  color: #0f172a;
   margin-bottom: 5px;
+  color: white;
 }
+
 .info-item p {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.95rem;
-  line-height: 1.4;
+  line-height: 1.5;
 }
+
+/* --- Logo en Contacto --- */
+.contact-logo-wrapper {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Línea separadora sutil */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-brand-logo {
+  max-width: 160px;
+  height: auto;
+  opacity: 0.6; /* Un poco transparente para que no compita con los datos */
+  filter: brightness(0) invert(1); /* Lo vuelve blanco puro */
+  transition: opacity 0.3s ease;
+}
+
+.contact-brand-logo:hover {
+  opacity: 1; /* Se ilumina al pasar el mouse */
+}
+
+/* --- Formulario --- */
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 25px;
 }
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 25px;
 }
+
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+
 .form-group label {
-  font-size: 13px;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
+  color: #cbd5e1;
+  font-weight: 600;
 }
-.form-group input, 
+
+.form-group input,
 .form-group textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 15px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: white;
+  all: unset;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px 20px;
+  border-radius: 12px;
+  color: white;
   font-size: 1rem;
-  outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: all 0.3s ease;
 }
-.form-group input:focus, 
+
+.form-group input:focus,
 .form-group textarea:focus {
-  border-color: #0f172a;
-  box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.05);
+  border-color: #10b981;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
 }
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #475569;
+}
+
 .form-error {
-  color: #dc2626;
-  font-size: 0.8rem;
+  color: #ef4444;
+  font-size: 0.85rem;
   margin-top: 4px;
-  letter-spacing: 0.5px;
 }
+
+/* --- Botón Submit con estilo Glass --- */
 .submit-btn {
   all: unset;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #0f172a;
+  padding: 16px 32px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
   color: white;
-  padding: 20px;
-  border-radius: 8px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   cursor: pointer;
-  transition: transform 0.3s, background 0.3s;
+  transition: all 0.3s ease;
   margin-top: 10px;
 }
+
 .submit-btn:hover {
-  background: #1e293b;
-  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
-@media (max-width: 900px) {
+
+/* Puntito verde parpadeante en el botón */
+.pulse-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse-dot 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 30px;
-  }
-}
-@media (max-width: 768px) {
-  .contact-section {
-    padding: 60px 0;
-  }
-  .contact-container {
-    padding: 0 20px;
   }
   .form-row {
     grid-template-columns: 1fr;

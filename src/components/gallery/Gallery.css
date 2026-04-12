@@ -26,23 +26,36 @@
   color: #94a3b8;
 }
 .gallery-title {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
   letter-spacing: -1px;
   color: #ffffff;
 }
 .gallery-title span {
-  background: linear-gradient(135deg, #ffffff, #94a3b8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 800;
+  font-weight: 300;
+  color: #94a3b8;
+}
+.gallery-carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
 }
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 250px;
+  grid-template-rows: repeat(2, 250px);
+  grid-auto-columns: calc(25% - 15px); /* Matemáticamente 4 columnas visibles a la vez */
+  grid-auto-flow: column dense; /* Llena los "huecos" del bento horizontalmente */
   gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  padding-bottom: 20px;
+  width: 100%;
+}
+.gallery-grid::-webkit-scrollbar {
+  display: none;
 }
 .gallery-item {
   position: relative;
@@ -51,8 +64,9 @@
   cursor: pointer;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   transform: translateZ(0);
+  scroll-snap-align: start; /* Asegura que la foto pare justo en el borde de la pantalla */
 }
-.gallery-item img {
+.gallery-item > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -67,51 +81,98 @@
   inset: 0;
   background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, transparent 60%);
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 15px;
   padding: 35px;
   opacity: 0;
   transition: opacity 0.5s ease;
 }
 .gallery-item:hover .gallery-overlay { opacity: 1; }
-.gallery-item:hover img { 
+.gallery-item:hover > img { 
   transform: scale(1.1); 
   filter: brightness(1); 
 }
 .gallery-overlay p {
   color: white;
   margin: 0;
+  margin-bottom: 8px; /* Ajuste sutil para centrar el texto con la altura del logo */
   font-size: 1.3rem;
   font-weight: 600;
   transform: translateY(20px);
   opacity: 0;
   transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+  padding-left: 15px; /* Espacio entre la línea y el texto */
+  padding-right: 10px; /* Espacio entre el texto y el borde del overlay */
+  border-left: 1px solid rgba(255, 255, 255, 0.35); /* La sutil línea vertical */
 }
-.gallery-overlay svg {
-  margin-bottom: 12px;
-  transform: translateY(20px);
-  opacity: 0;
-  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s;
-}
-.gallery-item:hover .gallery-overlay p,
-.gallery-item:hover .gallery-overlay svg {
+.gallery-item:hover .gallery-overlay p {
   transform: translateY(0);
   opacity: 1;
 }
+
+.gallery-project-logo {
+  width: auto;
+  height: auto;
+ max-width: 100px; /* <--- CAMBIA ESTO PARA EL ANCHO DEL LOGO */
+  max-height: 40px; /* <--- CAMBIA ESTO PARA EL ALTO DEL LOGO */
+  object-fit: contain;
+  object-position: left bottom;
+  /* filter: brightness(0) invert(1); */ /* Lo vuelve blanco puro */
+  margin-bottom: 0;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s;
+}
+.gallery-item:hover .gallery-project-logo {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* --- Ajuste específico para tarjetas pequeñas (Títulos de 2 líneas) --- */
+.gallery-item.small .gallery-project-logo {
+  max-height: 65px; /* Lo hacemos más alto para emparejar con el texto */
+  max-width: 130px; /* Le damos un poco más de margen de ancho por si crece proporcionalmente */
+}
+
+/* --- Botones de Navegación del Carrusel --- */
+.carousel-nav-btn {
+  position: absolute;
+  z-index: 10;
+  background: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #0f172a;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.carousel-nav-btn:hover { background: #0f172a; color: white; }
+.carousel-nav-btn.prev { left: -30px; }
+.carousel-nav-btn.next { right: -30px; }
+
 .lightbox {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  z-index: 9999;
+  z-index: 999999; /* Máxima prioridad para tapar TODO (incluso WhatsApp) */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 40px;
 }
-.lightbox img {
+.lightbox-main-img {
   max-width: 90vw;
   max-height: 75vh;
   object-fit: contain;
@@ -145,12 +206,22 @@
   color: #f8fafc;
   letter-spacing: 1px;
 }
+
+.lightbox-watermark {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  max-width: 120px;
+  opacity: 0.4; /* Sutil para no opacar la foto */
+  filter: brightness(0) invert(1);
+  pointer-events: none; /* Para que los clics traspasen la imagen */
+}
+
 @media (max-width: 900px) {
   .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 220px;
+    grid-template-rows: repeat(2, 220px);
+    grid-auto-columns: calc(50% - 10px); /* En tablets muestra 2 columnas a la vez */
   }
-  .large, .wide { grid-column: span 2; }
   .close-btn {
     top: 20px;
     right: 20px;
@@ -163,12 +234,30 @@
   .gallery-container {
     padding: 0 20px;
   }
+  .carousel-nav-btn {
+    display: none; /* En celular las flechas no se ven, deslizan con el dedo */
+  }
   .gallery-grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 250px;
+    grid-template-rows: 250px; /* Solo 1 fila de alto para deslizar en tira */
+    grid-auto-columns: 85vw; /* Cada foto ocupa el 85% de la pantalla para "asomar" la que sigue */
+    grid-auto-flow: column; 
   }
   .large, .wide, .small { 
     grid-column: span 1; 
     grid-row: span 1; 
   }
+  .lightbox-watermark {
+    bottom: 20px;
+    right: 20px;
+    max-width: 80px;
+  }
+}
+
+/* --- Truco para ocultar el Navbar y WhatsApp cuando el modal está abierto --- */
+body.lightbox-active .nav-desktop,
+body.lightbox-active .nav-mobile,
+body.lightbox-active .whatsapp-float-btn {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
