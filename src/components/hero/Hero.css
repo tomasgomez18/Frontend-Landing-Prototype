@@ -363,17 +363,17 @@
   }
   .btn-main {
     width: auto; /* Quita el ancho exagerado */
-    min-width: 240px; /* Mantiene un tamaño elegante y proporcionado */
+    min-width: 200px; /* Tamaño más reducido */
     text-align: center;
-    padding: 14px 32px;
+    padding: 12px 24px;
+    font-size: 0.85rem;
   }
   .btn-link {
     justify-content: flex-start;
     width: auto;
   } 
   .hero-scroll-line {
-    left: 20px;
-    bottom: 20px;
+    display: none !important; /* Ocultamos la línea y el texto en celulares */
   }
 }
 @media (max-width: 480px) {
