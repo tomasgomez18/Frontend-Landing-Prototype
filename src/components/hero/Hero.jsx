@@ -1,8 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Award, Square, Building2 } from 'lucide-react';
-import './Hero.css';
+import React, { useEffect, useRef, useState } from "react";
+import { Award, Square, Building2 } from "lucide-react";
+import "./Hero.css";
 
-const AnimatedCounter = ({ end, duration = 2000, prefix = "", suffix = "", delay = 0 }) => {
+const AnimatedCounter = ({
+  end,
+  duration = 2000,
+  prefix = "",
+  suffix = "",
+  delay = 0,
+}) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -31,12 +37,18 @@ const AnimatedCounter = ({ end, duration = 2000, prefix = "", suffix = "", delay
       if (animationFrame) cancelAnimationFrame(animationFrame);
     };
   }, [end, duration, delay]);
-  return <>{prefix}{count}{suffix}</>;
+  return (
+    <>
+      {prefix}
+      {count}
+      {suffix}
+    </>
+  );
 };
-export const Hero = ({ 
-  variant = 'default',
+export const Hero = ({
+  variant = "default",
   showInfoCard = true,
-  autoplayVideo = true 
+  autoplayVideo = true,
 }) => {
   const videoRef = useRef(null);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
@@ -49,21 +61,20 @@ export const Hero = ({
     if (window.lenis) {
       window.lenis.scrollTo(`#${sectionId}`, { offset: 0, duration: 1 });
     } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document
+        .getElementById(sectionId)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
-  
+
   return (
-    <section 
-      id="inicio" 
-      className={`hero-section hero-section--${variant}`}
-    >
+    <section id="inicio" className={`hero-section hero-section--${variant}`}>
       <div className="hero-media">
         {!isVideoLoaded && (
           <div className="hero-image-placeholder">
-            <img 
-              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" 
-              alt="Preview" 
+            <img
+              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop"
+              alt="Preview"
               className="hero-preview-image"
               loading="eager"
             />
@@ -77,29 +88,36 @@ export const Hero = ({
           playsInline
           poster="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070"
           onLoadedData={() => setIsVideoLoaded(true)}
-          className={`hero-video ${isVideoLoaded ? 'loaded' : ''}`}
+          className={`hero-video ${isVideoLoaded ? "loaded" : ""}`}
         >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-building-exterior-view-40673-large.mp4" type="video/mp4" />
+          <source
+            src="https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-building-exterior-view-40673-large.mp4"
+            type="video/mp4"
+          />
         </video>
         <div className="hero-overlay"></div>
       </div>
+      <div className="hero-top-logo-wrapper">
+        <img
+          src="/img/molca1.png"
+          alt="Molca Desarrolladora"
+          className="hero-brand-logo"
+        />
+      </div>
       <div className="hero-container">
         <div className="hero-content-box">
-          <div className="hero-badge">
-            <span className="hero-badge-text">Proyects</span>
-          </div>
           <h1 className="hero-main-title">
             Arquitectura que <br />
             <span className="hero-gradient-text">trasciende</span> el tiempo.
           </h1>
           <p className="hero-description">
-            Desarrollamos espacios donde la innovación constructiva y el diseño de vanguardia 
-            se encuentran para crear tu próximo hogar en Tucumán.
+            Desarrollamos espacios donde la innovación constructiva y el diseño
+            de vanguardia se encuentran para crear tu próximo hogar.
           </p>
           <div className="hero-btns-wrapper">
-            <button 
+            <button
               className="btn-main"
-              onClick={() => scrollToSection('proyecto')}
+              onClick={() => scrollToSection("proyecto")}
               aria-label="Explorar portfolio"
             >
               Explorar Portfolio
@@ -107,7 +125,10 @@ export const Hero = ({
           </div>
         </div>
         {showInfoCard && (
-          <div className="hero-info-card" aria-label="Estadísticas de la empresa" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', alignItems: 'flex-start' }}>
+          <div
+            className="hero-info-card"
+            aria-label="Estadísticas de la empresa"
+          >
             <div className="info-item">
               <div className="info-icon-wrapper">
                 <Award size={24} strokeWidth={1.5} />
@@ -149,7 +170,7 @@ export const Hero = ({
         <div className="line"></div>
       </div>
     </section>
-  ); 
+  );
 };
 
 export default Hero;
