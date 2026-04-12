@@ -156,7 +156,7 @@ export const Contact = () => {
               </div>
               <button type="submit" className="submit-btn">
                 <span className="pulse-dot"></span>
-                Enviar Solicitud
+                Enviar
                 <Send size={18} />
               </button>
             </form>
