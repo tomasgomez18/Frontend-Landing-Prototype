@@ -137,3 +137,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Ajustes de celular para textos --- */
+@media (max-width: 768px) {
+  .planos-title {
+    font-size: 2.2rem;
+  }
+  .plano-specs h3 {
+    font-size: 1.8rem;
+  }
+}
