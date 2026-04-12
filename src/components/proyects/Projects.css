@@ -113,6 +113,12 @@
   .project-card {
     width: 80vw; /* La tarjeta ocupa el 85% para que asome la siguiente */
   }
+  .projects-container {
+    padding: 0 20px; /* Liberamos espacio a los lados en celular */
+  }
+  .projects-section.is-viewing-details {
+    padding: 30px 0; /* Reducimos el espacio vertical */
+  }
 }
 
 .card-image {
@@ -411,4 +417,11 @@
   object-fit: cover; /* Imagen ocupando todo el contenedor como en Duplex Libertad */
   padding: 0;
   display: block;
+}
+
+/* --- Ajustes en celular para Detalle de Proyecto --- */
+@media (max-width: 768px) {
+  .plano-img-wrapper {
+    height: 300px; /* Altura más cómoda para celulares */
+  }
 }
