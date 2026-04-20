@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Award, Square, Building2 } from "lucide-react";
+import { Award, Square, Building2, MapPin } from "lucide-react";
 import "./Hero.css";
 
 const AnimatedCounter = ({
@@ -45,6 +45,7 @@ const AnimatedCounter = ({
     </>
   );
 };
+
 export const Hero = ({
   variant = "default",
   showInfoCard = true,
@@ -70,28 +71,18 @@ export const Hero = ({
   return (
     <section id="inicio" className={`hero-section hero-section--${variant}`}>
       <div className="hero-media">
-        {!isVideoLoaded && (
-          <div className="hero-image-placeholder">
-            <img
-              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop"
-              alt="Preview"
-              className="hero-preview-image"
-              loading="eager"
-            />
-          </div>
-        )}
         <video
           ref={videoRef}
           autoPlay={autoplayVideo}
           muted
           loop
           playsInline
-          poster="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070"
+          poster="https://res.cloudinary.com/da1hje3a1/video/upload/v1776717122/Dji_20240105122627_0006_D_ovr0g5.jpg"
           onLoadedData={() => setIsVideoLoaded(true)}
           className={`hero-video ${isVideoLoaded ? "loaded" : ""}`}
         >
           <source
-            src="https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-building-exterior-view-40673-large.mp4"
+            src="https://res.cloudinary.com/da1hje3a1/video/upload/v1776717122/Dji_20240105122627_0006_D_ovr0g5.mp4"
             type="video/mp4"
           />
         </video>
@@ -106,17 +97,18 @@ export const Hero = ({
       </div>
       <div className="hero-container">
         <div className="hero-content-box">
-          <div className="hero-badge">
-            <span className="hero-badge-text">Proyectos exclusivos</span>
-          </div>
-          <h1 className="hero-main-title">
-            Arquitectura que <br />
-            <span className="hero-gradient-text">trasciende</span> el tiempo.
+          <h1 className="hero-main-title">   
+            Construimos{" "}
+            <span className="hero-gradient-text">con visión </span>
+            y desarrollamos <span className="hero-gradient-text">futuro </span>
           </h1>
           <p className="hero-description">
-            Desarrollamos espacios donde la innovación constructiva y el diseño
-            de vanguardia se encuentran para crear tu próximo hogar.
+            Empresa especializada en proyectos comerciales y residenciales que combinan calidad constructiva, diseño funcional y una visión integral del entorno. Desde el diseño y la ingeniería hasta la experiencia final.
           </p>
+          <div className="hero-location">
+            <MapPin size={18} color="#ffffff" />
+            <span>Salta, Argentina</span>
+          </div>
           <div className="hero-btns-wrapper">
             <button
               className="btn-main"
@@ -169,7 +161,7 @@ export const Hero = ({
         )}
       </div>
       <div className="hero-scroll-line" aria-label="Indicador de scroll">
-        <span>MOLCA DESAROLLADORA.</span>
+        <span>MOLCA DESARROLLADORA.</span>
         <div className="line"></div>
       </div>
     </section>

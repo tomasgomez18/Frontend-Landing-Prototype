@@ -18,7 +18,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.6) saturate(1.1);
+  filter: brightness(0.5) saturate(1.1);
   opacity: 0;
   transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
   animation: dynamicMotion 12s ease-in-out infinite alternate;
@@ -48,8 +48,8 @@
   background: linear-gradient(
     135deg, 
     rgba(15, 23, 42, 0.95) 0%, 
-    rgba(15, 23, 42, 0.3) 50%, 
-    rgba(15, 23, 42, 0.9) 100%
+    rgba(15, 23, 42, 0.65) 50%, 
+    rgba(15, 23, 42, 0.95) 100%
   );
   animation: overlayShift 8s ease-in-out infinite alternate;
 }
@@ -78,10 +78,10 @@
   z-index: 10;
 }
 .hero-brand-logo {
-  max-width: 200px; /* Tamaño sutil y elegante */
+  max-width: 200px;
   height: auto;
   opacity: 0.9;
-  filter: brightness(0) invert(1); /* Lo vuelve blanco puro para que resalte sobre el video */
+  filter: brightness(0) invert(1);
   animation: elegantReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
 }
 .hero-badge {
@@ -116,6 +116,7 @@
   line-height: 0.95;
   margin-bottom: 25px;
   letter-spacing: -2px;
+  text-shadow: 0px 4px 30px rgba(0, 0, 0, 0.8);
   animation: elegantReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
 }
 .hero-main-title span {
@@ -124,6 +125,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 4px 15px rgba(0, 0, 0, 0.8));
   animation: gradientShift 5s ease-in-out infinite;
 }
 @keyframes gradientShift {
@@ -133,9 +135,11 @@
 .hero-description {
   font-size: 1.1rem;
   line-height: 1.7;
-  color: #cbd5e1;
+  color: #f8fafc;
+  font-weight: 500;
   max-width: 550px;
   margin-bottom: 40px;
+  text-shadow: 0px 2px 15px rgba(0, 0, 0, 0.9);
   animation: elegantReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
 }
 .hero-btns-wrapper {
@@ -313,6 +317,21 @@
   0%, 100% { opacity: 0.7; }
   50% { opacity: 1; }
 }
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2e8f0;
+  margin-bottom: 35px;
+  text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+  animation: elegantReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both;
+}
+.hero-location span {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
 @media (min-width: 1024px) {
   .hero-info-card {
     display: flex;
@@ -345,14 +364,13 @@
   }
   .hero-main-title {
     font-size: 2.2rem;
-    line-height: 1.15; /* Da respiro entre las líneas del título */
+    line-height: 1.15;
     margin-bottom: 15px;
   }
-  
   .hero-description {
-    font-size: 0.95rem; /* Un texto ligeramente más delicado */
+    font-size: 0.95rem;
     line-height: 1.6;
-    max-width: 90%; /* Evita que el texto choque con los bordes del celular */
+    max-width: 90%;
     margin-bottom: 30px;
   }
   .hero-btns-wrapper {
@@ -362,8 +380,8 @@
     align-items: flex-start;
   }
   .btn-main {
-    width: auto; /* Quita el ancho exagerado */
-    min-width: 200px; /* Tamaño más reducido */
+    width: auto;
+    min-width: 200px;
     text-align: center;
     padding: 12px 24px;
     font-size: 0.85rem;
@@ -371,14 +389,20 @@
   .btn-link {
     justify-content: flex-start;
     width: auto;
-  } 
+  }
   .hero-scroll-line {
-    display: none !important; /* Ocultamos la línea y el texto en celulares */
+    display: none !important;
+  }
+  .hero-location {
+    margin-bottom: 25px;
+  }
+  .hero-location span {
+    font-size: 12px;
   }
 }
 @media (max-width: 480px) {
   .hero-main-title {
-    font-size: 2rem; /* Le devolvemos un poquito de presencia al título en pantallas muy chicas */
+    font-size: 2rem;
   }
   .hero-container {
     padding: 0 15px;
