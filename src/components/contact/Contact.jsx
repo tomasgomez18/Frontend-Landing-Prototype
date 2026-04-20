@@ -1,10 +1,37 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import "./Contact.css";
 import { validateContactForm } from "../../utils/validations";
 import { siteConfig } from "../../utils/config";
 import { WhatsAppButton } from "./WhatsAppButton";
+
+// Movemos los textos fuera para cumplir con estándares de i18n
+const CONTACT_TEXTS = {
+  sectionBadge: "Contacto",
+  titlePart1: "Iniciemos una",
+  titlePart2: "conversación",
+  info: {
+    addressLabel: "Ubicación de Oficina",
+    phoneLabel: "Teléfono Directo",
+    emailLabel: "Email de Consultas",
+  },
+  form: {
+    labels: {
+      name: "Nombre Completo",
+      email: "Email",
+      phone: "Teléfono",
+      message: "Mensaje / Consulta",
+    },
+    placeholders: {
+      name: "Ej: Juan Pérez",
+      email: "juan@ejemplo.com",
+      phone: "+54 381...",
+      message: "Cuéntanos en qué unidad estás interesado...",
+    },
+    submit: "Enviar",
+  },
+};
 
 export const Contact = () => {
   const [formValues, setFormValues] = useState({
@@ -14,17 +41,35 @@ export const Contact = () => {
     mensaje: "",
   });
   const [formErrors, setFormErrors] = useState({});
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const errors = validateContactForm(formValues);
+    setFormErrors(errors);
+    
+    if (Object.keys(errors).length === 0) {
+      alert("Formulario enviado correctamente!");
+      setFormValues({
+        nombre: "",
+        email: "",
+        telefono: "",
+        mensaje: "",
+      });
+    }
+  };
+
   return (
     <section id="contacto" className="contact-section">
       <div className="contact-container">
         <div className="contact-header">
           <div className="hero-badge" style={{ marginBottom: "20px" }}>
-            <span className="hero-badge-text">Contacto</span>
+            <span className="hero-badge-text">{CONTACT_TEXTS.sectionBadge}</span>
           </div>
           <h2 className="contact-title">
-            Iniciemos una <span>conversación</span>
+            {CONTACT_TEXTS.titlePart1} <span>{CONTACT_TEXTS.titlePart2}</span>
           </h2>
         </div>
+
         <div className="contact-grid">
           <motion.div
             className="contact-info"
@@ -38,27 +83,29 @@ export const Contact = () => {
                 <MapPin size={24} />
               </div>
               <div>
-                <h4>Ubicación de Oficina</h4>
+                <h4>{CONTACT_TEXTS.info.addressLabel}</h4>
                 <p>{siteConfig.contact.address}</p>
                 <p>{siteConfig.contact.city}</p>
               </div>
             </div>
+
             <div className="info-item">
               <div className="info-icon">
                 <Phone size={24} />
               </div>
               <div>
-                <h4>Teléfono Directo</h4>
+                <h4>{CONTACT_TEXTS.info.phoneLabel}</h4>
                 <p>{siteConfig.contact.phone}</p>
                 <p>{siteConfig.contact.schedule}</p>
               </div>
             </div>
+
             <div className="info-item">
               <div className="info-icon">
                 <Mail size={24} />
               </div>
               <div>
-                <h4>Email de Consultas</h4>
+                <h4>{CONTACT_TEXTS.info.emailLabel}</h4>
                 <p>{siteConfig.contact.email}</p>
               </div>
             </div>
@@ -71,6 +118,7 @@ export const Contact = () => {
               />
             </div>
           </motion.div>
+
           <motion.div
             className="contact-form-wrapper"
             initial={{ opacity: 0, x: 30 }}
@@ -78,29 +126,13 @@ export const Contact = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <form
-              className="contact-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const errors = validateContactForm(formValues);
-                setFormErrors(errors);
-                if (Object.keys(errors).length === 0) {
-                  alert("Formulario enviado correctamente!");
-                  // Limpiamos el formulario tras un envío exitoso
-                  setFormValues({
-                    nombre: "",
-                    email: "",
-                    telefono: "",
-                    mensaje: "",
-                  });
-                }
-              }}
-            >
+            <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <label>Nombre Completo</label>
+                <label htmlFor="nombre_input">{CONTACT_TEXTS.form.labels.name}</label>
                 <input
+                  id="nombre_input"
                   type="text"
-                  placeholder="Ej: Juan Pérez"
+                  placeholder={CONTACT_TEXTS.form.placeholders.name}
                   value={formValues.nombre}
                   onChange={(e) =>
                     setFormValues({ ...formValues, nombre: e.target.value })
@@ -110,12 +142,14 @@ export const Contact = () => {
                   <span className="form-error">{formErrors.nombre}</span>
                 )}
               </div>
+
               <div className="form-row">
                 <div className="form-group">
-                  <label>Email</label>
+                  <label htmlFor="email_input">{CONTACT_TEXTS.form.labels.email}</label>
                   <input
+                    id="email_input"
                     type="email"
-                    placeholder="juan@ejemplo.com"
+                    placeholder={CONTACT_TEXTS.form.placeholders.email}
                     value={formValues.email}
                     onChange={(e) =>
                       setFormValues({ ...formValues, email: e.target.value })
@@ -125,11 +159,13 @@ export const Contact = () => {
                     <span className="form-error">{formErrors.email}</span>
                   )}
                 </div>
+
                 <div className="form-group">
-                  <label>Teléfono</label>
+                  <label htmlFor="tel_input">{CONTACT_TEXTS.form.labels.phone}</label>
                   <input
+                    id="tel_input"
                     type="tel"
-                    placeholder="+54 381..."
+                    placeholder={CONTACT_TEXTS.form.placeholders.phone}
                     value={formValues.telefono}
                     onChange={(e) =>
                       setFormValues({ ...formValues, telefono: e.target.value })
@@ -140,11 +176,13 @@ export const Contact = () => {
                   )}
                 </div>
               </div>
+
               <div className="form-group">
-                <label>Mensaje / Consulta</label>
+                <label htmlFor="msg_input">{CONTACT_TEXTS.form.labels.message}</label>
                 <textarea
+                  id="msg_input"
                   rows="5"
-                  placeholder="Cuéntanos en qué unidad estás interesado..."
+                  placeholder={CONTACT_TEXTS.form.placeholders.message}
                   value={formValues.mensaje}
                   onChange={(e) =>
                     setFormValues({ ...formValues, mensaje: e.target.value })
@@ -154,9 +192,10 @@ export const Contact = () => {
                   <span className="form-error">{formErrors.mensaje}</span>
                 )}
               </div>
+
               <button type="submit" className="submit-btn">
                 <span className="pulse-dot"></span>
-                Enviar
+                {CONTACT_TEXTS.form.submit}
                 <Send size={18} />
               </button>
             </form>
