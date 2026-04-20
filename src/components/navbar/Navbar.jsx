@@ -3,10 +3,10 @@ import {
   Home,
   Building2,
   MapPin,
-  Sparkles,
-  LayoutGrid,
   Image,
   Mail,
+  Users,
+  Trophy,
 } from "lucide-react";
 import "./Navbar.css";
 
@@ -27,8 +27,9 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
     return [
       { id: "inicio", label: "Inicio", icon: Home },
       { id: "proyecto", label: "Proyecto", icon: Building2 },
-      // { id: 'amenidades', label: 'Amenidades', icon: Sparkles },
       { id: "galeria", label: "Galería", icon: Image },
+      { id: "nosotros", label: "Nosotros", icon: Users },
+      { id: "showcase", label: "Terminados", icon: Trophy },
       { id: "contacto", label: "Contacto", icon: Mail },
     ];
   }, [isViewingProject]);
@@ -92,7 +93,7 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
 
     if (window.lenis) {
       window.lenis.scrollTo(`#${sectionId}`, {
-        offset: 0,
+        offset: sectionId === "showcase" ? 60 : 0,
         duration: 1,
         immediate: false,
       });
