@@ -1,0 +1,110 @@
+.tipologia-carousel-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 40px auto;
+  overflow: hidden;
+}
+
+.tipologia-carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tipologia-slide {
+  position: absolute;
+  width: 70%;
+  height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(0) scale(0.8);
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.tipologia-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+  transition: filter 0.6s ease;
+}
+
+.tipologia-slide.active {
+  opacity: 1;
+  z-index: 3;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tipologia-slide.active img {
+  filter: brightness(1);
+}
+
+.tipologia-slide.prev {
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(-45%) scale(0.85);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tipologia-slide.next {
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(45%) scale(0.85);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tipologia-nav-btn {
+  position: absolute;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #0f172a;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tipologia-nav-btn:hover {
+  background: #0f172a;
+  color: white;
+}
+
+.tipologia-nav-btn.prev {
+  left: 10px;
+}
+.tipologia-nav-btn.next {
+  right: 10px;
+}
+
+@media (max-width: 768px) {
+  .tipologia-carousel-container {
+    height: 350px;
+  }
+  .tipologia-slide {
+    width: 80%;
+    height: 280px;
+  }
+}

@@ -1,11 +1,8 @@
-import React, { useState, useEffect, useRef } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { X } from "lucide-react";
 import "./Gallery.css";
 import { getImageUrl } from "../../utils/cloudinary";
 
-// --- ARMA TU GALERÍA AQUÍ ---
-// Ahora las imágenes vienen optimizadas directamente desde Cloudinary
-// size puede ser: "large", "wide" o "small" para hacer el estilo revista.
 const galleryImages = [
   {
     id: 1,
@@ -51,7 +48,6 @@ const galleryImages = [
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012173/LOGO4_cvwbtm.png",
     ),
   },
-  // --- Agregamos más imágenes para que el carrusel tenga contenido ---
   {
     id: 5,
     src: getImageUrl(
@@ -100,54 +96,30 @@ const galleryImages = [
 
 export const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
-  const carouselRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const scrollCarousel = (direction) => {
-    if (carouselRef.current) {
-      // Desplaza un ancho completo de la vista de la galería
-      const scrollAmount = carouselRef.current.clientWidth;
-      carouselRef.current.scrollBy({
-        left: direction * scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  // --- Efecto para el Auto-Scroll del Carrusel ---
   useEffect(() => {
-    if (selectedImage || isHovered) return; // Pausar si el lightbox está abierto o el mouse está encima
+    if (selectedImage || isHovered) return;
 
+    // Avanza a la siguiente imagen de forma fluida cada 4 segundos
     const interval = setInterval(() => {
-      if (carouselRef.current) {
-        const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
-        // Si llegó al final del carrusel, vuelve al principio. Si no, avanza.
-        if (scrollLeft + clientWidth >= scrollWidth - 10) {
-          carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
-        } else {
-          scrollCarousel(1);
-        }
-      }
-    }, 4000); // 4000 ms = 4 segundos (puedes cambiar este número a tu gusto)
-
+      setActiveIndex((current) => (current + 1) % galleryImages.length);
+    }, 1300);
     return () => clearInterval(interval);
   }, [selectedImage, isHovered]);
 
-  // Efecto para bloquear el scroll de la página cuando el modal está abierto
   useEffect(() => {
     if (selectedImage) {
       document.body.style.overflow = "hidden";
-      document.body.classList.add("lightbox-active"); // Oculta el navbar
-      if (window.lenis) window.lenis.stop(); // Detiene el smooth scroll
+      document.body.classList.add("lightbox-active");
     } else {
       document.body.style.overflow = "unset";
-      document.body.classList.remove("lightbox-active"); // Muestra el navbar
-      if (window.lenis) window.lenis.start(); // Reactiva el smooth scroll
+      document.body.classList.remove("lightbox-active");
     }
     return () => {
       document.body.style.overflow = "unset";
       document.body.classList.remove("lightbox-active");
-      if (window.lenis) window.lenis.start(); // Seguro por si el componente se desmonta
     };
   }, [selectedImage]);
 
@@ -162,48 +134,34 @@ export const Gallery = () => {
         </div>
 
         <div
-          className="gallery-carousel-wrapper"
+          className="gallery-accordion"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <button
-            className="carousel-nav-btn prev"
-            onClick={() => scrollCarousel(-1)}
-          >
-            <ChevronLeft size={24} />
-          </button>
-
-          <div className="gallery-grid" ref={carouselRef}>
-            {galleryImages.map((img) => (
-              <div
-                key={img.id}
-                className={`gallery-item ${img.size}`}
-                onClick={() => setSelectedImage(img)}
-              >
-                <img src={img.src} alt={img.title} loading="lazy" />
-                <div className="gallery-overlay">
-                  {img.logo && (
-                    <img
-                      src={img.logo}
-                      alt="Logo Proyecto"
-                      className="gallery-project-logo"
-                    />
-                  )}
+          {galleryImages.map((img, index) => (
+            <div
+              key={img.id}
+              className={`gallery-accordion-item ${activeIndex === index ? "active" : ""}`}
+              onMouseEnter={() => setActiveIndex(index)}
+              onClick={() => setSelectedImage(img)}
+            >
+              <img src={img.src} alt={img.title} loading="lazy" />
+              <div className="gallery-overlay">
+                {img.logo && (
+                  <img
+                    src={img.logo}
+                    alt="Logo Proyecto"
+                    className="gallery-project-logo"
+                  />
+                )}
+                <div className="gallery-text-content">
                   <p>{img.title}</p>
                 </div>
               </div>
-            ))}
-          </div>
-
-          <button
-            className="carousel-nav-btn next"
-            onClick={() => scrollCarousel(1)}
-          >
-            <ChevronRight size={24} />
-          </button>
+            </div>
+          ))}
         </div>
 
-        {/* Lightbox con Marca de Agua */}
         {selectedImage && (
           <div className="lightbox">
             <button
@@ -212,15 +170,12 @@ export const Gallery = () => {
             >
               <X size={24} />
             </button>
-
             <img
               src={selectedImage.src}
               alt={selectedImage.title}
               className="lightbox-main-img"
             />
             <p className="lightbox-caption">{selectedImage.title}</p>
-
-            {/* Marca de agua de la empresa Molca */}
             <img
               src="/img/molca1.png"
               alt="Molca Desarrolladora"

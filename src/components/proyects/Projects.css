@@ -6,18 +6,24 @@
 }
 
 .projects-section.is-viewing-details {
-  padding: 60px 0;
+  padding-top: 60px;
+  padding-bottom: 0;
 }
 
 .projects-container {
-  max-width: 1300px;
+  max-width: 94%; /* Utiliza el 94% del ancho de la pantalla */
   margin: 0 auto;
+  padding: 0 60px; /* Más padding lateral para resguardar las flechas */
+}
+
+.projects-section.is-viewing-details .projects-container {
+  max-width: 1300px; /* Mantiene la vista de detalles contenida y elegante */
   padding: 0 40px;
 }
 
 .projects-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 70px;
 }
 
 .projects-header .subtitle {
@@ -65,8 +71,8 @@
 .project-card {
   position: relative;
   flex: 0 0 auto;
-  width: 350px;
-  height: 500px;
+  width: 400px; /* Tarjetas más grandes para aprovechar el espacio */
+  height: 550px;
   border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
@@ -98,12 +104,59 @@
 }
 
 .carousel-nav-btn.prev {
-  left: -25px;
+  left: -35px; /* Las alejamos un poco más para que no tapen la tarjeta */
 }
 
 .carousel-nav-btn.next {
-  right: -25px;
+  right: -35px;
 }
+
+/* =========================================
+   PIN PERSONALIZADO PARA EL MAPA
+========================================= */
+.custom-map-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -100%); /* Centra el pin y lo sube para que la punta quede en el centro */
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none; /* Evita que el pin bloquee el click en el mapa */
+}
+
+.pin-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #0f172a; /* Color base */
+  border: 4px solid white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: pulse-pin 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* La "sombra" o base del pin */
+.custom-map-pin::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 50%;
+  transform: translateY(15px);
+  filter: blur(3px);
+}
+
+@keyframes pulse-pin {
+  0%, 100% { transform: scale(0.95); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  50% { transform: scale(1.1); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+}
+
+/* --- Colores del Pin según el Tema --- */
+.theme-casadelrio .pin-dot { background-color: #5D632B !important; }
+.theme-duplex .pin-dot { background-color: #5B5956 !important; }
+.theme-mitre .pin-dot { background-color: #5d4d4a !important; }
+.theme-nuevo .pin-dot { background-color: #334155 !important; }
 
 /* --- Adaptación para celulares --- */
 @media (max-width: 768px) {
@@ -116,14 +169,18 @@
   .projects-container {
     padding: 0 20px; /* Liberamos espacio a los lados en celular */
   }
+  .projects-section.is-viewing-details .projects-container {
+    padding: 0 20px;
+  }
   .projects-section.is-viewing-details {
-    padding: 30px 0; /* Reducimos el espacio vertical */
+    padding-top: 30px;
+    padding-bottom: 0;
   }
 }
 
 .card-image {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
   transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1) !important;
 }
 
@@ -138,39 +195,31 @@
   top: 20px;
   right: 20px;
   padding: 6px 14px;
-  background: rgba(117, 124, 117, 0.992); /* Fondo oscuro translúcido estilo "Glass" */
+  background: rgba(117, 124, 117, 0.992);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.15); /* Borde sutil blanco */
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 50px;
   font-size: 11px;
   font-weight: 500;
-  color: #ffffff; /* Texto blanco */
+  color: #ffffff;
   z-index: 5;
   display: flex;
   align-items: center;
   gap: 8px;
   text-transform: uppercase;
-  letter-spacing: 1px;
 }
-
-/* Puntito verde parpadeante */
 .card-status::before {
   content: "";
   display: block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #20f204; /* Verde esmeralda */
+  background-color: #20f204;
   box-shadow: 0 0 8px #05f009;
   animation: pulse-dot 2s infinite;
 }
 
-@keyframes pulse-dot {
-  0% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.5); }
-  100% { opacity: 1; transform: scale(1); }
-}
 
 .card-overlay {
   position: absolute;
@@ -188,19 +237,17 @@
   transition: all 0.4s ease;
   color: white;
   width: 100%;
-  text-align: center; /* Centramos también el título y el párrafo */
+  text-align: center;
 }
 
 .card-logo {
-  width: 80%; /* Permite que se adapte en celulares sin desbordarse */
-  max-width: 300px; /* Limita el tamaño en computadoras */
+  width: 80%;
+  max-width: 300px;
   height: auto;
   max-height: 200px;
   object-fit: contain;
   display: block;
   margin: 0 auto 50px auto;
-  /* MAGIA: Si tus logos son de color oscuro, esto los vuelve blancos para que contrasten. 
-     Si ya son blancos o quieres mantener el color original, borra la línea de abajo 👇 */
   filter: brightness(0) invert(1); 
 }
 .project-card:hover .card-logo {
@@ -222,12 +269,12 @@
 .card-btn {
   all: unset;
   padding: 12px 28px;
-  background: rgba(255, 255, 255, 0.15); /* Fondo blanco translúcido */
-  backdrop-filter: blur(12px); /* Efecto vidrio esmerilado */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4); /* Borde blanco sutil */
-  border-radius: 50px; /* Bordes bien redondeados */
-  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  font-size: 13px;
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 1px;
@@ -236,9 +283,9 @@
 }
 
 .card-btn:hover {
-  background: rgba(255, 255, 255, 0.3); /* Se vuelve más blanco al pasar el mouse */
-  transform: translateY(-2px); /* Pequeño salto hacia arriba */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidad */
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .project-card:hover .card-overlay {
@@ -268,16 +315,22 @@
   transform: translateX(-5px);
 }
 .theme-casadelrio {
-  background-color: #e8ebd8 !important;
+  background-color: #eae8e3 !important;
 }
 
 .theme-casadelrio .back-btn,
 .theme-casadelrio .planos-title,
-.theme-casadelrio .plano-specs h3,
-.theme-casadelrio .spec-item svg,
+.theme-casadelrio .spec-card h4,
+.theme-casadelrio .spec-icon svg,
+.theme-casadelrio .mini-stat svg,
 .theme-casadelrio .point-icon svg,
 .theme-casadelrio .location-title {
   color: #5D632B !important;
+}
+
+.theme-casadelrio .plano-features-list li::before {
+  content: '✓';
+  color: #5D632B;
 }
 
 .theme-casadelrio .planos-tag,
@@ -299,42 +352,60 @@
 }
 
 .theme-duplex {
-  background-color: #ebe9e4 !important;
+  background-color: #eae8e3 !important;
 }
 
 .theme-duplex .back-btn,
 .theme-duplex .planos-title,
-.theme-duplex .plano-specs h3,
-.theme-duplex .spec-item svg,
+.theme-duplex .spec-card h4,
+.theme-duplex .spec-icon svg,
+.theme-duplex .mini-stat svg,
 .theme-duplex .point-icon svg,
 .theme-duplex .location-title {
-  color: #5C5955 !important;
+  color: #5B5956 !important;
+}
+
+.theme-duplex .plano-features-list li::before {
+  content: '✓';
+  color: #5B5956;
 }
 
 .theme-duplex .planos-tag,
 .theme-duplex .location-tag {
-  color: #5C5955 !important;
-  background-color: #e5e4e2 !important;
+  color: #5B5956 !important;
+  background-color: rgba(91, 89, 86, 0.1) !important;
+  border: 1px solid rgba(91, 89, 86, 0.2);
 }
 
 .theme-duplex .tab-btn.active,
 .theme-duplex .btn-brochure,
 .theme-duplex .btn-google-maps {
-  background-color: #5C5955 !important;
+  background-color: #5B5956 !important;
   color: white !important;
-  border-color: #5C5955 !important;
+  border-color: #5B5956 !important;
+}
+
+.theme-duplex .btn-brochure:hover,
+.theme-duplex .btn-google-maps:hover {
+  background-color: #464442 !important;
 }
 .theme-mitre {
-  background-color: #e8e2e0 !important;
+  background-color: #eae8e3 !important;
 }
 
 .theme-mitre .back-btn,
 .theme-mitre .planos-title,
-.theme-mitre .plano-specs h3,
-.theme-mitre .spec-item svg,
+.theme-mitre .spec-card h4,
+.theme-mitre .spec-icon svg,
+.theme-mitre .mini-stat svg,
 .theme-mitre .point-icon svg,
 .theme-mitre .location-title {
-  color: #5d4d4a !important;
+  color: #64514B!important;
+}
+
+.theme-mitre .plano-features-list li::before {
+  content: '✓';
+  color: #5d4d4a;
 }
 
 .theme-mitre .planos-tag,
@@ -360,7 +431,7 @@
 }
 
 .theme-mitre .planos-title span,
-.theme-mitre .spec-item span {
+.theme-mitre .mini-stat span {
   color: #7a6a67 !important;
 }
 
@@ -373,16 +444,22 @@
    Cambia los colores cuando tengas el diseño
 ========================================= */
 .theme-nuevo {
-  background-color: #f8fafc !important; /* Color de fondo principal */
+  background-color: #eae8e3 !important; /* Color de fondo principal */
 }
 
 .theme-nuevo .back-btn,
 .theme-nuevo .planos-title,
-.theme-nuevo .plano-specs h3,
-.theme-nuevo .spec-item svg,
+.theme-nuevo .spec-card h4,
+.theme-nuevo .spec-icon svg,
+.theme-nuevo .mini-stat svg,
 .theme-nuevo .point-icon svg,
 .theme-nuevo .location-title {
   color: #334155 !important; /* Color de textos e iconos */
+}
+
+.theme-nuevo .plano-features-list li::before {
+  content: '✓';
+  color: #334155;
 }
 
 .theme-nuevo .planos-tag,
@@ -424,4 +501,828 @@
   .plano-img-wrapper {
     height: 300px; /* Altura más cómoda para celulares */
   }
+}
+
+/* =========================================
+   HERO DEL DETALLE DEL PROYECTO (BANNER)
+========================================= */
+.detail-hero-banner {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  left: 50%;
+  transform: translateX(-50%); /* Truco para romper el contenedor y ocupar 100% */
+  border-radius: 0;
+  padding: 80px 40px;
+  margin-top: -60px; /* Absorbe el espacio superior para pegar la imagen al techo */
+  margin-bottom: 60px;
+  display: flex;
+  justify-content: center; /* Centra el contenido interior */
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.detail-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.detail-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: dynamicMotion 12s ease-in-out infinite alternate;
+}
+
+@keyframes dynamicMotion {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.2) translate(-2%, 2%); }
+}
+
+.detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 40%, rgba(15, 23, 42, 0.1) 100%);
+  z-index: 1;
+}
+
+.detail-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1300px; /* Alineado con el resto del contenido de la página */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .back-btn {
+  color: #cbd5e1 !important;
+  margin-bottom: 40px;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .back-btn:hover {
+  color: #ffffff !important;
+  opacity: 1;
+  transform: translateX(-5px);
+}
+
+.projects-section.is-viewing-details .detail-hero-content .planos-tag {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-hero-title {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  color: #ffffff !important;
+  letter-spacing: -2px;
+  margin: 20px 0;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-hero-title span {
+  color: #94a3b8 !important;
+  font-weight: 300;
+  display: block;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-hero-desc {
+  color: #ffffff;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  font-weight: 500;
+  max-width: 750px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.detail-hero-tabs {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 12px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: auto;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  position: relative;
+  border: none;
+  padding: 12px 24px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn.active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   DROPDOWN DE TIPOLOGÍAS
+========================================= */
+.custom-dropdown-hover {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-selected-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 220px;
+  gap: 15px;
+}
+
+@media (hover: hover) {
+  .custom-dropdown-hover:hover .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown-options {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 100%;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 100;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+@media (hover: hover) {
+  .custom-dropdown-hover:hover .dropdown-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.custom-dropdown-hover.is-open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.custom-dropdown-hover.is-open .dropdown-options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-options .detail-tab-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 20px;
+  margin: 0;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  box-shadow: none !important;
+  box-sizing: border-box; /* Obliga al padding a quedarse dentro del ancho */
+}
+
+.dropdown-options .detail-tab-btn:hover,
+.dropdown-options .detail-tab-btn.active {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  transform: none !important; /* Evita que el botón "salte" o se desajuste */
+}
+
+.dropdown-options .detail-tab-btn::after {
+  display: none !important; 
+}
+
+/* TOOLTIP HOVER PARA BOTONES DE TIPOLOGÍA */
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn::after {
+  content: attr(data-status);
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn.is-sold::after {
+  background: #dc2626;
+  color: white;
+}
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn.is-available::after {
+  background: #10b981;
+  color: white;
+}
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn {
+  background: rgba(16, 185, 129, 0.9) !important;
+  color: white !important;
+  border: 1px solid rgba(16, 185, 129, 0.5) !important;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn:hover {
+  background: #10b981 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+/* =========================================
+   FLECHA ANIMADA (SCROLL DOWN)
+========================================= */
+.scroll-down-indicator {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  animation: bounceArrow 2s infinite;
+  transition: color 0.3s ease;
+}
+
+.scroll-down-indicator:hover {
+  color: #ffffff;
+}
+
+@keyframes bounceArrow {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) translateX(-50%);
+  }
+  40% { transform: translateY(-10px) translateX(-50%); }
+  60% { transform: translateY(-5px) translateX(-50%); }
+}
+
+/* =========================================
+   COLORES DEL TÍTULO PARA CADA PROYECTO
+========================================= */
+
+/* Color del título en Casas del Río */
+.projects-section.theme-casadelrio .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important; /* Lo hacemos bien grueso e imponente */
+  color: #f0f5b8 !important; /* Un verde lima sólido y brillante */
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6); /* Sombra oscura para despegarlo del fondo */
+}
+
+/* Color del título en Duplex Libertad */
+.projects-section.theme-duplex .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important; /* Mismo grosor que Casas del Río */
+  color: #d1cfcd !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+   TOQUE TAUPE PARA DUPLEX LIBERTAD (BANNER)
+========================================= */
+.theme-duplex .detail-hero-overlay {
+  background: linear-gradient(135deg, rgba(28, 31, 37, 0.8) 40%, rgba(91, 89, 86, 0.4), rgba(91, 89, 86, 0.6) 100%);
+}
+
+.projects-section.theme-duplex .detail-hero-content .detail-brochure-btn {
+  background: #5B5956 !important;
+  border-color: #5B5956 !important;
+}
+
+.projects-section.theme-duplex .detail-hero-content .detail-brochure-btn:hover {
+  background: #464442 !important;
+}
+
+.projects-section.theme-duplex .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-duplex .detail-hero-content .detail-tab-btn.active {
+  background: #5B5956 !important;
+  color: #ffffff !important;
+  border-color: #5B5956 !important;
+}
+
+/* Color del título en Edificio Mitre */
+.projects-section.theme-mitre .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important;
+  color: #f4ebe9 !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+   TOQUE CAFÉ PARA EDIFICIO MITRE (BANNER)
+========================================= */
+.theme-mitre .detail-hero-overlay {
+  background: linear-gradient(135deg, rgba(30, 20, 18, 0.85) 40%, rgba(93, 77, 74, 0.4), rgba(93, 77, 74, 0.6) 100%);
+}
+
+.projects-section.theme-mitre .detail-hero-content .detail-brochure-btn {
+  background: #5d4d4a !important;
+  border-color: #5d4d4a !important;
+}
+
+.projects-section.theme-mitre .detail-hero-content .detail-brochure-btn:hover {
+  background: #463a38 !important;
+}
+
+.projects-section.theme-mitre .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-mitre .detail-hero-content .detail-tab-btn.active {
+  background: #5d4d4a !important;
+  color: #ffffff !important;
+  border-color: #5d4d4a !important;
+}
+
+/* =========================================
+   TOQUE VERDE PARA CASAS DEL RÍO (BANNER)
+========================================= */
+.theme-casadelrio .detail-hero-overlay {
+  /* Gradiente verde oscuro y elegante característico del proyecto */
+  background: linear-gradient(135deg, rgba(2, 4, 0, 0.619) 50% , rgba(107, 163, 90, 0.163) , rgba(78, 157, 9, 0.245) 100%);
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .detail-brochure-btn {
+  background: rgb(93, 99, 43) !important;
+  border-color: #5D632B !important;
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .detail-brochure-btn:hover {
+  background: #44481b !important;
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn.active {
+  background: #5D632B !important;
+  color: #ffffff !important;
+  border-color: #5D632B !important;
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .planos-tag {
+  color: #d9f99d !important;
+  border-color: rgba(217, 249, 157, 0.3);
+}
+
+.projects-section.theme-duplex .detail-hero-content .planos-tag {
+  color: #e5e4e2 !important;
+  border-color: rgba(229, 228, 226, 0.3);
+}
+
+.projects-section.theme-mitre .detail-hero-content .planos-tag {
+  color: #e2dbda !important;
+  border-color: rgba(226, 219, 218, 0.3);
+}
+
+@media (max-width: 768px) {
+  .detail-hero-banner {
+    padding: 80px 20px 40px; /* Más espacio superior en celular */
+  }
+  .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);
+  }
+  .theme-casadelrio .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(2, 4, 0, 0.566) 60% , rgba(107, 163, 90, 0.228) , rgba(87, 93, 81, 0.245) 100%);
+  }
+  .theme-duplex .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 50%, rgba(91, 89, 86, 0.3) 100%);
+  }
+  .theme-mitre .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(20, 15, 14, 0.9) 50%, rgba(93, 77, 74, 0.3) 100%);
+  }
+  .projects-section.is-viewing-details .detail-hero-content .detail-hero-title {
+    font-size: 2.5rem;
+  }
+  .detail-hero-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+    gap: 15px;
+  }
+  .detail-hero-tabs .planos-tabs {
+    display: flex;
+    width: 100%;
+    overflow: visible; /* Fundamental para que el menú pueda salir de la tarjeta */
+  }
+  .dropdown-selected-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .projects-section.is-viewing-details .detail-hero-content .detail-tab-btn {
+    flex: 0 0 auto; /* Evita que los botones se encojan */
+    width: auto;
+    white-space: nowrap; /* Mantiene el texto en una sola línea */
+    text-align: center;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+  .projects-section.is-viewing-details .detail-hero-content .detail-tab-btn::after {
+    display: none; /* Ocultar tooltip en celulares para que no desborde la pantalla */
+  }
+  .projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn {
+    justify-content: center;
+    width: 100%;
+    /* Efecto Glassmorphism para el botón en celular */
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* =========================================
+   CARRUSEL CENTRADO (Cover Flow)
+========================================= */
+.project-detail-carousel {
+  position: relative;
+  width: 90vw; /* Ocupa el 94% de la pantalla */
+  height: 600px; /* Más alto e imponente */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px 0 80px 0;
+  overflow: hidden;
+}
+
+.pd-carousel-track {
+  position: relative;
+  width: 100%;
+  max-width: none; /* Quitamos el límite para que se pueda estirar */
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pd-slide {
+  position: absolute;
+  width: 55vw; /* La tarjeta central es dinámica y gigante */
+  max-width: 950px;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(0) scale(0.8);
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.pd-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+  transition: filter 0.6s ease;
+}
+
+.pd-slide.active {
+  opacity: 1;
+  z-index: 3;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+  box-shadow: 0 20px 30px rgba(2, 2, 2, 0.3);
+}
+
+.pd-slide.active img {
+  filter: brightness(1);
+}
+
+.pd-slide.prev {
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(-50%) scale(0.85); /* Las empujamos un poco más hacia los bordes */
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pd-slide.next {
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(50%) scale(0.85);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pd-nav-btn {
+  position: absolute;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #0f172a;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pd-nav-btn:hover {
+  background: #0f172a;
+  color: white;
+}
+
+.pd-nav-btn.prev { left: 2vw; }
+.pd-nav-btn.next { right: 2vw; }
+
+@media (max-width: 768px) {
+  .project-detail-carousel { width: 100vw; height: 400px; margin: 30px 0; }
+  .pd-slide { width: 80vw; height: 300px; }
+  .pd-slide.prev { transform: translateX(-40%) scale(0.85); }
+  .pd-slide.next { transform: translateX(40%) scale(0.85); }
+  .pd-nav-btn { width: 40px; height: 40px; }
+  .pd-nav-btn.prev { left: 10px; }
+  .pd-nav-btn.next { right: 10px; }
+  .planos-content { width: 100%; }
+}
+
+/* =========================================
+   NUEVA GRILLA DE 3 TARJETAS (ESPECIFICACIONES)
+========================================= */
+.specs-grid-wrapper {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 40px !important;
+  width: 90vw !important;
+  max-width: 1600px !important;
+  align-items: stretch;
+}
+
+.spec-card {
+  display: flex !important;
+  flex-direction: column;
+  aspect-ratio: 1 / 1 !important; /* Hacemos que las tarjetas sean cuadradas */
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Mini Carrusel de Texto (Card 1) --- */
+.spec-card.highlight-card {
+  position: relative;
+  overflow: hidden !important;
+  padding: 0 !important; /* Reseteamos el padding porque lo maneja cada slide */
+}
+
+.text-slide {
+  position: absolute;
+  inset: 0;
+  padding: 25px;
+  padding-bottom: 35px; /* Espacio para los puntitos */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease-in-out;
+  overflow-y: auto; /* Solo permite scroll interno si el texto es muy largo */
+  scrollbar-width: none;
+}
+
+.text-slide::-webkit-scrollbar {
+  display: none;
+}
+
+.text-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.text-carousel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+/* Colores temáticos para el punto activo de cada proyecto */
+.projects-section.theme-casadelrio .text-dot.active { background-color: #5D632B !important; }
+.projects-section.theme-duplex .text-dot.active { background-color: #5B5956 !important; }
+.projects-section.theme-mitre .text-dot.active { background-color: #5d4d4a !important; }
+.projects-section.theme-nuevo .text-dot.active { background-color: #334155 !important; }
+
+
+.card-section {
+  margin-top: 15px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 15px;
+}
+
+.card-section h5 {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.terminacion-item {
+  margin-bottom: 15px;
+}
+
+.terminacion-item strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.terminacion-item span {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.plano-features-list.small-list {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+/* --- Estilos para iconos personalizados en listas --- */
+.plano-features-list li.has-custom-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plano-features-list li.has-custom-icon::before {
+  display: none; /* Quitamos el tilde por defecto de CSS */
+}
+
+.custom-list-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Coloreamos los íconos automáticamente según el proyecto */
+.theme-casadelrio .custom-list-icon { color: #5D632B; }
+.theme-duplex .custom-list-icon { color: #5B5956; }
+.theme-mitre .custom-list-icon { color: #5d4d4a; }
+.theme-nuevo .custom-list-icon { color: #334155; }
+
+/* --- Mini Carrusel de Imágenes --- */
+.mini-card-carousel {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  min-height: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.mini-carousel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.mini-carousel-img.active {
+  opacity: 1;
+}
+
+.mini-carousel-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.mini-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.mini-dot.active {
+  background: #ffffff;
+  transform: scale(1.2);
+}
+
+/* =========================================
+   LIGHTBOX / AMPLIACIÓN DE IMÁGENES
+========================================= */
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  z-index: 10000;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.1);
+}
+
+.lightbox-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+@media (max-width: 968px) {
+  .specs-grid-wrapper {
+    grid-template-columns: 1fr !important;
+    width: 100% !important; /* En celulares vuelve a su tamaño normal para no desbordar */
+    gap: 20px !important;
+  }
+  .spec-card {
+    aspect-ratio: auto !important; /* En celular quitamos lo cuadrado para que no queden muy altas */
+  }
+  .spec-card.highlight-card {
+    min-height: 550px; /* Evita que la tarjeta se vuelva invisible al tener texto flotante */
+  }
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+  }
+  .lightbox-nav.prev { left: 10px; }
+  .lightbox-nav.next { right: 10px; }
 }
