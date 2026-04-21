@@ -22,7 +22,7 @@ export const WhatsAppButton = () => {
 
   // Limpiamos el número para que sea solo dígitos (requerido por la API de wa.me)
   const phoneNumber =
-    siteConfig?.contact?.phone?.replace(/\D/g, "") || "5493810000000";
+    siteConfig?.contact?.phone?.replace(/\D/g, "") || "+5493813611025";
   const message =
     "¡Hola! Estoy interesado en los desarrollos de Molca. Me gustaría recibir más información."; // <-- Cambia este texto si lo deseas
 
