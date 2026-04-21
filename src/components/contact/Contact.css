@@ -225,3 +225,27 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 70px 0;
+  }
+  .contact-container {
+    padding: 0 20px;
+  }
+  .contact-header {
+    margin-bottom: 40px;
+  }
+  .contact-info,
+  .contact-form-wrapper {
+    padding: 30px 20px;
+    border-radius: 20px;
+  }
+  .info-item {
+    gap: 15px;
+  }
+  .form-group input,
+  .form-group textarea {
+    padding: 12px 15px;
+  }
+}
