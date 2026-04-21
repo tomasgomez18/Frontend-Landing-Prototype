@@ -119,12 +119,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 25px;
+  padding: 4px 20px;
 }
 .brand {
   font-weight: 900;
   letter-spacing: -1px;
-  font-size: 20px;
+  font-size: 15px;
 }
 .nav-mobile-menu {
   display: none;
