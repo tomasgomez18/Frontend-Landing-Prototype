@@ -30,8 +30,53 @@ const CR5 = getImageUrl(
 const CR6 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011051/CR9_vtwjkz.png",
 );
+const CR7 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012123/CR7_j1hrqh.png",
+);
+const CR8 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012100/CR2_q4zwmq.png",
+);
+const CR9 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304669/casa_A_p_baja_wxe7xa.png",
+);
+const CR10 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776644855/Dise%C3%B1o_sin_t%C3%ADtulo_19_hhfgat.png",
+);
+const CR11 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304699/AXO_A_PB_qlmtsn.png",
+);
+const CR12 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304697/AXO_A_PA_f09uo9.png",
+);
+const CR13 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776724157/Dise%C3%B1o_sin_t%C3%ADtulo_24_wso5wc.png",
+);
+const CR14 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012106/CR4_xiwqge.png",
+);
+const CR15 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776483608/CR8_xflevr.webp",
+);
+const CR16 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304698/AXO_ByC_tfo1zt.png",
+);
+const CR17 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776643727/Dise%C3%B1o_sin_t%C3%ADtulo_17_bsha7k.png",
+);
+const CR18 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304671/casa_C_rytwuu.png",
+);
+const CR19 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776022075/DORM_1_a_wp1lsa.png",
+);
+const CR20 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776718837/Captura_de_pantalla_2026-04-20_180009_bcbj4p.png",
+);
+const CR21 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776721881/Dise%C3%B1o_sin_t%C3%ADtulo_20_dspgbs.png",
+);
 const DL1 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011955/DL1_pxrma1.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776726198/Dise%C3%B1o_sin_t%C3%ADtulo_26_d50hkq.png",
 );
 const DL2 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011961/DL3_ujddvs.png",
@@ -41,6 +86,18 @@ const DL3 = getImageUrl(
 );
 const DL4 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011958/DL2_nhncaa.png",
+);
+const DL5 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776740142/Dise%C3%B1o_sin_t%C3%ADtulo_27_apk8f2.png",
+);
+const DL6 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304753/axo_planta_baja_ffacer.png",
+);
+const DL7 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304752/axo_planta_alta_am5ayd.png",
+);
+const DL8 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776743155/Captura_de_pantalla_2026-04-21_004501_rz22zp.png",
 );
 
 const EM1 = getImageUrl(
@@ -58,6 +115,27 @@ const EM4 = getImageUrl(
 const EM5 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
 );
+const EM6 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
+);
+const EM7 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776744118/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
+);
+
+// --- NUEVAS IMÁGENES EDIFICIO MITRE ---
+const EM8 = getImageUrl("URL_PLANO_MITRE_GENERAL");
+const EM9 = getImageUrl("URL_AXO_MITRE_GENERAL");
+const EM10 = getImageUrl("URL_PLANO_TIPOLOGIA_A");
+const EM11 = getImageUrl("URL_AXO_TIPOLOGIA_A");
+const EM12 = getImageUrl("URL_PLANO_TIPOLOGIA_B");
+const EM13 = getImageUrl("URL_AXO_TIPOLOGIA_B");
+const EM14 = getImageUrl("URL_PLANO_TIPOLOGIA_C");
+const EM15 = getImageUrl("URL_AXO_TIPOLOGIA_C");
+const EM16 = getImageUrl("URL_PLANO_TIPOLOGIA_D");
+const EM17 = getImageUrl("URL_AXO_TIPOLOGIA_D");
+const EM18 = getImageUrl("URL_PLANO_TIPOLOGIA_E");
+const EM19 = getImageUrl("URL_AXO_TIPOLOGIA_E");
+const EM20 = getImageUrl("URL_MAPA_MITRE");
 
 const LogoCR = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012162/LOGO1_bukdkc.png",
@@ -72,30 +150,136 @@ const LogoEM = getImageUrl(
 // const NP1 = getImageUrl("molca/NuevoProyecto/NP1.png");
 // const LogoNP = getImageUrl("molca/NuevoProyecto/LOGO1.png");
 
-const projectsData = [
+export const projectsData = [
   {
     id: 1,
     name: "Casas del Río",
     location: "San Lorenzo, Salta",
-    status: "Disponible",
+    status: "EN OBRA",
     category: "Casas del Rio",
     image: CR1,
     logo: LogoCR,
+    headerImage: CR7,
+    description:
+      "Ubicado en una de las zonas más tranquilas de San Lorenzo. Un desarrollo residencial pensado para quienes buscan vivir mejor, en equilibrio con la naturaleza, sin resignar confort ni ubicación. Cada metro cuadrado está diseñado para aprovechar la luz natural y potenciar la conexión armónica con el exterior.",
     brochureUrl: CasasDelRioBrochure,
     themeClass: "theme-casadelrio",
     carouselImages: [CR2, CR3, CR4, CR5, CR6],
+    technicalSpecs: [
+      {
+        icon: "Award",
+        title: "Calidad y Servicios",
+        features: [
+          "Servicios y Terminaciones",
+          "Carpintería de aluminio con DVH",
+          "Pisos de porcelanato",
+          "Artefactos y grifería de primera calidad",
+          "Mesadas de granito",
+          "Muebles bajo mesada en MDF",
+          "Preinstalación para aire acondicionado y calefacción",
+        ],
+      },
+    ],
     planos: [
       {
         id: 101,
-        tipo: "Casas del Rio",
-        sup: "141,84m²",
+        tipo: "TIPOLOGÍA a",
+        vendida: true,
+        subtitle: "Casa de 2 Plantas",
+        sup: "126 m²",
+
+        img: CR2,
+        carouselImages: [CR4, CR8, CR21, CR14], // <-- AQUÍ PUEDES AGREGAR/QUITAR IMÁGENES PARA LA TIPOLOGÍA A
+        axonometriaImages: [CR11, CR12], // <-- IMÁGENES AXONOMETRÍA TIPOLOGÍA A
+        planoImages: [CR9, CR10], // <-- IMÁGENES PLANO TIPOLOGÍA A
+        technicalSpecs: [
+          // <-- AQUÍ DEFINES LAS ESPECIFICACIONES SOLO PARA ESTA TIPOLOGÍA
+          {
+            icon: "Award",
+            title: "Terminaciones Tipología a",
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Muebles bajo mesada en MDF",
+              "Preinstalación para aire acondicionado y calefacción",
+            ],
+          },
+        ],
+        features: [
+          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "2 Dormitorios", icon: "BedDouble" },
+          { text: "2 Baños", icon: "Bath" },
+          { text: "Galería con asador", icon: "FlameKindling" },
+          { text: "Lavadero", icon: "WashingMachine" },
+          { text: "Terraza", icon: "Sun" },
+        ],
+      },
+      {
+        id: 102,
+        tipo: "TIPOLOGÍA b",
+        subtitle: "Casa de 1 Planta",
+        sup: "141,78 m²",
         dormitorios: "2",
         baños: "2",
         img: CR2,
-        detalle: "Casa con galería y asador.",
+        carouselImages: [CR15, CR6, CR3, CR13], // <-- IMÁGENES DIFERENTES PARA LA TIPOLOGÍA B
+        axonometriaImages: [CR16],
+        planoImages: [CR17],
+        technicalSpecs: [
+          // <-- ESPECIFICACIONES DIFERENTES PARA ESTA TIPOLOGÍA
+          {
+            icon: "Settings",
+            title: "Especificaciones Tipología B",
+            features: [
+              "Servicios y Terminaciones",
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Muebles bajo mesada en MDF",
+              "Preinstalación para aire acondicionado y calefacción",
+            ],
+          },
+        ],
+        features: [
+          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "2 Dormitorios", icon: "BedDouble" },
+          { text: "2 Baños", icon: "Bath" },
+          { text: "Galería con asador", icon: "FlameKindling" },
+          { text: "Lavadero", icon: "WashingMachine" },
+          { text: "Garage (2 autos)", icon: "Car" },
+        ],
+      },
+      {
+        id: 103,
+        tipo: "Tipología c",
+        subtitle: "Casa de 1 Planta",
+        sup: "141,84 m²",
+        dormitorios: "2",
+        baños: "2",
+        img: CR4,
+        carouselImages: [CR2, CR5, CR19, CR13],
+        axonometriaImages: [CR16],
+        planoImages: [CR18],
+        features: [
+          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "2 Dormitorios", icon: "BedDouble" },
+          { text: "2 Baños", icon: "Bath" },
+          { text: "Galería con asador", icon: "FlameKindling" },
+          { text: "Lavadero", icon: "WashingMachine" },
+          { text: "Garage (2 autos)", icon: "Car" },
+        ],
       },
     ],
     mapData: {
+      locationDesc:
+        "Casas del Río se encuentra en una zona estratégica, rodeada de naturaleza, con excelente conectividad y cercanía a los principales accesos, servicios y áreas comerciales de San Lorenzo.",
+      mapImage: CR20, // <--- IMAGEN DEL MAPA CASAS DEL RÍO
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28990.58941913101!2d-65.4851!3d-24.7335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941bc4a6007e5e01%3A0x6a2333b28f8042eb!2sVilla%20San%20Lorenzo%2C%20Salta!5e0!3m2!1ses!2sar!4v1710000000000",
       linkUrl: "https://maps.app.goo.gl/XZmZg2dbMKSggiFF7",
@@ -109,116 +293,313 @@ const projectsData = [
   },
   {
     id: 2,
-    name: "Duplex Libertad",
-    location: "San Lorenzo, Salta",
-    status: "Disponible",
-    category: "Duplex Libertad",
+    name: "Dúplex Libertad",
+    location: "Salta Capital",
+    status: "EN OBRA",
+    category: "Dúplex Libertad",
     image: DL1,
     logo: LogoDL,
+    description:
+      "Libertad nace como un punto de partida: un lugar estratégico para quienes eligen construir una nueva etapa, con visión, con acción y con propósito. Estos dúplex están pensados para acompañarte en ese camino, donde cada día suma, cada paso cuenta y el futuro se construye desde el presente.",
     brochureUrl: DuplexLibertadBrochure,
     themeClass: "theme-duplex",
     carouselImages: [DL2, DL3, DL4, DL1],
+    technicalSpecs: [
+      {
+        icon: "Award",
+        title: "Calidad y Servicios",
+        features: [
+          "Carpintería de aluminio con DVH",
+          "Pisos cerámicos",
+          "Artefactos y grifería de primera calidad",
+          "Mesadas de granito",
+          "Muebles bajo mesada en MDF",
+          "Placares en dormitorios",
+          "Preinstalación para aire acondicionado",
+        ],
+      },
+    ],
     planos: [
       {
         id: 201,
-        tipo: "Duplex Libertad",
-        sup: "87,37m²",
-        dormitorios: "2",
-        baños: "2",
-        img: DL2,
-        detalle: "Dos plantas, cochera propia.",
+        tipo: "DÚPLEX LIBERTAD",
+        subtitle: "Dúplex 2 Plantas",
+        sup: "87,37 m²",
+        img: DL5,
+        carouselImages: [DL1, DL2, DL3, DL4],
+        axonometriaImages: [DL6, DL7] /* 0: Planta Baja, 1: Planta Alta */,
+        planoImages: [
+          DL5,
+          DL5,
+        ] /* 0: Planta Baja, 1: Planta Alta (Es la misma imagen) */,
+        floorData: [
+          {
+            subtitle: "Planta Baja",
+            sup: "48,23 m²",
+            features: [
+              { text: "Living-Comedor", icon: "Sofa" },
+              { text: "Cocina", icon: "Utensils" },
+              { text: "1 Toilette", icon: "Bath" },
+              { text: "Jardín", icon: "Sprout" },
+              { text: "Galería con asador", icon: "FlameKindling" },
+              { text: "Estacionamiento", icon: "Car" },
+            ],
+          },
+          {
+            subtitle: "Planta Alta",
+            sup: "39,14 m²",
+            features: [
+              { text: "2 Dormitorios", icon: "BedDouble" },
+
+              { text: "1 Baño", icon: "Bath" },
+            ],
+          },
+        ],
       },
     ],
     mapData: {
+      locationDesc:
+        "Ubicado en la zona del Hiper Libertad, este proyecto es el punto de proyección perfecto. Te conecta rápido, sin depender del centro. Ideal para quienes están en etapa de crecimiento.",
+      mapImage: DL8, // <--- IMAGEN DEL MAPA DUPLEX LIBERTAD (Cambiala luego)
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
       linkUrl: "https://maps.app.goo.gl/UsiLAWKudGtk7sfaA",
       points: [
-        { name: "Av. Aconquija", time: "1 min", icon: "MapPin" },
-        { name: "Solar del Cerro", time: "3 min", icon: "ShoppingBag" },
-        { name: "Colegios de Zona", time: "4 min", icon: "BookOpen" },
-        { name: "Yerba Buena Shopping", time: "4 min", icon: "Coffee" },
+        { name: "Hiper Libertad", time: "2 min", icon: "ShoppingBag" },
+        { name: "Jockey Club", time: "5 min", icon: "MapPin" },
+        { name: "Centro de Convenciones", time: "5 min", icon: "Users" },
+        { name: "Paseo Libertad", time: "2 min", icon: "Users" },
       ],
     },
   },
   {
     id: 3,
-    name: "Edificio Mitre",
-    location: "San Lorenzo, Salta",
-    status: "Disponible",
+    name: "Mitre 2695",
+    location: "Salta Capital",
+    status: "EN DESARROLLO",
     category: "Edificio Mitre",
-    image: EM1,
+    image: EM7,
     logo: LogoEM,
+    description:
+      "Ubicado en una zona privilegiada de Salta, Mitre 2695 redefine el concepto de vivir en la ciudad. Un desarrollo diseñado con altos estándares de calidad, espacios luminosos y terminaciones exclusivas para quienes buscan confort, seguridad y cercanía a todo.",
     brochureUrl: EdificioMitreBrochure,
     themeClass: "theme-mitre",
     carouselImages: [EM2, EM5, EM4, EM3],
+    technicalSpecs: [
+      {
+        icon: "Award",
+        title: "Calidad y Servicios",
+        features: [
+          "Carpintería de aluminio con DVH",
+          "Pisos de porcelanato",
+          "Artefactos y grifería de primera calidad",
+          "Mesadas de granito",
+          "Muebles bajo mesada en MDF",
+          "Preinstalación para aire acondicionado y calefacción",
+        ],
+      },
+    ],
     planos: [
       {
-        id: 301,
-        tipo: "1er Piso",
-        sup: "86,25m²",
-        dormitorios: "2",
-        baños: "2",
+        id: 300,
+        tipo: "MITRE 2695",
+        subtitle: "General del Edificio",
+        sup: "Múltiples unidades",
         img: EM1,
-        detalle: "Con balcon 9.41m²",
+        carouselImages: [EM1, EM2, EM5, EM3, EM4],
+        axonometriaImages: [EM9, EM3] /* [0: Planta Baja, 1: Terraza] */,
+        planoImages: [EM8, EM2] /* [0: Planta Baja, 1: Terraza] */,
+        leftTitle: "Servicios",
+        rightTitle: "Terminaciones",
+        floorData: [
+          {
+            tabLabel: "Planta Baja",
+            subtitle: "Planta Baja",
+            subtitle2: "adsdddsssdasa",
+            features: [
+              "Agua y electricidad",
+              "Equipo de administración propio",
+              "Expensas accesibles",
+              "Instalaciones 100% eléctricas",
+              "Preinstalación para aire acondicionado",
+              "Pet Friendly",
+            ],
+          },
+          {
+            tabLabel: "Terraza",
+            subtitle: "Terraza",
+            sup: "Espacios comunes",
+            features: [
+              "Agua y electricidad",
+              "Equipo de administración propio",
+              "Expensas accesibles",
+              "Instalaciones 100% eléctricas",
+              "Preinstalación para aire acondicionado",
+              "Pet Friendly",
+            ],
+          },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Placard y muebles bajo mesada en MDF",
+            ],
+          },
+        ],
       },
       {
-        id: 401,
-        tipo: "2do Piso",
-        sup: "48,17m²",
-        dormitorios: "1",
-        baños: "1",
+        id: 301,
+        tipo: "TIPOLOGÍA a",
+        subtitle: "Depto. 1 Dormitorio",
+        sup: "48,17 m²",
         img: EM2,
-        detalle: "Con terraza 47,15m²",
+        carouselImages: [EM2, EM5, EM3],
+        axonometriaImages: [EM11],
+        planoImages: [EM10],
+        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+        features: [
+          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Cocina Integrada", icon: "Utensils" },
+          { text: "1 Dormitorio", icon: "BedDouble" },
+          { text: "1 Baño", icon: "Bath" },
+          { text: "Balcón con asador", icon: "FlameKindling" },
+          { text: "Cochera y Baulera", icon: "Car" },
+        ],
       },
       {
-        id: 501,
-        tipo: "3er, 4to, 5to y 6to Piso",
-        sup: "48,17m²",
-        dormitorios: "1",
-        baños: "1",
+        id: 302,
+        tipo: "TIPOLOGÍA b",
+        subtitle: "Depto. 2 Dormitorios",
+        sup: "86,25 m²",
+        img: EM1,
+        carouselImages: [EM1, EM4, EM2],
+        axonometriaImages: [EM13],
+        planoImages: [EM12],
+        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+        features: [
+          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "2 Dormitorios", icon: "BedDouble" },
+          { text: "2 Baños", icon: "Bath" },
+          { text: "Balcón con asador", icon: "FlameKindling" },
+          { text: "Cochera y Baulera", icon: "Car" },
+        ],
+      },
+      {
+        id: 303,
+        tipo: "TIPOLOGÍA c",
+        subtitle: "Depto. Tipología C",
+        sup: "Consultar m²",
         img: EM3,
-        detalle: "Con balcon 4,10m²",
+        carouselImages: [EM3, EM5, EM2],
+        axonometriaImages: [EM15],
+        planoImages: [EM14],
+        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+        features: [
+          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "Dormitorios", icon: "BedDouble" },
+          { text: "Baños", icon: "Bath" },
+          { text: "Cochera y Baulera", icon: "Car" },
+        ],
+      },
+      {
+        id: 304,
+        tipo: "TIPOLOGÍA d",
+        subtitle: "Depto. Tipología D",
+        sup: "Consultar m²",
+        img: EM4,
+        carouselImages: [EM4, EM1, EM3],
+        axonometriaImages: [EM17],
+        planoImages: [EM16],
+        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+        features: [
+          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "Dormitorios", icon: "BedDouble" },
+          { text: "Baños", icon: "Bath" },
+          { text: "Cochera y Baulera", icon: "Car" },
+        ],
+      },
+      {
+        id: 305,
+        tipo: "TIPOLOGÍA e",
+        subtitle: "Depto. Tipología E",
+        sup: "Consultar m²",
+        img: EM5,
+        carouselImages: [EM5, EM2, EM1],
+        axonometriaImages: [EM19],
+        planoImages: [EM18],
+        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+        features: [
+          { text: "Espacio Integrado", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "Baño", icon: "Bath" },
+        ],
       },
     ],
     mapData: {
+      mapImage: EM20, // <--- IMAGEN DEL MAPA EDIFICIO MITRE
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
       linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
       points: [
-        { name: "Plaza 9 de Julio", time: "5 min", icon: "MapPin" },
-        { name: "Zona Bancaria", time: "3 min", icon: "Clock" },
+        { name: "UNSA", time: "3 min", icon: "GraduationCap" },
+        { name: "UCASAL", time: "5 min", icon: "BookOpen" },
       ],
     },
   },
   {
     id: 4,
-    name: "Nuevo Proyecto", // Cambiar por el nombre real
-    location: "Ubicación a definir",
-    status: "Próximamente",
-    category: "Nuevo Proyecto",
+    name: "Torre Nova (Avance)",
+    location: "Salta Capital",
+    status: "LANZAMIENTO 2026",
+    category: "Avance de Obra",
     // TEMPORAL: Usamos las imágenes de Mitre para que no tire error.
     // Cuando las tengas, cambialas por las variables NP1, LogoNP, etc.
-    image: EM1,
+    image: EM4,
     logo: LogoEM,
     brochureUrl: null, // Aquí puedes importar el PDF cuando lo tengas
     themeClass: "theme-nuevo", // Define los colores en el CSS
-    carouselImages: [EM1, EM2, EM3],
+    carouselImages: [EM4, EM3, EM2],
     planos: [
       {
         id: 401,
-        tipo: "Planta Tipo",
-        sup: "0m²",
-        dormitorios: "0",
-        baños: "0",
-        img: EM1,
-        detalle: "Detalles del nuevo desarrollo próximamente...",
+        tipo: "Etapa 1: Hormigonado",
+        sup: "1200m²",
+        dormitorios: "-",
+        baños: "-",
+        img: EM4,
+        axonometriaImages: [EM4],
+        planoImages: [EM4],
+        detalle:
+          "Estructura principal y subsuelos en ejecución. Bases completadas al 100%.",
+      },
+      {
+        id: 402,
+        tipo: "Etapa 2: Mampostería",
+        sup: "1200m²",
+        dormitorios: "-",
+        baños: "-",
+        img: EM3,
+        axonometriaImages: [EM3],
+        planoImages: [EM3],
+        detalle: "Inicio de cerramientos perimetrales en los primeros 3 pisos.",
       },
     ],
     mapData: {
-      embedUrl: "https://www.google.com/maps/embed?pb=!1m18...", // Reemplazar con el mapa real
-      linkUrl: "https://www.google.com/maps",
-      points: [{ name: "Punto de interés 1", time: "5 min", icon: "MapPin" }],
+      mapImage: EM4, // <--- IMAGEN DEL MAPA NUEVO PROYECTO (Cambiala luego)
+      embedUrl:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
+      linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
+      points: [
+        { name: "Plaza Central", time: "5 min", icon: "MapPin" },
+        { name: "Zona Comercial", time: "2 min", icon: "ShoppingBag" },
+      ],
     },
   },
 ];
@@ -285,14 +666,15 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       <div className="projects-container">
         {viewingProject ? (
           <>
-            <button className="back-btn" onClick={handleBack}>
-              ← Volver a Proyectos
-            </button>
             <Plans
               data={viewingProject.planos}
               projectName={viewingProject.name}
               brochureUrl={viewingProject.brochureUrl}
               carouselImages={viewingProject.carouselImages}
+              technicalSpecs={viewingProject.technicalSpecs}
+              description={viewingProject.description}
+              onBack={handleBack}
+              headerImage={viewingProject.headerImage || viewingProject.image}
             />
             {viewingProject.mapData && (
               <Location
