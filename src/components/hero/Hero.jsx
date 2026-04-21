@@ -154,7 +154,7 @@ export const Hero = ({
                 <span className="info-val">
                   <AnimatedCounter prefix="+ " end={450000} delay={1200} />
                 </span>
-                <span className="info-lab">Metros cuadrados entregados</span>
+                <span className="info-lab">Metros cuadrados construidos</span>
               </div>
             </div>
           </div>
