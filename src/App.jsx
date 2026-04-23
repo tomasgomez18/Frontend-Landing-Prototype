@@ -7,12 +7,22 @@ export const App = () => {
   const [isViewingProject, setIsViewingProject] = useState(false);
 
   useEffect(() => {
+    // Evita que el navegador recuerde la posición de scroll al recargar (F5)
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     const lenis = new Lenis({
       duration: 1.0, 
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
     window.lenis = lenis; 
+    
+    // Forzamos a Lenis a anclarse arriba inmediatamente
+    lenis.scrollTo(0, { immediate: true });
+
     function raf(time) {
       lenis.raf(time)
       requestAnimationFrame(raf)
