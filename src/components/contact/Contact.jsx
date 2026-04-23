@@ -48,7 +48,7 @@ export const Contact = () => {
     setFormErrors(errors);
     
     if (Object.keys(errors).length === 0) {
-      alert("Formulario enviado correctamente!");
+      alert("¡Formulario enviado correctamente!");
       setFormValues({
         nombre: "",
         email: "",
@@ -115,6 +115,8 @@ export const Contact = () => {
                 src="/img/molca1.png"
                 alt="Molca Desarrolladora"
                 className="contact-brand-logo"
+              loading="lazy"
+              decoding="async"
               />
             </div>
           </motion.div>
