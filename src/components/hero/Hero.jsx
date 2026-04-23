@@ -103,7 +103,7 @@ export const Hero = ({
             y desarrollamos <span className="hero-gradient-text">futuro </span>
           </h1>
           <p className="hero-description">
-            Empresa especializada en proyectos comerciales y residenciales que combinan calidad constructiva, diseño funcional y una visión integral del entorno. Desde el diseño y la ingeniería hasta la experiencia final.
+          Empresa especializada en proyectos comerciales y residenciales que combinan calidad constructiva, diseño funcional y una visión integral del entorno. Cuidamos cada detalle, desde la ingeniería inicial hasta la experiencia final.
           </p>
           <div className="hero-location">
             <MapPin size={18} color="#ffffff" />
@@ -143,7 +143,7 @@ export const Hero = ({
                 <span className="info-val">
                   <AnimatedCounter prefix="+ " end={250} delay={1200} />
                 </span>
-                <span className="info-lab">Proyectos entregados</span>
+            <span className="info-lab">Proyectos Entregados</span>
               </div>
             </div>
             <div className="info-item">
@@ -154,9 +154,9 @@ export const Hero = ({
                 <span className="info-val">
                   <AnimatedCounter prefix="+ " end={450000} delay={1200} />
                 </span>
-                <span className="info-lab">Metros cuadrados construidos</span>
+            <span className="info-lab">Metros Cuadrados Construidos</span>
               </div>
-            </div>
+            </div> 
           </div>
         )}
       </div>
