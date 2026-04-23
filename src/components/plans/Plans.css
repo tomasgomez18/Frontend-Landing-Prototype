@@ -14,7 +14,7 @@
   text-transform: uppercase;
   letter-spacing: 4px;
   font-size: 11px;
-}
+} 
 
 .planos-title {
   font-size: 3rem;
@@ -172,17 +172,14 @@
 
 .molca-scatter-bg {
   position: absolute;
-  top: 0;
   top: -250px; /* Estiramos el contenedor hacia arriba para que invada el Hero */
   bottom: -250px; /* Estiramos hacia abajo para que invada el padding de Ubicación */
   left: 50%;
   transform: translateX(-50%);
   width: 100vw; /* 100% del ancho de la pantalla */
-  height: 100%;
   height: auto; /* Quitamos el 100% fijo para permitir que se estire */
   overflow: hidden; /* Evita que si un logo se sale de la pantalla aparezca la barra de scroll */
   pointer-events: none; /* No molesta al pasar el mouse por otras cosas */
-  z-index: 0;
   z-index: -1; /* Queda detrás de los planos, pero encima de los fondos vecinos */
 }
 
@@ -247,7 +244,6 @@
   border-radius: 12px;
   cursor: pointer;
   background: transparent;
-  color: var(--gris);
   color: #0f172a; /* Color oscuro/negro para cuando no está seleccionado */
   font-weight: 700;
   font-size: 16px;
