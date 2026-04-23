@@ -81,6 +81,7 @@ export const Plans = ({
   brochureUrl,
   carouselImages,
   technicalSpecs,
+  servicios,
   description,
   onBack,
   headerImage,
@@ -473,12 +474,185 @@ export const Plans = ({
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: "2rem",
+              gap: "0",
               position:
                 "relative" /* Necesario para que la marca de agua quede contenida aquí */,
             }}
           >
             <ProjectCarousel images={currentImages} isSold={selected.vendida} />
+
+            {/* === NUEVA SECCIÓN DE ESPECIFICACIONES HORIZONTALES === */}
+            <div className="typology-specs-section">
+              <div className="typology-specs-container">
+                {/* Columna 1: Logo y Título */}
+                <div className="typology-logo-col">
+                  {selected.typologyLogo ? (
+                    <img src={selected.typologyLogo} alt="Logo Tipología" />
+                  ) : (
+                    <div className="typology-logo-placeholder">
+                      <span>Logo</span>
+                      <span>Tipología</span>
+                    </div>
+                  )}
+                  <h3 className="typ-title-logo">
+                    {(() => {
+                      const text = currentFloorData.subtitle || selected.tipo;
+                      if (typeof text !== "string") return text;
+
+                      let part1 = text;
+                      let part2 = "";
+                      const lowerText = text.toLowerCase();
+
+                      if (lowerText.startsWith("casa de ")) {
+                        part1 = text.substring(0, 7);
+                        part2 = text.substring(8);
+                      } else if (lowerText.startsWith("Depto. de ")) {
+                        part1 = text.substring(0, 6);
+                        part2 = text.substring(7);
+                      } else if (lowerText.startsWith("dúplex ")) {
+                        part1 = text.substring(0, 6);
+                        part2 = text.substring(7);
+                      } else if (lowerText.startsWith("general del ")) {
+                        part1 = text.substring(0, 11);
+                        part2 = text.substring(12);
+                      }
+
+                      if (!part2) {
+                        return (
+                          <span className="typ-title-bottom">{part1}</span>
+                        );
+                      }
+
+                      return (
+                        <>
+                          <span className="typ-title-top">{part1}</span>
+                          <span className="typ-title-bottom">{part2}</span>
+                        </>
+                      );
+                    })()}
+                  </h3>
+                </div>
+
+                <div className="typ-divider"></div>
+
+                {/* Columna 2: Metros Cuadrados */}
+                <div className="typology-sup-col">
+                  {currentFloorData.sup && (
+                    <div className="typ-sup-block">
+                      <span className="typ-sup-val">
+                        {currentFloorData.sup}
+                      </span>
+                      <span className="typ-sup-lbl">Totales</span>
+                    </div>
+                  )}
+                  {currentFloorData.detalle && (
+                    <p className="typ-detalle">{currentFloorData.detalle}</p>
+                  )}
+                </div>
+
+                <div className="typ-divider"></div>
+
+                {/* Columna 3: Ambientes */}
+                <div className="typology-content-col">
+                  <div className="typ-specs-group">
+                    <h5 className="tech-h5">
+                      {selected.leftTitle || "Ambientes"}
+                    </h5>
+                    {(() => {
+                      let items = [];
+                      if (
+                        currentFloorData.features &&
+                        currentFloorData.features.length > 0
+                      ) {
+                        items = [...items, ...currentFloorData.features];
+                      } else {
+                        if (
+                          currentFloorData.dormitorios &&
+                          currentFloorData.dormitorios !== "-" &&
+                          currentFloorData.dormitorios !== "0"
+                        ) {
+                          items.push({
+                            text: `${currentFloorData.dormitorios} Dormitorios`,
+                            icon: "BedDouble",
+                          });
+                        }
+                        if (
+                          currentFloorData.baños &&
+                          currentFloorData.baños !== "-"
+                        ) {
+                          items.push({
+                            text: `${currentFloorData.baños} Baños`,
+                            icon: "Bath",
+                          });
+                        }
+                      }
+                      return (
+                        <div>
+                          {items.map((f, i) => {
+                            const isObj = typeof f === "object";
+                            const text = isObj ? f.text : f;
+                            const icon =
+                              isObj && f.icon ? (
+                                getFeatureIcon(f.icon)
+                              ) : (
+                                <ChevronRight size={16} />
+                              );
+                            return (
+                              <div key={i} className="tech-item">
+                                <span className="tech-icon-detail">{icon}</span>
+                                <span>{text}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
+                  </div>
+                </div>
+
+                {/* Columna NUEVA: Servicios */}
+                {servicios && servicios.length > 0 && (
+                  <>
+                    <div className="typ-divider"></div>
+                    <div className="typology-content-col">
+                      <div className="typ-specs-group">
+                        <h5 className="tech-h5">Servicios</h5>
+                        {servicios.map((s, i) => (
+                          <div key={i} className="tech-item">
+                            <span className="tech-bullet">•</span>
+                            <span>{s}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                <div className="typ-divider"></div>
+
+                {/* Columna 4: Calidad */}
+                <div className="typology-content-col">
+                  <div className="typ-specs-group">
+                    <h5 className="tech-h5">
+                      {selected.rightTitle || "Terminaciones"}
+                    </h5>
+                    {(() => {
+                      let list = [];
+                      currentSpecs.forEach((spec) => {
+                        if (spec.features) list = [...list, ...spec.features];
+                        else if (spec.desc) list.push(spec.desc);
+                      });
+                      return list.map((t, i) => (
+                        <div key={i} className="tech-item">
+                          <span className="tech-bullet">•</span>
+                          <span>{t}</span>
+                        </div>
+                      ));
+                    })()}
+                  </div>
+                </div>
+              </div>
+            </div>
 
             {/* === AQUÍ RENDERIZAREMOS EL NUEVO COMPONENTE === */}
             <div className="technical-view-main">
@@ -486,13 +660,17 @@ export const Plans = ({
               {selected.planoImages && selected.planoImages.length > 1 && (
                 <div className="tech-tabs-container">
                   {selected.planoImages.map((_, idx) => {
-                    // Nombra automáticamente Planta Baja, Planta Alta, Nivel 3...
+                    // Lee el nombre personalizado o usa el automático por defecto
                     const label =
-                      idx === 0
-                        ? "Planta Baja"
-                        : idx === 1
-                          ? "Planta Alta"
-                          : `Nivel ${idx + 1}`;
+                      selected.floorData &&
+                      selected.floorData[idx] &&
+                      selected.floorData[idx].tabLabel
+                        ? selected.floorData[idx].tabLabel
+                        : idx === 0
+                          ? "Planta Baja"
+                          : idx === 1
+                            ? "Planta Alta"
+                            : `Nivel ${idx + 1}`;
                     return (
                       <button
                         key={idx}
@@ -511,141 +689,30 @@ export const Plans = ({
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
               >
-                {/* Capa superpuesta (Izquierda): Especificaciones */}
+                {/* Capa superpuesta (Izquierda): Ahora es una Foto (Card Azul) */}
                 <div className="tech-specs-wrapper">
                   <div className="tech-specs-overlay">
-                    <div
-                      style={{
-                        marginBottom: "12px",
-                        borderBottom: "1px solid rgba(255,255,255,0.2)",
-                        paddingBottom: "12px",
-                      }}
-                    >
-                      <h3
-                        style={{
-                          color: "#ffffff",
-                          fontSize: "1.4rem",
-                          fontWeight: "800",
-                          marginBottom: "5px",
-                          letterSpacing: "-0.5px",
-                        }}
-                      >
-                        {currentFloorData.subtitle ||
-                          formatTipologia(selected.tipo)}
-                      </h3>
-                      {currentFloorData.sup && (
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                            color: "#f8fafc",
-                            fontSize: "0.95rem",
-                            fontWeight: "600",
-                            marginBottom: currentFloorData.detalle
-                              ? "6px"
-                              : "0",
-                          }}
-                        >
-                          <Square size={16} />
-                          <span>{currentFloorData.subtitle2}</span>
-                          <span>{currentFloorData.sup} Totales</span>
-                        </div>
-                      )}
-                      {currentFloorData.detalle && (
-                        <p
-                          style={{
-                            color: "#e2e8f0",
-                            fontSize: "0.9rem",
-                            lineHeight: "1.5",
-                            margin: 0,
-                          }}
-                        >
-                          {currentFloorData.detalle}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="tech-info-grid">
-                      <div className="tech-column">
-                        <h5 className="tech-h5">Ambientes</h5>
-                        {(() => {
-                          let items = [];
-                          // Agregamos las características de ambientes o el fallback
-                          if (
-                            currentFloorData.features &&
-                            currentFloorData.features.length > 0
-                          ) {
-                            items = [...items, ...currentFloorData.features];
-                          } else {
-                            if (
-                              currentFloorData.dormitorios &&
-                              currentFloorData.dormitorios !== "-" &&
-                              currentFloorData.dormitorios !== "0"
-                            ) {
-                              items.push({
-                                text: `${currentFloorData.dormitorios} Dormitorios`,
-                                icon: "BedDouble",
-                              });
-                            }
-                            if (
-                              currentFloorData.baños &&
-                              currentFloorData.baños !== "-"
-                            ) {
-                              items.push({
-                                text: `${currentFloorData.baños} Baños`,
-                                icon: "Bath",
-                              });
-                            }
-                          }
-                          return (
-                            <div
-                              className={
-                                items.length > 2 ? "tech-list-2col" : ""
-                              }
-                            >
-                              {items.map((f, i) => {
-                                const isObj = typeof f === "object";
-                                const text = isObj ? f.text : f;
-                                const icon =
-                                  isObj && f.icon ? (
-                                    getFeatureIcon(f.icon)
-                                  ) : (
-                                    <ChevronRight size={16} />
-                                  );
-                                return (
-                                  <div key={i} className="tech-item">
-                                    <span className="tech-icon-detail">
-                                      {icon}
-                                    </span>
-                                    <span>{text}</span>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          );
-                        })()}
-                      </div>
-                      <div className="tech-column">
-                        <h5 className="tech-h5">
-                          {selected.rightTitle || "Calidad"}
-                        </h5>
-                        {(() => {
-                          let list = [];
-                          currentSpecs.forEach((spec) => {
-                            if (spec.features)
-                              list = [...list, ...spec.features];
-                            else if (spec.desc) list.push(spec.desc);
-                          });
-                          return list.map((t, i) => (
-                            <div key={i} className="tech-item">
-                              <span className="tech-bullet">•</span>
-                              <span>{t}</span>
-                            </div>
-                          ));
-                        })()}
-                      </div>
-                    </div>
+                    <img
+                      src={
+                        selected.specsImages && selected.specsImages[imageIndex]
+                          ? selected.specsImages[imageIndex]
+                          : selected.specsImage || selected.img
+                      }
+                      alt="Especificaciones Visuales"
+                      className="clickable-img"
+                      onClick={() =>
+                        setZoomedData({
+                          images: selected.specsImages || [
+                            selected.specsImage || selected.img,
+                          ],
+                          index:
+                            selected.specsImages &&
+                            selected.specsImages[imageIndex]
+                              ? imageIndex
+                              : 0,
+                        })
+                      }
+                    />
                   </div>
                 </div>
 
