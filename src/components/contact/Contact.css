@@ -1,7 +1,7 @@
 /* Nuevo estilo Glassmorphism para Contacto */
 .contact-section {
   padding: 100px 0;
-  background-color: #0f172a; /* Fondo oscuro elegante */
+  background-color: #0f3b62; /* Fondo oscuro elegante */
   position: relative;
   overflow: hidden;
   color: white;
@@ -59,7 +59,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 40px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
@@ -79,7 +79,7 @@
   background: rgba(16, 185, 129, 0.15);
   color: #10b981;
   padding: 15px;
-  border-radius: 16px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -152,7 +152,7 @@
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 15px 20px;
-  border-radius: 12px;
+  border-radius: 0;
   color: white;
   font-size: 1rem;
   transition: all 0.3s ease;
@@ -167,7 +167,7 @@
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #475569;
+  color: rgba(255, 255, 255, 0.7); /* Color más claro para que resalte */
 }
 
 .form-error {
@@ -188,7 +188,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50px;
+  border-radius: 0;
   color: white;
   font-size: 14px;
   font-weight: 600;
@@ -223,5 +223,29 @@
   }
   .form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 70px 0;
+  }
+  .contact-container {
+    padding: 0 20px;
+  }
+  .contact-header {
+    margin-bottom: 40px;
+  }
+  .contact-info,
+  .contact-form-wrapper {
+    padding: 30px 20px;
+    border-radius: 0;
+  }
+  .info-item {
+    gap: 15px;
+  }
+  .form-group input,
+  .form-group textarea {
+    padding: 12px 15px;
   }
 }

@@ -69,15 +69,15 @@
 /* Adaptación para celulares */
 @media (max-width: 768px) {
   .whatsapp-float-btn {
-    bottom: 35px;
-    right: 20px;
+    bottom: 110px !important;
+    right: 15px !important;
   }
   .wa-icon-wrapper {
-    width: 50px; /* Reducimos el tamaño del círculo */
-    height: 50px;
+    width: 50px !important; /* Reducimos el tamaño del círculo */
+    height: 50px !important;
   }
   .wa-icon-wrapper svg {
-    width: 26px; /* Achicamos proporcionalmente el icono de adentro */
-    height: 26px;
+    width: 26px !important; /* Achicamos proporcionalmente el icono de adentro */
+    height: 26px !important;
   }
 }

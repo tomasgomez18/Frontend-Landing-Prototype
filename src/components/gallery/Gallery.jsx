@@ -31,7 +31,7 @@ const galleryImages = [
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011484/DL5_lz0xql.png",
     ),
-    title: "Duplex Libertad",
+    title: "Dúplex Libertad",
     size: "small",
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",
@@ -86,7 +86,7 @@ const galleryImages = [
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011455/DL2_v35as8.png",
     ),
-    title: "Duplex Libertad",
+    title: "Dúplex Libertad",
     size: "small",
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",

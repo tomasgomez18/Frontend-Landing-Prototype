@@ -123,9 +123,6 @@ const EM4 = getImageUrl(
 const EM5 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
 );
-const EM6 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
-);
 const EM7 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776744118/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
 );
@@ -178,16 +175,13 @@ const LogoEM = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011868/LOGO1_o7sjkz.png",
 );
 
-// const NP1 = getImageUrl("molca/NuevoProyecto/NP1.png");
-// const LogoNP = getImageUrl("molca/NuevoProyecto/LOGO1.png");
-
 export const projectsData = [
   {
     id: 1,
     name: "Casas del Río",
     location: "San Lorenzo, Salta",
     status: "EN OBRA",
-    category: "Casas del Rio",
+    category: "Casas del Río",
     image: CR1,
     logo: LogoCR,
     headerImage: CR7,
@@ -215,7 +209,7 @@ export const projectsData = [
     planos: [
       {
         id: 101,
-        tipo: "TIPOLOGÍA a",
+        tipo: "TIPOLOGÍA A",
         vendida: true,
         subtitle: "Casa de 2 Plantas",
         sup: "126 m²",
@@ -253,7 +247,7 @@ export const projectsData = [
       },
       {
         id: 102,
-        tipo: "TIPOLOGÍA b",
+        tipo: "TIPOLOGÍA B",
         subtitle: "Casa de 1 Planta",
         sup: "141,78 m²",
         dormitorios: "2",
@@ -292,7 +286,7 @@ export const projectsData = [
       },
       {
         id: 103,
-        tipo: "Tipología c",
+        tipo: "TIPOLOGÍA C",
         subtitle: "Casa de 1 Planta",
         sup: "141,84 m²",
         dormitorios: "2",
