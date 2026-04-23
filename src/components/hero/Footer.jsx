@@ -12,6 +12,8 @@ export const Footer = () => {
           src="/img/molca1.png"
           alt="Molca Desarrolladora"
           className="footer-logo"
+          loading="lazy"
+          decoding="async"
         />
         <div className="footer-texts">
           <p className="footer-copyright">
@@ -19,7 +21,7 @@ export const Footer = () => {
             reservados.
           </p>
           <p className="footer-developer">
-            Desarrollo Web por <span>NexusCode</span>
+            Desarrollo Web by <span>NexusCode</span>
           </p>
         </div>
       </div>
