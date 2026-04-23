@@ -49,7 +49,7 @@ const CR12 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304697/AXO_A_PA_f09uo9.png",
 );
 const CR13 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776724157/Dise%C3%B1o_sin_t%C3%ADtulo_24_wso5wc.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776976278/WhatsApp_Image_2026-04-23_at_5.30.42_PM_wwtwsi.jpg",
 );
 const CR14 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012106/CR4_xiwqge.png",
@@ -70,7 +70,7 @@ const CR19 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776022075/DORM_1_a_wp1lsa.png",
 );
 const CR20 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776718837/Captura_de_pantalla_2026-04-20_180009_bcbj4p.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886718/CR_mapa_mspqdw.png",
 );
 const CR21 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776721881/Dise%C3%B1o_sin_t%C3%ADtulo_20_dspgbs.png",
@@ -97,9 +97,17 @@ const DL7 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304752/axo_planta_alta_am5ayd.png",
 );
 const DL8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776743155/Captura_de_pantalla_2026-04-21_004501_rz22zp.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886750/DL_mapa_hsdnux.png",
 );
-
+const DL9 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011958/DL2_nhncaa.png",
+);
+const DL10 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011967/DL5_xxeevb.png",
+);
+const DLLogo = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886748/DL_duplex_evtuaz.png",
+);
 const EM1 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011810/FRENTE_teo0bk.jpg",
 );
@@ -113,9 +121,6 @@ const EM4 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011783/EM4_gdqohs.png",
 );
 const EM5 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
-);
-const EM6 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
 );
 const EM7 = getImageUrl(
@@ -137,6 +142,29 @@ const EM18 = getImageUrl("URL_PLANO_TIPOLOGIA_E");
 const EM19 = getImageUrl("URL_AXO_TIPOLOGIA_E");
 const EM20 = getImageUrl("URL_MAPA_MITRE");
 
+// --- LOGOS DE TIPOLOGÍAS Y FOTOS PARA TARJETA AZUL ---
+const CRLOGOa = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886718/2plantas_u5al8x.png",
+); // <-- Reemplazar con el PNG de Cloudinary
+const CRLOGOb = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886717/1planta_legf8i.png",
+);
+const EMLOGO = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776976112/M_edificio_zobwdw.png",
+);
+const FotoCardAzulA = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776970745/DORM1_edit_hyighi.jpg",
+); // <-- Reemplazar con la foto de Cloudinary
+const FotoCardAzulB = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776971562/INT_0009_gcljdq.png",
+);
+const FotoCardAzulb = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776022075/DORM_1_a_wp1lsa.png",
+);
+const FotoCardAzulc = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776972026/INT_0008_oqvg1p.png",
+);
+
 const LogoCR = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012162/LOGO1_bukdkc.png",
 );
@@ -147,16 +175,13 @@ const LogoEM = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011868/LOGO1_o7sjkz.png",
 );
 
-// const NP1 = getImageUrl("molca/NuevoProyecto/NP1.png");
-// const LogoNP = getImageUrl("molca/NuevoProyecto/LOGO1.png");
-
 export const projectsData = [
   {
     id: 1,
     name: "Casas del Río",
     location: "San Lorenzo, Salta",
     status: "EN OBRA",
-    category: "Casas del Rio",
+    category: "Casas del Río",
     image: CR1,
     logo: LogoCR,
     headerImage: CR7,
@@ -165,6 +190,7 @@ export const projectsData = [
     brochureUrl: CasasDelRioBrochure,
     themeClass: "theme-casadelrio",
     carouselImages: [CR2, CR3, CR4, CR5, CR6],
+    servicios: ["Electricidad", "Agua", "Gas"],
     technicalSpecs: [
       {
         icon: "Award",
@@ -183,12 +209,14 @@ export const projectsData = [
     planos: [
       {
         id: 101,
-        tipo: "TIPOLOGÍA a",
+        tipo: "TIPOLOGÍA A",
         vendida: true,
         subtitle: "Casa de 2 Plantas",
         sup: "126 m²",
 
         img: CR2,
+        typologyLogo: CRLOGOa, // <-- Asignamos el logo
+        specsImages: [FotoCardAzulB, FotoCardAzulA], // <-- Array de imágenes (una para PB y otra para PA)
         carouselImages: [CR4, CR8, CR21, CR14], // <-- AQUÍ PUEDES AGREGAR/QUITAR IMÁGENES PARA LA TIPOLOGÍA A
         axonometriaImages: [CR11, CR12], // <-- IMÁGENES AXONOMETRÍA TIPOLOGÍA A
         planoImages: [CR9, CR10], // <-- IMÁGENES PLANO TIPOLOGÍA A
@@ -219,12 +247,14 @@ export const projectsData = [
       },
       {
         id: 102,
-        tipo: "TIPOLOGÍA b",
+        tipo: "TIPOLOGÍA B",
         subtitle: "Casa de 1 Planta",
         sup: "141,78 m²",
         dormitorios: "2",
         baños: "2",
         img: CR2,
+        typologyLogo: CRLOGOb, // <-- Asignamos el logo
+        specsImages: [FotoCardAzulb], // <-- NUEVO: Imagen específica para la Tipología B
         carouselImages: [CR15, CR6, CR3, CR13], // <-- IMÁGENES DIFERENTES PARA LA TIPOLOGÍA B
         axonometriaImages: [CR16],
         planoImages: [CR17],
@@ -256,12 +286,14 @@ export const projectsData = [
       },
       {
         id: 103,
-        tipo: "Tipología c",
+        tipo: "TIPOLOGÍA C",
         subtitle: "Casa de 1 Planta",
         sup: "141,84 m²",
         dormitorios: "2",
         baños: "2",
         img: CR4,
+        typologyLogo: CRLOGOb, // <-- Asignamos el logo
+        specsImages: [FotoCardAzulc], // <-- Convertido a Array también
         carouselImages: [CR2, CR5, CR19, CR13],
         axonometriaImages: [CR16],
         planoImages: [CR18],
@@ -304,6 +336,7 @@ export const projectsData = [
     brochureUrl: DuplexLibertadBrochure,
     themeClass: "theme-duplex",
     carouselImages: [DL2, DL3, DL4, DL1],
+    servicios: ["Electricidad", "Agua"],
     technicalSpecs: [
       {
         icon: "Award",
@@ -326,6 +359,8 @@ export const projectsData = [
         subtitle: "Dúplex 2 Plantas",
         sup: "87,37 m²",
         img: DL5,
+        typologyLogo: DLLogo, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
+        specsImages: [DL9, DL10], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
         carouselImages: [DL1, DL2, DL3, DL4],
         axonometriaImages: [DL6, DL7] /* 0: Planta Baja, 1: Planta Alta */,
         planoImages: [
@@ -380,62 +415,56 @@ export const projectsData = [
     category: "Edificio Mitre",
     image: EM7,
     logo: LogoEM,
+    typologyLogo: EMLOGO,
     description:
       "Ubicado en una zona privilegiada de Salta, Mitre 2695 redefine el concepto de vivir en la ciudad. Un desarrollo diseñado con altos estándares de calidad, espacios luminosos y terminaciones exclusivas para quienes buscan confort, seguridad y cercanía a todo.",
     brochureUrl: EdificioMitreBrochure,
     themeClass: "theme-mitre",
     carouselImages: [EM2, EM5, EM4, EM3],
-    technicalSpecs: [
-      {
-        icon: "Award",
-        title: "Calidad y Servicios",
-        features: [
-          "Carpintería de aluminio con DVH",
-          "Pisos de porcelanato",
-          "Artefactos y grifería de primera calidad",
-          "Mesadas de granito",
-          "Muebles bajo mesada en MDF",
-          "Preinstalación para aire acondicionado y calefacción",
-        ],
-      },
+    servicios: [
+      "Agua y electricidad",
+      "Equipo de administración propio",
+      "Expensas accesibles",
+      "Instalaciones 100% eléctricas",
+      "Preinstalación para aire acondicionado",
+      "Pet Friendly",
     ],
+
     planos: [
       {
         id: 300,
         tipo: "MITRE 2695",
         subtitle: "General del Edificio",
-        sup: "Múltiples unidades",
+        sup: "Múltiples",
         img: EM1,
+        specsImages: [EM1, EM5], // Fotos para Planta Baja y Terraza
         carouselImages: [EM1, EM2, EM5, EM3, EM4],
         axonometriaImages: [EM9, EM3] /* [0: Planta Baja, 1: Terraza] */,
         planoImages: [EM8, EM2] /* [0: Planta Baja, 1: Terraza] */,
-        leftTitle: "Servicios",
+        typologyLogo: EMLOGO,
+        leftTitle: "Espacios",
         rightTitle: "Terminaciones",
         floorData: [
           {
             tabLabel: "Planta Baja",
             subtitle: "Planta Baja",
-            subtitle2: "adsdddsssdasa",
             features: [
-              "Agua y electricidad",
-              "Equipo de administración propio",
-              "Expensas accesibles",
-              "Instalaciones 100% eléctricas",
-              "Preinstalación para aire acondicionado",
-              "Pet Friendly",
+              { text: "Excelente Ubicación", icon: "Sun" },
+              { text: "Hall de Ingreso", icon: "Sofa" },
+              { text: "Cocheras Cubiertas", icon: "Car" },
+              { text: "Bauleras Propias", icon: "Warehouse" },
             ],
           },
           {
             tabLabel: "Terraza",
             subtitle: "Terraza",
             sup: "Espacios comunes",
+            typologyLogo: EMLOGO,
             features: [
-              "Agua y electricidad",
-              "Equipo de administración propio",
-              "Expensas accesibles",
-              "Instalaciones 100% eléctricas",
-              "Preinstalación para aire acondicionado",
-              "Pet Friendly",
+              { text: "SUM Abierto", icon: "Sofa" },
+              { text: "Piscina", icon: "Droplets" },
+              { text: "Sector Asadores", icon: "FlameKindling" },
+              { text: "Solarium", icon: "Sun" },
             ],
           },
         ],
@@ -454,13 +483,15 @@ export const projectsData = [
       {
         id: 301,
         tipo: "TIPOLOGÍA a",
-        subtitle: "Depto. 1 Dormitorio",
+        subtitle: "1 Dormitorio",
         sup: "48,17 m²",
         img: EM2,
+        typologyLogo: EMLOGO,
+        specsImages: [FotoCardAzulA],
         carouselImages: [EM2, EM5, EM3],
         axonometriaImages: [EM11],
         planoImages: [EM10],
-        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+
         features: [
           { text: "Living-Comedor", icon: "Sofa" },
           { text: "Cocina Integrada", icon: "Utensils" },
@@ -476,10 +507,12 @@ export const projectsData = [
         subtitle: "Depto. 2 Dormitorios",
         sup: "86,25 m²",
         img: EM1,
+        typologyLogo: CRLOGOb,
+        specsImages: [FotoCardAzulB],
         carouselImages: [EM1, EM4, EM2],
         axonometriaImages: [EM13],
         planoImages: [EM12],
-        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+
         features: [
           { text: "Living-Comedor", icon: "Sofa" },
           { text: "Cocina", icon: "Utensils" },
@@ -495,10 +528,12 @@ export const projectsData = [
         subtitle: "Depto. Tipología C",
         sup: "Consultar m²",
         img: EM3,
+        typologyLogo: CRLOGOb,
+        specsImages: [FotoCardAzulb],
         carouselImages: [EM3, EM5, EM2],
         axonometriaImages: [EM15],
         planoImages: [EM14],
-        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+
         features: [
           { text: "Living-Comedor", icon: "Sofa" },
           { text: "Cocina", icon: "Utensils" },
@@ -513,10 +548,12 @@ export const projectsData = [
         subtitle: "Depto. Tipología D",
         sup: "Consultar m²",
         img: EM4,
+        typologyLogo: CRLOGOb,
+        specsImages: [FotoCardAzulc],
         carouselImages: [EM4, EM1, EM3],
         axonometriaImages: [EM17],
         planoImages: [EM16],
-        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+
         features: [
           { text: "Living-Comedor", icon: "Sofa" },
           { text: "Cocina", icon: "Utensils" },
@@ -531,10 +568,12 @@ export const projectsData = [
         subtitle: "Depto. Tipología E",
         sup: "Consultar m²",
         img: EM5,
+        typologyLogo: CRLOGOb,
+        specsImages: [FotoCardAzulA],
         carouselImages: [EM5, EM2, EM1],
         axonometriaImages: [EM19],
         planoImages: [EM18],
-        detalle: "Asador en balcón, baulera propia y cochera cubierta.",
+
         features: [
           { text: "Espacio Integrado", icon: "Sofa" },
           { text: "Cocina", icon: "Utensils" },
@@ -672,6 +711,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
               brochureUrl={viewingProject.brochureUrl}
               carouselImages={viewingProject.carouselImages}
               technicalSpecs={viewingProject.technicalSpecs}
+              servicios={viewingProject.servicios}
               description={viewingProject.description}
               onBack={handleBack}
               headerImage={viewingProject.headerImage || viewingProject.image}

@@ -14,7 +14,7 @@
   text-transform: uppercase;
   letter-spacing: 4px;
   font-size: 11px;
-}
+} 
 
 .planos-title {
   font-size: 3rem;
@@ -88,7 +88,7 @@
 .plano-img-wrapper {
   background: white;
   position: relative;
-  border-radius: 20px;
+  border-radius: 0;
   box-shadow: 0 15px 35px rgba(0,0,0,0.05);
   overflow: hidden;
 }
@@ -172,17 +172,14 @@
 
 .molca-scatter-bg {
   position: absolute;
-  top: 0;
   top: -250px; /* Estiramos el contenedor hacia arriba para que invada el Hero */
   bottom: -250px; /* Estiramos hacia abajo para que invada el padding de Ubicación */
   left: 50%;
   transform: translateX(-50%);
   width: 100vw; /* 100% del ancho de la pantalla */
-  height: 100%;
   height: auto; /* Quitamos el 100% fijo para permitir que se estire */
   overflow: hidden; /* Evita que si un logo se sale de la pantalla aparezca la barra de scroll */
   pointer-events: none; /* No molesta al pasar el mouse por otras cosas */
-  z-index: 0;
   z-index: -1; /* Queda detrás de los planos, pero encima de los fondos vecinos */
 }
 
@@ -210,14 +207,211 @@
 }
 
 /* =========================================
+   NUEVA SECCIÓN: ESPECIFICACIONES HORIZONTALES
+========================================= */
+.typology-specs-section {
+  width: 100vw;
+  min-height: 35vh; /* Altura regulable como pediste, se estira si hay mucho texto */
+  position: relative;
+  
+  /* transform: translateX(-50%); */
+  background-color: #c1b5b5fe; /* <-- ACÁ CAMBIÁS EL COLOR DE FONDO (Probá con #ffffff o #f1f5f9) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px ; /* Le damos un poco más de aire vertical */
+  margin-bottom: 30px; /* Y la separamos bien de la sección de planos de abajo */
+  margin-top: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.typology-specs-container {
+  max-width: 1500px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch; /* Permite que las líneas divisorias ocupen todo el alto */
+  gap: 20px; /* Reducido para dar lugar a la nueva columna */
+}
+
+.typology-logo-col {
+  flex: 0 0 200px; /* Ancho ajustado para 4 columnas */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  
+}
+
+.typology-logo-col img {
+  width: 100%;
+  max-height: 150px; /* <-- 2. ALTO MÁXIMO DEL LOGO (Si querés achicar el logo, bajalo a 150px o 120px) */
+  object-fit: contain;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+  
+  
+}
+
+.typology-logo-placeholder {
+  width: 100%;
+  height: 150px;
+  border: 2px dashed rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.typ-title-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.typ-title-top {
+  color:#5D632B; /* Gris sutil para "CASA DE" */
+  font-size: 1.2rem;
+  font-weight: 400;
+  align-self: start;
+  margin-left: 40px;
+  
+}
+
+.typ-title-bottom {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  align-self: start;
+  margin-left: 40px;
+}
+
+/* Colores dinámicos para el título según el proyecto */
+.projects-section.theme-casadelrio .typ-title-bottom { color: #5D632B; }
+.projects-section.theme-duplex .typ-title-bottom { color: #5B5956; }
+.projects-section.theme-mitre .typ-title-bottom { color: #5d4d4a; }
+.projects-section.theme-nuevo .typ-title-bottom { color: #334155; }
+
+.typ-divider {
+  width: 1px;
+  background-color: rgba(241, 237, 237, 0.889);
+  margin: 15px 0;
+}
+
+.typology-sup-col {
+  flex: 0 0 150px; /* Ancho ajustado */
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.typ-sup-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #090909;
+}
+
+.typ-sup-icon {
+  color: #d8dde3;
+  margin-bottom: 5px;
+}
+
+.typ-sup-val {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.typ-sup-lbl {
+ 
+  color: #000000;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+  
+  letter-spacing: 1px;
+}
+
+.typology-content-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.typ-detalle {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.typ-info-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; /* Permite que fluya horizontalmente */
+  gap: 40px;
+  width: 100%;
+}
+
+.typ-specs-group {
+  flex: 1;
+  min-width: 170px; /* Permite que las columnas fluyan sin desbordar */
+}
+
+/* Ajuste de colores para los textos movidos (ahora están sobre fondo claro) */
+.typology-specs-section .tech-h5 { color: #0f172a; font-size: 14px; }
+.typology-specs-section .tech-item { color: #475569; font-size: 14px; }
+.typology-specs-section .tech-icon-detail, .typology-specs-section .tech-bullet { color: #0f172a; }
+
+@media (max-width: 960px) {
+  .typology-specs-container { flex-direction: column; gap: 30px; align-items: center; }
+  .typology-logo-col { width: 100%; flex: auto; }
+  .typ-divider { width: 100%; height: 1px; margin: 0; }
+  .typology-sup-col { width: 100%; flex: auto; align-items: center; text-align: center; }
+  .typology-specs-container { 
+    flex-direction: column; 
+    gap: 20px; 
+    align-items: center; 
+  }
+  .typology-logo-col, 
+  .typology-sup-col, 
+  .typology-content-col { 
+    width: 100%; 
+    flex: auto; 
+    align-items: center; 
+    text-align: center; 
+  }
+  .typ-divider { width: 80%; height: 1px; margin: 10px 0; }
+  .typ-sup-block { align-items: center; }
+  .typ-info-row { flex-direction: column; gap: 30px; }
+  .typ-title-top, .typ-title-bottom { align-self: center; margin-left: 0; }
+  .typ-specs-group { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .tech-item { justify-content: center; text-align: center; }
+}
+
+/* =========================================
    NUEVA SECCIÓN TÉCNICA (TECHNICAL VIEW)
 ========================================= */
 .technical-view-main {
   --cafe: #ffffff; /* Blanco para los títulos e íconos */
   --gris: #e2e8f0; /* Gris muy clarito para los textos secundarios */
-  --bg-specs: rgba(5, 5, 120, 0.671); /* <-- ACÁ CAMBIAS EL COLOR DE LA TARJETA */
   --bg-plano: rgba(255, 255, 255, 0.70);
-  --bg-axo: rgba(249, 238, 238, 0.152);
+  --bg-axo: #c1b5b5fe;
 
   width: 100%;
   display: flex;
@@ -247,7 +441,6 @@
   border-radius: 12px;
   cursor: pointer;
   background: transparent;
-  color: var(--gris);
   color: #0f172a; /* Color oscuro/negro para cuando no está seleccionado */
   font-weight: 700;
   font-size: 16px;
@@ -280,7 +473,7 @@
 /* Layout general */
 .tech-viewport {
   position: relative;
-  width: 100%;
+  width: 100vw;
   max-width: 100%; /* Aprovecha todo el ancho del contenedor padre */
   height: 650px;
   display: flex;
@@ -291,36 +484,42 @@
 /* Especificaciones (Izquierda) */
 .tech-specs-wrapper {
   position: absolute;
+  right: 30px;
   left: 0; /* Anclado al borde izquierdo del contenedor */
-  width: 30%; /* <-- AUMENTÁ ESTE VALOR para hacerla más ancha (ej: 28% o 30%) */
-  min-width: 270px; /* <-- AUMENTÁ ESTO TAMBIÉN para el límite mínimo */
-  height: 75%; /* <-- AUMENTÁ ESTE VALOR para hacerla más alta (ej: 85% o 90%) */
+  width: 40%;
+  min-width: 300px; /* Ajustamos el mínimo para que no se encoja demasiado */
+  height: auto; /* Y la hacemos un poco más baja para acentuar la forma rectangular */
   z-index: 10;
-  animation: tech-floating-inverse 6s ease-in-out infinite;
-}
-
-@keyframes tech-floating-inverse {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(15px); }
-  100% { transform: translateY(0px); }
+  object-fit: contain;
+  animation: tech-floating 6s ease-in-out infinite; /* Misma animación que la axonometría */
 }
 
 .tech-specs-overlay {
   width: 100%;
   height: 100%;
-  background: var(--bg-specs);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 30px;
-  border-radius: 24px;
-  box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.7);
-  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent; /* Eliminamos el contenedor azul */
+  border-radius: 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.349);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.tech-specs-overlay:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.tech-specs-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Probá cambiar la palabra 'cover' por 'contain' si querés que la foto se vea 100% entera */
+  object-position: center; /* Asegura que el foco esté siempre en el medio */
 }
 
 .tech-info-grid {
@@ -380,7 +579,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 40px;
-  border-radius: 30px;
+  border-radius: 0;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255,255,255,0.4);
   z-index: 1;
@@ -431,7 +630,7 @@
   background: var(--bg-axo);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-radius: 24px;
+  border-radius: 0;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.349);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -469,6 +668,12 @@
   padding: 20px;
 }
 
+.projects-section.theme-duplex .tech-specs-wrapper {
+  width: 32%; 
+  height: 84%; 
+  left: 5%; 
+}
+
 .projects-section.theme-duplex .tech-axo-wrapper {
   width: 32%; /* Un poquito más ancha para que la axonometría respire mejor */
   height: 84%; /* Más alta, acompañando el formato del plano */
@@ -483,8 +688,8 @@
 /* Responsive */
 @media (max-width: 1200px) {
   /* Ajuste para notebooks medianas o tablets horizontales */
-  .tech-specs-wrapper { width: 30%; height: auto; }
-  .tech-axo-wrapper { width: 36%; height: 70%; }
+  .tech-specs-wrapper { width: 34%; height: 65%; left: 1%; }
+  .tech-axo-wrapper { width: 34%; height: 65%; right: 1%; }
   .tech-plano-layer { width: 65%; height: 85%; }
   .tech-specs-overlay { padding: 20px; }
   .tech-info-grid { gap: 15px; }
