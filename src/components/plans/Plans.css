@@ -280,27 +280,33 @@ justify-content: space-around;
 }
 
 .typ-title-top {
-  color:#5D632B; /* Gris sutil para "CASA DE" */
-  font-size: 1.2rem;
+  color: #64748b; /* Color base, se sobreescribe abajo por tema para que coincida */
+  font-size: 1.2rem; /* <-- MODIFICÁ ESTE VALOR (ej: 1rem para achicar, 1.5rem para agrandar) */
   font-weight: 400;
   align-self: start;
-  margin-left: 40px;
-  
+ /*  margin-left: 40px; */
 }
 
 .typ-title-bottom {
-  font-size: 2rem;
+  font-size: 1.5rem; /* <-- MODIFICÁ ESTE VALOR (ej: 1.5rem para achicar, 2.5rem para agrandar) */
   font-weight: 900;
   line-height: 1;
   align-self: start;
-  margin-left: 40px;
+ /*  margin-left: 40px; */
 }
 
 /* Colores dinámicos para el título según el proyecto */
+.projects-section.theme-casadelrio .typ-title-top,
 .projects-section.theme-casadelrio .typ-title-bottom { color: #5D632B; }
+
+.projects-section.theme-duplex .typ-title-top,
 .projects-section.theme-duplex .typ-title-bottom { color: #5B5956; }
+
+.projects-section.theme-mitre .typ-title-top,
 .projects-section.theme-mitre .typ-title-bottom { color: #5d4d4a; }
-.projects-section.theme-nuevo .typ-title-bottom { color: #334155; }
+
+.projects-section.theme-nuevo .typ-title-top,
+.projects-section.theme-nuevo .typ-title-bottom { color: #641414; }
 
 .typ-divider {
   width: 1px;
@@ -341,7 +347,7 @@ justify-content: space-around;
   color: #000000;
   font-size: 1.2rem;
   font-weight: 400;
-  margin-bottom: 8px;
+  
   
   letter-spacing: 1px;
 }
