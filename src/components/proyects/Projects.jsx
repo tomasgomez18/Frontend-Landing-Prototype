@@ -125,21 +125,54 @@ const EM5 = getImageUrl(
 const EM7 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776744118/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
 );
+const EM8 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777083425/EM6_h6hnx3.jpg",
+);
 
 // --- NUEVAS IMÁGENES EDIFICIO MITRE ---
-const EM8 = getImageUrl("URL_PLANO_MITRE_GENERAL");
-const EM9 = getImageUrl("URL_AXO_MITRE_GENERAL");
-const EM10 = getImageUrl("URL_PLANO_TIPOLOGIA_A");
-const EM11 = getImageUrl("URL_AXO_TIPOLOGIA_A");
-const EM12 = getImageUrl("URL_PLANO_TIPOLOGIA_B");
-const EM13 = getImageUrl("URL_AXO_TIPOLOGIA_B");
-const EM14 = getImageUrl("URL_PLANO_TIPOLOGIA_C");
-const EM15 = getImageUrl("URL_AXO_TIPOLOGIA_C");
-const EM16 = getImageUrl("URL_PLANO_TIPOLOGIA_D");
-const EM17 = getImageUrl("URL_AXO_TIPOLOGIA_D");
-const EM18 = getImageUrl("URL_PLANO_TIPOLOGIA_E");
-const EM19 = getImageUrl("URL_AXO_TIPOLOGIA_E");
-const EM20 = getImageUrl("URL_MAPA_MITRE");
+
+const EM9 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304826/PB_kruvax.png",
+);
+const EM10 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304824/TERRAZA_yxzenn.png",
+);
+const EM11 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777085907/A_mmdc0s.png",
+);
+const EM12 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777085951/AXO_A_g2iaky.png",
+);
+const EM13 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777171909/EM5_absytx.jpg",
+);
+const EM14 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304818/B_c7vit3.png",
+);
+const EM15 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304820/C_fvfqjj.png",
+);
+const EM16 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304846/AXO_C_g9mayt.png",
+);
+const EM17 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304821/D_vuwfri.png",
+);
+const EM18 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304844/AXO_D_jy3mqe.png",
+);
+const EM19 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777172687/INT_DPTO3_2_p6ohpw.jpg",
+);
+const EM20 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304823/E_ikbfij.png",
+);
+const EM21 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304847/AXO_E_lbl0kt.png",
+);
+const EM22 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886787/M_mapa_bovrzp.png",
+);
 
 // --- LOGOS DE TIPOLOGÍAS Y FOTOS PARA TARJETA AZUL ---
 const CRLOGOa = getImageUrl(
@@ -177,29 +210,67 @@ const LogoEM = getImageUrl(
 export const projectsData = [
   {
     id: 4,
-    name: "Green Park Storage ",
+    name: "GPS - Green Park Storage",
     location: "Salta Capital",
     status: "LANZAMIENTO 2026",
-    category: "Avance de Obra",
+    category: "Lanzamiento",
     // TEMPORAL: Usamos las imágenes de Mitre para que no tire error.
-    // Cuando las tengas, cambialas por las variables NP1, LogoNP, etc.
     image: EM4,
     logo: LogoEM,
-    brochureUrl: null, // Aquí puedes importar el PDF cuando lo tengas
-    themeClass: "theme-nuevo", // Define los colores en el CSS
+    typologyLogo: EMLOGO,
+    headerImage: EM4,
+    description:
+      "Un nuevo concepto en espacios de almacenamiento y logística. GPS está diseñado con infraestructura de primer nivel para brindar soluciones eficientes y seguras a tu medida.",
+    brochureUrl: null,
+    themeClass: "theme-nuevo",
     carouselImages: [EM4, EM3, EM2],
+    servicios: [
+      "Seguridad 24hs",
+      "Control de acceso automático",
+      "Monitoreo por cámaras CCTV",
+      "Amplias calles de circulación",
+    ],
+    technicalSpecs: [
+      {
+        icon: "Award",
+        title: "Calidad Constructiva",
+        features: [
+          "Estructura metálica de alta resistencia",
+          "Pisos industriales para tránsito pesado",
+          "Iluminación LED de bajo consumo",
+          "Portones automatizados",
+        ],
+      },
+    ],
     planos: [
       {
-        id: 401,
-        tipo: "Etapa 1: Hormigonado",
-        sup: "1200m²",
-        dormitorios: "-",
-        baños: "-",
+        id: 400,
+        tipo: "GPS GENERAL",
+        subtitle: "Masterplan",
+        sup: "Consultar",
+        supLabel: "Totales",
         img: EM4,
+        specsImages: [EM4],
+        carouselImages: [EM4, EM3, EM2],
         axonometriaImages: [EM4],
         planoImages: [EM4],
-        detalle:
-          "Estructura principal y subsuelos en ejecución. Bases completadas al 100%.",
+        typologyLogo: EMLOGO,
+        leftTitle: "Infraestructura",
+        rightTitle: "Detalles",
+        features: [
+          { text: "Acceso vehicular pesado", icon: "Car" },
+          { text: "Estacionamiento", icon: "Car" },
+          { text: "Vigilancia", icon: "Award" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Calles interiores pavimentadas",
+              "Desagües pluviales integrados",
+              "Cerco perimetral de seguridad",
+            ],
+          },
+        ],
       },
       {
         id: 402,
