@@ -6,7 +6,6 @@ import Location from "../location/Location";
 import CasasDelRioBrochure from "../../assets/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
 import DuplexLibertadBrochure from "../../assets/pdf/MOLCA-Duplex Libertad-brochure.pdf";
 import EdificioMitreBrochure from "../../assets/pdf/MOLCA_Mitre2695-Brochure.pdf";
-
 import { getImageUrl } from "../../utils/cloudinary";
 
 // --- LLAMADAS A CLOUDINARY ---
@@ -176,6 +175,55 @@ const LogoEM = getImageUrl(
 );
 
 export const projectsData = [
+  {
+    id: 4,
+    name: "Green Park Storage ",
+    location: "Salta Capital",
+    status: "LANZAMIENTO 2026",
+    category: "Avance de Obra",
+    // TEMPORAL: Usamos las imágenes de Mitre para que no tire error.
+    // Cuando las tengas, cambialas por las variables NP1, LogoNP, etc.
+    image: EM4,
+    logo: LogoEM,
+    brochureUrl: null, // Aquí puedes importar el PDF cuando lo tengas
+    themeClass: "theme-nuevo", // Define los colores en el CSS
+    carouselImages: [EM4, EM3, EM2],
+    planos: [
+      {
+        id: 401,
+        tipo: "Etapa 1: Hormigonado",
+        sup: "1200m²",
+        dormitorios: "-",
+        baños: "-",
+        img: EM4,
+        axonometriaImages: [EM4],
+        planoImages: [EM4],
+        detalle:
+          "Estructura principal y subsuelos en ejecución. Bases completadas al 100%.",
+      },
+      {
+        id: 402,
+        tipo: "Etapa 2: Mampostería",
+        sup: "1200m²",
+        dormitorios: "-",
+        baños: "-",
+        img: EM3,
+        axonometriaImages: [EM3],
+        planoImages: [EM3],
+        detalle: "Inicio de cerramientos perimetrales en los primeros 3 pisos.",
+      },
+    ],
+    mapData: {
+      mapImage: EM4, // <--- IMAGEN DEL MAPA NUEVO PROYECTO (Cambiala luego)
+      embedUrl:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
+      linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
+      points: [
+        { name: "Plaza Central", time: "5 min", icon: "MapPin" },
+        { name: "Zona Comercial", time: "2 min", icon: "ShoppingBag" },
+      ],
+    },
+  },
   {
     id: 1,
     name: "Casas del Río",
@@ -592,55 +640,7 @@ export const projectsData = [
       ],
     },
   },
-  {
-    id: 4,
-    name: "Torre Nova (Avance)",
-    location: "Salta Capital",
-    status: "LANZAMIENTO 2026",
-    category: "Avance de Obra",
-    // TEMPORAL: Usamos las imágenes de Mitre para que no tire error.
-    // Cuando las tengas, cambialas por las variables NP1, LogoNP, etc.
-    image: EM4,
-    logo: LogoEM,
-    brochureUrl: null, // Aquí puedes importar el PDF cuando lo tengas
-    themeClass: "theme-nuevo", // Define los colores en el CSS
-    carouselImages: [EM4, EM3, EM2],
-    planos: [
-      {
-        id: 401,
-        tipo: "Etapa 1: Hormigonado",
-        sup: "1200m²",
-        dormitorios: "-",
-        baños: "-",
-        img: EM4,
-        axonometriaImages: [EM4],
-        planoImages: [EM4],
-        detalle:
-          "Estructura principal y subsuelos en ejecución. Bases completadas al 100%.",
-      },
-      {
-        id: 402,
-        tipo: "Etapa 2: Mampostería",
-        sup: "1200m²",
-        dormitorios: "-",
-        baños: "-",
-        img: EM3,
-        axonometriaImages: [EM3],
-        planoImages: [EM3],
-        detalle: "Inicio de cerramientos perimetrales en los primeros 3 pisos.",
-      },
-    ],
-    mapData: {
-      mapImage: EM4, // <--- IMAGEN DEL MAPA NUEVO PROYECTO (Cambiala luego)
-      embedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
-      points: [
-        { name: "Plaza Central", time: "5 min", icon: "MapPin" },
-        { name: "Zona Comercial", time: "2 min", icon: "ShoppingBag" },
-      ],
-    },
-  },
+  
 ];
 
 export const Projects = ({ isViewingProject, onProjectView }) => {
