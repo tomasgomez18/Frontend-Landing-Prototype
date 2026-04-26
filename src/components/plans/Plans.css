@@ -218,7 +218,7 @@
   background-color: #c1b5b5fe; /* <-- ACÁ CAMBIÁS EL COLOR DE FONDO (Probá con #ffffff o #f1f5f9) */
   display: flex;
   align-items: center;
-  justify-content: center;
+justify-content: space-around;
   padding: 30px ; /* Le damos un poco más de aire vertical */
   margin-bottom: 30px; /* Y la separamos bien de la sección de planos de abajo */
   margin-top: 0;
@@ -231,6 +231,7 @@
   width: 100%;
   display: flex;
   flex-direction: row;
+  justify-content: space-between;
   align-items: stretch; /* Permite que las líneas divisorias ocupen todo el alto */
   gap: 20px; /* Reducido para dar lugar a la nueva columna */
 }
@@ -239,7 +240,7 @@
   flex: 0 0 200px; /* Ancho ajustado para 4 columnas */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
   text-align: center;
   gap: 15px;
@@ -247,12 +248,11 @@
 }
 
 .typology-logo-col img {
-  width: 100%;
-  max-height: 150px; /* <-- 2. ALTO MÁXIMO DEL LOGO (Si querés achicar el logo, bajalo a 150px o 120px) */
+  width: auto;
+  max-width: 100%;
+  height: 150px; /* Altura unificada para que los logos de todos los proyectos se vean del mismo tamaño */
   object-fit: contain;
   filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
-  
-  
 }
 
 .typology-logo-placeholder {
@@ -274,32 +274,39 @@
   flex-direction: column;
   gap: 3px;
   margin: 0;
-  text-align: center;
-  letter-spacing: -0.5px;
-}
-
-.typ-title-top {
-  color:#5D632B; /* Gris sutil para "CASA DE" */
-  font-size: 1.2rem;
-  font-weight: 400;
-  align-self: start;
-  margin-left: 40px;
+  align-items: start;
+  text-align: start;
   
 }
 
+.typ-title-top {
+  color: #64748b; /* Color base, se sobreescribe abajo por tema para que coincida */
+  font-size: 1.2rem; /* <-- MODIFICÁ ESTE VALOR (ej: 1rem para achicar, 1.5rem para agrandar) */
+  font-weight: 400;
+  align-self: start;
+ /*  margin-left: 40px; */
+}
+
 .typ-title-bottom {
-  font-size: 2rem;
+  font-size: 1.5rem; /* <-- MODIFICÁ ESTE VALOR (ej: 1.5rem para achicar, 2.5rem para agrandar) */
   font-weight: 900;
   line-height: 1;
   align-self: start;
-  margin-left: 40px;
+ /*  margin-left: 40px; */
 }
 
 /* Colores dinámicos para el título según el proyecto */
+.projects-section.theme-casadelrio .typ-title-top,
 .projects-section.theme-casadelrio .typ-title-bottom { color: #5D632B; }
+
+.projects-section.theme-duplex .typ-title-top,
 .projects-section.theme-duplex .typ-title-bottom { color: #5B5956; }
+
+.projects-section.theme-mitre .typ-title-top,
 .projects-section.theme-mitre .typ-title-bottom { color: #5d4d4a; }
-.projects-section.theme-nuevo .typ-title-bottom { color: #334155; }
+
+.projects-section.theme-nuevo .typ-title-top,
+.projects-section.theme-nuevo .typ-title-bottom { color: #641414; }
 
 .typ-divider {
   width: 1px;
@@ -340,7 +347,7 @@
   color: #000000;
   font-size: 1.2rem;
   font-weight: 400;
-  margin-bottom: 8px;
+  
   
   letter-spacing: 1px;
 }
@@ -375,7 +382,7 @@
 
 /* Ajuste de colores para los textos movidos (ahora están sobre fondo claro) */
 .typology-specs-section .tech-h5 { color: #0f172a; font-size: 14px; }
-.typology-specs-section .tech-item { color: #475569; font-size: 14px; }
+.typology-specs-section .tech-item { color: #080808; font-size: 14px; }
 .typology-specs-section .tech-icon-detail, .typology-specs-section .tech-bullet { color: #0f172a; }
 
 @media (max-width: 960px) {
@@ -400,8 +407,16 @@
   .typ-sup-block { align-items: center; }
   .typ-info-row { flex-direction: column; gap: 30px; }
   .typ-title-top, .typ-title-bottom { align-self: center; margin-left: 0; }
-  .typ-specs-group { display: flex; flex-direction: column; align-items: center; width: 100%; }
-  .tech-item { justify-content: center; text-align: center; }
+  .typ-specs-group { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start; /* Alinea los íconos/viñetas en una línea vertical recta */
+    width: fit-content; /* Ajusta el contenedor a su contenido en vez de ocupar toda la pantalla */
+    max-width: 100%; 
+    margin: 0 auto; /* Centra el bloque completo en la pantalla del celular */
+  }
+  .typ-specs-group .tech-h5 { align-self: center; text-align: center; }
+  .tech-item { justify-content: flex-start; text-align: left; padding-left: 0; list-style-position: inside; }
 }
 
 /* =========================================
@@ -546,13 +561,17 @@
 
 .tech-item {
   display: flex;
+  justify-self: start;
   align-items: center;
+  
   gap: 10px;
   font-size: 13.5px;
   color: var(--gris);
   margin-bottom: 8px;
   font-weight: 400;
   line-height: 1.4;
+
+    
 }
 
 .tech-icon-detail {
@@ -669,9 +688,9 @@
 }
 
 .projects-section.theme-duplex .tech-specs-wrapper {
-  width: 32%; 
-  height: 84%; 
-  left: 5%; 
+  width: 36%; /* La hacemos más ancha */
+  height: 55%; /* Reducimos mucho la altura para que sea formato apaisado/horizontal */
+  left: 3%; /* La ajustamos sutilmente a la izquierda para que respire */
 }
 
 .projects-section.theme-duplex .tech-axo-wrapper {
@@ -682,7 +701,43 @@
 
 .projects-section.theme-duplex .tech-axo-overlay img {
   object-fit: contain; /* ¡Clave! Evita que a la axonometría alta se le ampute el techo o el piso */
-  padding: 15px; /* Le da un poco de aire interno para que no choque con los bordes */
+  padding: 30px; /* Le da un poco de aire interno para que no choque con los bordes */
+}
+
+/* ADAPTACIÓN PARA AXONOMETRÍA EDIFICIO MITRE */
+/* 1. Para las Tipologías individuales le damos padding específico para achicar cada una a gusto */
+.projects-section.theme-mitre .tipologia-a .tech-axo-overlay img {
+  object-fit: contain; 
+  padding: 15px; /* <-- Ajustá la axonometría de Tipología A */
+}
+
+.projects-section.theme-mitre .tipologia-b .tech-axo-overlay img {
+
+  width: 100%; /* La hacemos más ancha */
+  height: 100%;
+  /* <-- Ajustá la axonometría de Tipología B */
+}
+
+.projects-section.theme-mitre .tipologia-c .tech-axo-overlay img {
+  object-fit: contain; 
+  padding: 0px; /* <-- Ajustá la axonometría de Tipología C */
+}
+
+.projects-section.theme-mitre .tipologia-d .tech-axo-overlay img {
+  object-fit:cover; 
+  
+  padding: -30px; /* <-- Ajustá la axonometría de Tipología D */
+}
+
+.projects-section.theme-mitre .tipologia-e .tech-axo-overlay img {
+  object-fit: cover; 
+  padding: 0px; /* <-- Ajustá la axonometría de Tipología E */
+}
+
+/* 2. Para la vista General (Mitre 2695) le quitamos el padding */
+.projects-section.theme-mitre .is-general .tech-axo-overlay img {
+  object-fit: cover; /* Llena la tarjeta al 100% */
+  padding: 0px; 
 }
 
 /* Responsive */
@@ -691,7 +746,7 @@
   .tech-specs-wrapper { width: 34%; height: 65%; left: 1%; }
   .tech-axo-wrapper { width: 34%; height: 65%; right: 1%; }
   .tech-plano-layer { width: 65%; height: 85%; }
-  .tech-specs-overlay { padding: 20px; }
+  .tech-specs-overlay { padding: 0px; }
   .tech-info-grid { gap: 15px; }
   .tech-h5 { margin-bottom: 10px; }
 }
@@ -703,7 +758,7 @@
   .projects-section.theme-duplex .tech-plano-layer { width: 100%; height: 450px; padding: 20px; order: 1; left: 0; }
   
   .tech-specs-wrapper { position: relative; left: 0; width: 100%; height: auto; order: 2; animation: none; }
-  .tech-specs-overlay { padding: 25px; }
+  .tech-specs-overlay { padding: 0px; }
   .tech-info-grid { flex-direction: row; flex-wrap: wrap; justify-content: space-around; gap: 15px; }
   
   .tech-axo-wrapper,

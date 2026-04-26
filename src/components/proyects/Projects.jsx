@@ -6,7 +6,6 @@ import Location from "../location/Location";
 import CasasDelRioBrochure from "../../assets/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
 import DuplexLibertadBrochure from "../../assets/pdf/MOLCA-Duplex Libertad-brochure.pdf";
 import EdificioMitreBrochure from "../../assets/pdf/MOLCA_Mitre2695-Brochure.pdf";
-
 import { getImageUrl } from "../../utils/cloudinary";
 
 // --- LLAMADAS A CLOUDINARY ---
@@ -126,21 +125,54 @@ const EM5 = getImageUrl(
 const EM7 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776744118/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
 );
+const EM8 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777083425/EM6_h6hnx3.jpg",
+);
 
 // --- NUEVAS IMÁGENES EDIFICIO MITRE ---
-const EM8 = getImageUrl("URL_PLANO_MITRE_GENERAL");
-const EM9 = getImageUrl("URL_AXO_MITRE_GENERAL");
-const EM10 = getImageUrl("URL_PLANO_TIPOLOGIA_A");
-const EM11 = getImageUrl("URL_AXO_TIPOLOGIA_A");
-const EM12 = getImageUrl("URL_PLANO_TIPOLOGIA_B");
-const EM13 = getImageUrl("URL_AXO_TIPOLOGIA_B");
-const EM14 = getImageUrl("URL_PLANO_TIPOLOGIA_C");
-const EM15 = getImageUrl("URL_AXO_TIPOLOGIA_C");
-const EM16 = getImageUrl("URL_PLANO_TIPOLOGIA_D");
-const EM17 = getImageUrl("URL_AXO_TIPOLOGIA_D");
-const EM18 = getImageUrl("URL_PLANO_TIPOLOGIA_E");
-const EM19 = getImageUrl("URL_AXO_TIPOLOGIA_E");
-const EM20 = getImageUrl("URL_MAPA_MITRE");
+
+const EM9 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304826/PB_kruvax.png",
+);
+const EM10 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304824/TERRAZA_yxzenn.png",
+);
+const EM11 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777085907/A_mmdc0s.png",
+);
+const EM12 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777085951/AXO_A_g2iaky.png",
+);
+const EM13 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777171909/EM5_absytx.jpg",
+);
+const EM14 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304818/B_c7vit3.png",
+);
+const EM15 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304820/C_fvfqjj.png",
+);
+const EM16 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304846/AXO_C_g9mayt.png",
+);
+const EM17 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304821/D_vuwfri.png",
+);
+const EM18 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304844/AXO_D_jy3mqe.png",
+);
+const EM19 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777172687/INT_DPTO3_2_p6ohpw.jpg",
+);
+const EM20 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304823/E_ikbfij.png",
+);
+const EM21 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304847/AXO_E_lbl0kt.png",
+);
+const EM22 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886787/M_mapa_bovrzp.png",
+);
 
 // --- LOGOS DE TIPOLOGÍAS Y FOTOS PARA TARJETA AZUL ---
 const CRLOGOa = getImageUrl(
@@ -176,6 +208,112 @@ const LogoEM = getImageUrl(
 );
 
 export const projectsData = [
+  {
+    id: 4,
+    name: "GPS - Green Park Storage",
+    location: "Salta Capital",
+    status: "LANZAMIENTO 2026",
+    category: "Lanzamiento",
+    // TEMPORAL: Usamos las imágenes de Mitre para que no tire error.
+    image: EM4,
+    logo: LogoEM,
+    typologyLogo: EMLOGO,
+    headerImage: EM4,
+    description:
+      "Un nuevo concepto en espacios de almacenamiento y logística. GPS está diseñado con infraestructura de primer nivel para brindar soluciones eficientes y seguras a tu medida.",
+    brochureUrl: null,
+    themeClass: "theme-nuevo",
+    carouselImages: [EM4, EM3, EM2],
+    servicios: [
+      "Seguridad 24hs",
+      "Control de acceso automático",
+      "Monitoreo por cámaras CCTV",
+      "Amplias calles de circulación",
+    ],
+    technicalSpecs: [
+      {
+        icon: "Award",
+        title: "Calidad Constructiva",
+        features: [
+          "Estructura metálica de alta resistencia",
+          "Pisos industriales para tránsito pesado",
+          "Iluminación LED de bajo consumo",
+          "Portones automatizados",
+        ],
+      },
+    ],
+    planos: [
+      {
+        id: 400,
+        tipo: "GPS GENERAL",
+        subtitle: "Masterplan",
+        sup: "Consultar",
+        supLabel: "Totales",
+        img: EM4,
+        specsImages: [EM4],
+        carouselImages: [EM4, EM3, EM2],
+        axonometriaImages: [EM4],
+        planoImages: [EM4],
+        typologyLogo: EMLOGO,
+        leftTitle: "Infraestructura",
+        rightTitle: "Detalles",
+        features: [
+          { text: "Acceso vehicular pesado", icon: "Car" },
+          { text: "Estacionamiento", icon: "Car" },
+          { text: "Vigilancia", icon: "Award" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Calles interiores pavimentadas",
+              "Desagües pluviales integrados",
+              "Cerco perimetral de seguridad",
+            ],
+          },
+        ],
+      },
+      {
+        id: 401,
+        tipo: "TIPOLOGÍA a",
+        subtitle: "Unidad de Almacenamiento",
+        sup: "50 m²",
+        supLabel: "Cubiertos",
+        sup2: "10 m²",
+        sup2Label: "Descubiertos",
+        img: EM3,
+        typologyLogo: EMLOGO,
+        specsImages: [EM3],
+        carouselImages: [EM3, EM2],
+        axonometriaImages: [EM3],
+        planoImages: [EM3],
+        features: [
+          { text: "Espacio de guardado", icon: "Warehouse" },
+          { text: "Doble altura libre", icon: "Sun" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Piso de hormigón alisado",
+              "Cubierta térmica",
+              "Cortina metálica enrollable",
+            ],
+          },
+        ],
+      },
+    ],
+    mapData: {
+      locationDesc:
+        "Situado estratégicamente para optimizar la logística, con conexión rápida a las principales rutas y avenidas de la ciudad.",
+      mapImage: EM4,
+      embedUrl:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
+      linkUrl: "https://www.google.com/maps/search/?api=1&query=Ruta+9+Salta",
+      points: [
+        { name: "Ruta Nacional", time: "2 min", icon: "MapPin" },
+        { name: "Centro Comercial", time: "10 min", icon: "ShoppingBag" },
+      ],
+    },
+  },
   {
     id: 1,
     name: "Casas del Río",
@@ -359,7 +497,7 @@ export const projectsData = [
         subtitle: "Dúplex 2 Plantas",
         sup: "87,37 m²",
         img: DL5,
-        typologyLogo: DLLogo, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
+        typologyLogo: CRLOGOa, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
         specsImages: [DL9, DL10], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
         carouselImages: [DL1, DL2, DL3, DL4],
         axonometriaImages: [DL6, DL7] /* 0: Planta Baja, 1: Planta Alta */,
@@ -413,7 +551,7 @@ export const projectsData = [
     location: "Salta Capital",
     status: "EN DESARROLLO",
     category: "Edificio Mitre",
-    image: EM7,
+    image: EM1,
     logo: LogoEM,
     typologyLogo: EMLOGO,
     description:
@@ -437,10 +575,10 @@ export const projectsData = [
         subtitle: "General del Edificio",
         sup: "Múltiples",
         img: EM1,
-        specsImages: [EM1, EM5], // Fotos para Planta Baja y Terraza
-        carouselImages: [EM1, EM2, EM5, EM3, EM4],
-        axonometriaImages: [EM9, EM3] /* [0: Planta Baja, 1: Terraza] */,
-        planoImages: [EM8, EM2] /* [0: Planta Baja, 1: Terraza] */,
+        specsImages: [EM1, EM1], // Fotos para Planta Baja y Terraza
+        carouselImages: [EM2, EM5, EM3, EM4],
+        axonometriaImages: [EM8, EM8] /* [0: Planta Baja, 1: Terraza] */,
+        planoImages: [EM9, EM10] /* [0: Planta Baja, 1: Terraza] */,
         typologyLogo: EMLOGO,
         leftTitle: "Espacios",
         rightTitle: "Terminaciones",
@@ -451,21 +589,16 @@ export const projectsData = [
             features: [
               { text: "Excelente Ubicación", icon: "Sun" },
               { text: "Hall de Ingreso", icon: "Sofa" },
-              { text: "Cocheras Cubiertas", icon: "Car" },
-              { text: "Bauleras Propias", icon: "Warehouse" },
+              { text: "8 Cocheras Cubiertas", icon: "Car" },
+              { text: "Local Comercial", icon: "Storefront" },
             ],
           },
           {
             tabLabel: "Terraza",
             subtitle: "Terraza",
-            sup: "Espacios comunes",
+
             typologyLogo: EMLOGO,
-            features: [
-              { text: "SUM Abierto", icon: "Sofa" },
-              { text: "Piscina", icon: "Droplets" },
-              { text: "Sector Asadores", icon: "FlameKindling" },
-              { text: "Solarium", icon: "Sun" },
-            ],
+            features: [{ text: "18 Bauleras", icon: "Warehouse" }],
           },
         ],
         technicalSpecs: [
@@ -483,161 +616,194 @@ export const projectsData = [
       {
         id: 301,
         tipo: "TIPOLOGÍA a",
-        subtitle: "1 Dormitorio",
-        sup: "48,17 m²",
+        subtitle: "Depto. 2 Dormitorios",
+        sup: "86,25 m²",
+        supLabel: "Cubiertos",
+        sup2: "9,41 m²",
+        sup2Label: "Balcón",
         img: EM2,
         typologyLogo: EMLOGO,
-        specsImages: [FotoCardAzulA],
-        carouselImages: [EM2, EM5, EM3],
-        axonometriaImages: [EM11],
-        planoImages: [EM10],
+        specsImages: [EM5],
+        carouselImages: [EM2, EM5, EM13],
+        axonometriaImages: [EM12],
+        planoImages: [EM11],
 
         features: [
-          { text: "Living-Comedor", icon: "Sofa" },
-          { text: "Cocina Integrada", icon: "Utensils" },
-          { text: "1 Dormitorio", icon: "BedDouble" },
-          { text: "1 Baño", icon: "Bath" },
-          { text: "Balcón con asador", icon: "FlameKindling" },
-          { text: "Cochera y Baulera", icon: "Car" },
+          { text: "Sala de Estar", icon: "Armchair" },
+          { text: "Comedor", icon: "Coffee" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "2 Dormitorios", icon: "BedDouble" },
+          { text: "2 Baños", icon: "Bath" },
+          { text: "Balcón", icon: "CloudSun" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Placard y muebles bajo mesada en MDF",
+            ],
+          },
         ],
       },
       {
         id: 302,
         tipo: "TIPOLOGÍA b",
-        subtitle: "Depto. 2 Dormitorios",
-        sup: "86,25 m²",
+        subtitle: "Depto. 1 Dormitorio",
+        sup: "48,17 m²",
+        supLabel: "Cubiertos",
+        sup2: "47,14 m²",
+        sup2Label: "Terraza",
         img: EM1,
-        typologyLogo: CRLOGOb,
-        specsImages: [FotoCardAzulB],
+        typologyLogo: EMLOGO,
+        specsImages: [EM4],
         carouselImages: [EM1, EM4, EM2],
         axonometriaImages: [EM13],
-        planoImages: [EM12],
+        planoImages: [EM14],
 
         features: [
-          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Sala de Estar", icon: "Armchair" },
+          { text: "Comedor", icon: "Coffee" },
           { text: "Cocina", icon: "Utensils" },
-          { text: "2 Dormitorios", icon: "BedDouble" },
-          { text: "2 Baños", icon: "Bath" },
-          { text: "Balcón con asador", icon: "FlameKindling" },
-          { text: "Cochera y Baulera", icon: "Car" },
+          { text: "1 Dormitorio", icon: "BedDouble" },
+          { text: "1 Baño", icon: "Bath" },
+          { text: "Terraza con asador", icon: "FlameKindling" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Placard y muebles bajo mesada en MDF",
+            ],
+          },
         ],
       },
       {
         id: 303,
         tipo: "TIPOLOGÍA c",
-        subtitle: "Depto. Tipología C",
-        sup: "Consultar m²",
+        subtitle: "Depto. 1 Dormitorio",
+        sup: "48,17 m²",
+        supLabel: "Cubiertos",
+        sup2: "4,10 m²",
+        sup2Label: "Balcón",
         img: EM3,
-        typologyLogo: CRLOGOb,
-        specsImages: [FotoCardAzulb],
+        typologyLogo: EMLOGO,
+        specsImages: [EM13],
         carouselImages: [EM3, EM5, EM2],
-        axonometriaImages: [EM15],
-        planoImages: [EM14],
+        axonometriaImages: [EM16],
+        planoImages: [EM15],
 
         features: [
-          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Sala de Estar", icon: "Armchair" },
+          { text: "Comedor", icon: "Coffee" },
           { text: "Cocina", icon: "Utensils" },
-          { text: "Dormitorios", icon: "BedDouble" },
-          { text: "Baños", icon: "Bath" },
-          { text: "Cochera y Baulera", icon: "Car" },
+          { text: "1 Dormitorio", icon: "BedDouble" },
+          { text: "1 Baño", icon: "Bath" },
+          { text: "Balcón", icon: "CloudSun" },
+          { text: "Asador", icon: "FlameKindling" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Placard y muebles bajo mesada en MDF",
+            ],
+          },
         ],
       },
       {
         id: 304,
         tipo: "TIPOLOGÍA d",
-        subtitle: "Depto. Tipología D",
-        sup: "Consultar m²",
+        subtitle: "Depto. 1 Dormitorio",
+        sup: "36,88 m²",
+        supLabel: "Cubiertos",
+        sup2: "4,65 m²",
+        sup2Label: "Balcón",
         img: EM4,
-        typologyLogo: CRLOGOb,
-        specsImages: [FotoCardAzulc],
+        typologyLogo: EMLOGO,
+        specsImages: [EM2],
         carouselImages: [EM4, EM1, EM3],
-        axonometriaImages: [EM17],
-        planoImages: [EM16],
+        axonometriaImages: [EM18],
+        planoImages: [EM17],
 
         features: [
-          { text: "Living-Comedor", icon: "Sofa" },
+          { text: "Sala de Estar", icon: "Armchair" },
+          { text: "Comedor", icon: "Coffee" },
           { text: "Cocina", icon: "Utensils" },
-          { text: "Dormitorios", icon: "BedDouble" },
-          { text: "Baños", icon: "Bath" },
-          { text: "Cochera y Baulera", icon: "Car" },
+          { text: "1 Dormitorio", icon: "BedDouble" },
+          { text: "1 Baño", icon: "Bath" },
+          { text: "Balcón", icon: "CloudSun" },
+          { text: "Asador", icon: "FlameKindling" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Placard y muebles bajo mesada en MDF",
+            ],
+          },
         ],
       },
       {
         id: 305,
         tipo: "TIPOLOGÍA e",
-        subtitle: "Depto. Tipología E",
-        sup: "Consultar m²",
+        subtitle: "Depto. 1 Dormitorio",
+        sup: "42,57 m²",
+        supLabel: "Cubiertos",
+        sup2: "4,88 m²",
+        sup2Label: "Balcón",
         img: EM5,
-        typologyLogo: CRLOGOb,
-        specsImages: [FotoCardAzulA],
+        typologyLogo: EMLOGO,
+        specsImages: [EM19],
         carouselImages: [EM5, EM2, EM1],
-        axonometriaImages: [EM19],
-        planoImages: [EM18],
+        axonometriaImages: [EM21],
+        planoImages: [EM20],
 
         features: [
-          { text: "Espacio Integrado", icon: "Sofa" },
+          { text: "Sala de Estar", icon: "Armchair" },
+          { text: "Comedor", icon: "Coffee" },
           { text: "Cocina", icon: "Utensils" },
-          { text: "Baño", icon: "Bath" },
+          { text: "1 Dormitorio", icon: "BedDouble" },
+          { text: "1 Baño", icon: "Bath" },
+          { text: "Balcón", icon: "CloudSun" },
+          { text: "Asador", icon: "FlameKindling" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Placard y muebles bajo mesada en MDF",
+            ],
+          },
         ],
       },
     ],
     mapData: {
-      mapImage: EM20, // <--- IMAGEN DEL MAPA EDIFICIO MITRE
+      locationDesc:
+        "Situado en la calle Bartolomé Mitre 2695, este edificio se encuentra en una zona estratégica de la ciudad, con accesos rápidos y conexión directa a las principales avenidas. A solo 5 minutos de supermercados, farmacias, estaciones de servicio, shoppings, clubes sociales deportivos y reconocidas universidades.",
+      mapImage: EM22, // <--- IMAGEN DEL MAPA EDIFICIO MITRE
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
       linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
       points: [
         { name: "UNSA", time: "3 min", icon: "GraduationCap" },
         { name: "UCASAL", time: "5 min", icon: "BookOpen" },
-      ],
-    },
-  },
-  {
-    id: 4,
-    name: "Torre Nova (Avance)",
-    location: "Salta Capital",
-    status: "LANZAMIENTO 2026",
-    category: "Avance de Obra",
-    // TEMPORAL: Usamos las imágenes de Mitre para que no tire error.
-    // Cuando las tengas, cambialas por las variables NP1, LogoNP, etc.
-    image: EM4,
-    logo: LogoEM,
-    brochureUrl: null, // Aquí puedes importar el PDF cuando lo tengas
-    themeClass: "theme-nuevo", // Define los colores en el CSS
-    carouselImages: [EM4, EM3, EM2],
-    planos: [
-      {
-        id: 401,
-        tipo: "Etapa 1: Hormigonado",
-        sup: "1200m²",
-        dormitorios: "-",
-        baños: "-",
-        img: EM4,
-        axonometriaImages: [EM4],
-        planoImages: [EM4],
-        detalle:
-          "Estructura principal y subsuelos en ejecución. Bases completadas al 100%.",
-      },
-      {
-        id: 402,
-        tipo: "Etapa 2: Mampostería",
-        sup: "1200m²",
-        dormitorios: "-",
-        baños: "-",
-        img: EM3,
-        axonometriaImages: [EM3],
-        planoImages: [EM3],
-        detalle: "Inicio de cerramientos perimetrales en los primeros 3 pisos.",
-      },
-    ],
-    mapData: {
-      mapImage: EM4, // <--- IMAGEN DEL MAPA NUEVO PROYECTO (Cambiala luego)
-      embedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
-      points: [
-        { name: "Plaza Central", time: "5 min", icon: "MapPin" },
-        { name: "Zona Comercial", time: "2 min", icon: "ShoppingBag" },
+        { name: "Polo Club", time: "3 min", icon: "GraduationCap" },
+        { name: "BAL SALTA", time: "5 min", icon: "BookOpen" },
       ],
     },
   },

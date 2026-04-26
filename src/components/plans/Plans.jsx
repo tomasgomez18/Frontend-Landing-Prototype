@@ -22,6 +22,10 @@ import {
   WashingMachine,
   Warehouse,
   Sprout,
+  Armchair,
+  Store,
+  CloudSun,
+  Coffee,
 } from "lucide-react";
 import "./Plans.css";
 
@@ -222,6 +226,14 @@ export const Plans = ({
         return <Warehouse size={16} />;
       case "Sprout":
         return <Sprout size={16} />;
+      case "Armchair":
+        return <Armchair size={16} />;
+      case "Storefront":
+        return <Store size={16} />;
+      case "CloudSun":
+        return <CloudSun size={16} />;
+      case "Coffee":
+        return <Coffee size={16} />;
       default:
         return null;
     }
@@ -349,8 +361,6 @@ export const Plans = ({
                       return (
                         <div
                           className={`custom-dropdown-hover ${isDropdownOpen ? "is-open" : ""}`}
-                          onMouseEnter={() => setIsDropdownOpen(true)}
-                          onMouseLeave={() => setIsDropdownOpen(false)}
                         >
                           <button
                             className={`tab-btn detail-tab-btn dropdown-selected-btn ${isDropdownSelected ? "active" : ""}`}
@@ -469,7 +479,11 @@ export const Plans = ({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.4 }}
-            className="planos-content"
+            className={`planos-content ${selected.tipo.toLowerCase().includes("tipolog") ? "is-tipologia" : "is-general"} ${selected.tipo
+              .toLowerCase()
+              .replace(/\s+/g, "-")
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")}`}
             style={{
               display: "flex",
               flexDirection: "column",
@@ -506,7 +520,10 @@ export const Plans = ({
                       if (lowerText.startsWith("casa de ")) {
                         part1 = text.substring(0, 7);
                         part2 = text.substring(8);
-                      } else if (lowerText.startsWith("Depto. de ")) {
+                      } else if (lowerText.startsWith("depto. de ")) {
+                        part1 = text.substring(0, 6);
+                        part2 = text.substring(10);
+                      } else if (lowerText.startsWith("depto. ")) {
                         part1 = text.substring(0, 6);
                         part2 = text.substring(7);
                       } else if (lowerText.startsWith("dúplex ")) {
@@ -515,6 +532,12 @@ export const Plans = ({
                       } else if (lowerText.startsWith("general del ")) {
                         part1 = text.substring(0, 11);
                         part2 = text.substring(12);
+                      } else if (lowerText === "1 dormitorio") {
+                        part1 = "Depto.";
+                        part2 = "1 Dormitorio";
+                      } else if (lowerText.startsWith("planta ")) {
+                        part1 = text.substring(0, 6);
+                        part2 = text.substring(7);
                       }
 
                       if (!part2) {
@@ -542,7 +565,25 @@ export const Plans = ({
                       <span className="typ-sup-val">
                         {currentFloorData.sup}
                       </span>
-                      <span className="typ-sup-lbl">Totales</span>
+                      <span className="typ-sup-lbl">
+                        {currentFloorData.supLabel || "Totales"}
+                      </span>
+                    </div>
+                  )}
+                  {currentFloorData.sup2 && (
+                    <div className="typ-sup-block">
+                      <span
+                        className="typ-sup-val"
+                        style={{ fontSize: "1.4rem" }}
+                      >
+                        {currentFloorData.sup2}
+                      </span>
+                      <span
+                        className="typ-sup-lbl"
+                        style={{ fontSize: "1rem", color: "#64748b" }}
+                      >
+                        {currentFloorData.sup2Label}
+                      </span>
                     </div>
                   )}
                   {currentFloorData.detalle && (

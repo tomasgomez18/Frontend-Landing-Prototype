@@ -11,7 +11,8 @@
 }
 
 .projects-container {
-  max-width: 95%; /* Utiliza el 94% del ancho de la pantalla */
+  width: 100vw;
+  max-width: 100%; /* Utiliza el 94% del ancho de la pantalla */
   margin: 0 auto;
   padding: 0 60px; /* Más padding lateral para resguardar las flechas */
 }
@@ -508,17 +509,17 @@
 ========================================= */
 .detail-hero-banner {
   position: relative;
+  z-index: 20;
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   left: 50%;
   transform: translateX(-50%); /* Truco para romper el contenedor y ocupar 100% */
   border-radius: 0;
-  padding: 80px 40px;
+  padding: 100px 40px 80px;
   margin-top: -60px; /* Absorbe el espacio superior para pegar la imagen al techo */
   margin-bottom: 0; /* Fundamental: elimina el espacio para que se pegue al carrusel */
   display: flex;
   justify-content: center; /* Centra el contenido interior */
-  overflow: hidden;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
@@ -526,6 +527,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
 }
 
 .detail-hero-image {
@@ -555,6 +557,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
 }
 
 .projects-section.is-viewing-details .detail-hero-content .back-btn {
@@ -1297,67 +1300,4 @@
   transform: scale(1.2);
 }
 
-/* =========================================
-   LIGHTBOX / AMPLIACIÓN DE IMÁGENES
-========================================= */
-.lightbox-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(15, 23, 42, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: zoom-out;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 25px;
-  right: 35px;
-  background: transparent;
-  border: none;
-  color: white;
-  font-size: 2.5rem;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-  z-index: 10000;
-}
-
-.lightbox-close:hover {
-  transform: scale(1.1);
-}
-
-.lightbox-image {
-  max-width: 90vw;
-  max-height: 90vh;
-  object-fit: contain;
-  border-radius: 0;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  cursor: default;
-}
-
-@media (max-width: 968px) {
-  .specs-grid-wrapper {
-    grid-template-columns: 1fr !important;
-    width: 100% !important; /* En celulares vuelve a su tamaño normal para no desbordar */
-    gap: 20px !important;
-  }
-  .spec-card {
-    aspect-ratio: auto !important; /* En celular quitamos lo cuadrado para que no queden muy altas */
-  }
-  .spec-card.highlight-card {
-    min-height: 550px; /* Evita que la tarjeta se vuelva invisible al tener texto flotante */
-  }
-  .lightbox-nav {
-    width: 40px;
-    height: 40px;
-  }
-  .lightbox-nav.prev { left: 10px; }
-  .lightbox-nav.next { right: 10px; }
-}
+  
