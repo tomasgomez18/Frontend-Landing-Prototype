@@ -11,7 +11,8 @@
 }
 
 .projects-container {
-  max-width: 95%; /* Utiliza el 94% del ancho de la pantalla */
+  width: 100vw;
+  max-width: 100%; /* Utiliza el 94% del ancho de la pantalla */
   margin: 0 auto;
   padding: 0 60px; /* Más padding lateral para resguardar las flechas */
 }
