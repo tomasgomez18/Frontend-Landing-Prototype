@@ -5,6 +5,7 @@ import "./Contact.css";
 import { validateContactForm } from "../../utils/validations";
 import { siteConfig } from "../../utils/config";
 import { WhatsAppButton } from "./WhatsAppButton";
+import Swal from "sweetalert2";
 
 // Movemos los textos fuera para cumplir con estándares de i18n
 const CONTACT_TEXTS = {
@@ -41,20 +42,61 @@ export const Contact = () => {
     mensaje: "",
   });
   const [formErrors, setFormErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const errors = validateContactForm(formValues);
     setFormErrors(errors);
-    
+
     if (Object.keys(errors).length === 0) {
-      alert("¡Formulario enviado correctamente!");
-      setFormValues({
-        nombre: "",
-        email: "",
-        telefono: "",
-        mensaje: "",
-      });
+      setIsSubmitting(true);
+      try {
+        const response = await fetch(
+          `https://formsubmit.co/ajax/${siteConfig.contact.email}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              Nombre: formValues.nombre,
+              Email: formValues.email,
+              Teléfono: formValues.telefono,
+              Mensaje: formValues.mensaje,
+              _subject: "Nuevo contacto desde la web MOLCA",
+              _template: "table",
+            }),
+          },
+        );
+
+        if (response.ok) {
+          Swal.fire({
+            title: "¡Enviado!",
+            text: "Nos pondremos en contacto a la brevedad.",
+            icon: "success",
+            confirmButtonColor: "#0f172a",
+          });
+          setFormValues({ nombre: "", email: "", telefono: "", mensaje: "" });
+        } else {
+          Swal.fire({
+            title: "Ups...",
+            text: "Hubo un problema al enviar el mensaje. Por favor, intenta nuevamente.",
+            icon: "error",
+            confirmButtonColor: "#0f172a",
+          });
+        }
+      } catch (error) {
+        Swal.fire({
+          title: "Error de conexión",
+          text: "Verifica tu internet y vuelve a intentar.",
+          icon: "warning",
+          confirmButtonColor: "#0f172a",
+        });
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -63,7 +105,9 @@ export const Contact = () => {
       <div className="contact-container">
         <div className="contact-header">
           <div className="hero-badge" style={{ marginBottom: "20px" }}>
-            <span className="hero-badge-text">{CONTACT_TEXTS.sectionBadge}</span>
+            <span className="hero-badge-text">
+              {CONTACT_TEXTS.sectionBadge}
+            </span>
           </div>
           <h2 className="contact-title">
             {CONTACT_TEXTS.titlePart1} <span>{CONTACT_TEXTS.titlePart2}</span>
@@ -115,8 +159,8 @@ export const Contact = () => {
                 src="/img/molca1.png"
                 alt="Molca Desarrolladora"
                 className="contact-brand-logo"
-              loading="lazy"
-              decoding="async"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </motion.div>
@@ -130,7 +174,9 @@ export const Contact = () => {
           >
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <label htmlFor="nombre_input">{CONTACT_TEXTS.form.labels.name}</label>
+                <label htmlFor="nombre_input">
+                  {CONTACT_TEXTS.form.labels.name}
+                </label>
                 <input
                   id="nombre_input"
                   type="text"
@@ -147,7 +193,9 @@ export const Contact = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label htmlFor="email_input">{CONTACT_TEXTS.form.labels.email}</label>
+                  <label htmlFor="email_input">
+                    {CONTACT_TEXTS.form.labels.email}
+                  </label>
                   <input
                     id="email_input"
                     type="email"
@@ -163,7 +211,9 @@ export const Contact = () => {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="tel_input">{CONTACT_TEXTS.form.labels.phone}</label>
+                  <label htmlFor="tel_input">
+                    {CONTACT_TEXTS.form.labels.phone}
+                  </label>
                   <input
                     id="tel_input"
                     type="tel"
@@ -180,7 +230,9 @@ export const Contact = () => {
               </div>
 
               <div className="form-group">
-                <label htmlFor="msg_input">{CONTACT_TEXTS.form.labels.message}</label>
+                <label htmlFor="msg_input">
+                  {CONTACT_TEXTS.form.labels.message}
+                </label>
                 <textarea
                   id="msg_input"
                   rows="5"
@@ -195,9 +247,13 @@ export const Contact = () => {
                 )}
               </div>
 
-              <button type="submit" className="submit-btn">
+              <button
+                type="submit"
+                className="submit-btn"
+                disabled={isSubmitting}
+              >
                 <span className="pulse-dot"></span>
-                {CONTACT_TEXTS.form.submit}
+                {isSubmitting ? "Enviando..." : CONTACT_TEXTS.form.submit}
                 <Send size={18} />
               </button>
             </form>
