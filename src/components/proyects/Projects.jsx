@@ -273,25 +273,44 @@ export const projectsData = [
         ],
       },
       {
-        id: 402,
-        tipo: "Etapa 2: Mampostería",
-        sup: "1200m²",
-        dormitorios: "-",
-        baños: "-",
+        id: 401,
+        tipo: "TIPOLOGÍA a",
+        subtitle: "Unidad de Almacenamiento",
+        sup: "50 m²",
+        supLabel: "Cubiertos",
+        sup2: "10 m²",
+        sup2Label: "Descubiertos",
         img: EM3,
+        typologyLogo: EMLOGO,
+        specsImages: [EM3],
+        carouselImages: [EM3, EM2],
         axonometriaImages: [EM3],
         planoImages: [EM3],
-        detalle: "Inicio de cerramientos perimetrales en los primeros 3 pisos.",
+        features: [
+          { text: "Espacio de guardado", icon: "Warehouse" },
+          { text: "Doble altura libre", icon: "Sun" },
+        ],
+        technicalSpecs: [
+          {
+            features: [
+              "Piso de hormigón alisado",
+              "Cubierta térmica",
+              "Cortina metálica enrollable",
+            ],
+          },
+        ],
       },
     ],
     mapData: {
-      mapImage: EM4, // <--- IMAGEN DEL MAPA NUEVO PROYECTO (Cambiala luego)
+      locationDesc:
+        "Situado estratégicamente para optimizar la logística, con conexión rápida a las principales rutas y avenidas de la ciudad.",
+      mapImage: EM4,
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
+      linkUrl: "https://www.google.com/maps/search/?api=1&query=Ruta+9+Salta",
       points: [
-        { name: "Plaza Central", time: "5 min", icon: "MapPin" },
-        { name: "Zona Comercial", time: "2 min", icon: "ShoppingBag" },
+        { name: "Ruta Nacional", time: "2 min", icon: "MapPin" },
+        { name: "Centro Comercial", time: "10 min", icon: "ShoppingBag" },
       ],
     },
   },
@@ -478,7 +497,7 @@ export const projectsData = [
         subtitle: "Dúplex 2 Plantas",
         sup: "87,37 m²",
         img: DL5,
-        typologyLogo: DLLogo, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
+        typologyLogo: CRLOGOa, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
         specsImages: [DL9, DL10], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
         carouselImages: [DL1, DL2, DL3, DL4],
         axonometriaImages: [DL6, DL7] /* 0: Planta Baja, 1: Planta Alta */,
@@ -532,7 +551,7 @@ export const projectsData = [
     location: "Salta Capital",
     status: "EN DESARROLLO",
     category: "Edificio Mitre",
-    image: EM7,
+    image: EM1,
     logo: LogoEM,
     typologyLogo: EMLOGO,
     description:
