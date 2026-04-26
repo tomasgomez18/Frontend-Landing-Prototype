@@ -14,22 +14,20 @@ export const contactSchema = z.object({
   telefono: z
     .string()
     .trim()
-    .regex(/^\d*$/, "Solo se permiten números")
+    .regex(/^[\d\s\+\-\(\)]*$/, "El formato del teléfono no es válido")
     .optional()
-    .nullable(), 
+    .nullable(),
   mensaje: z
     .string({ required_error: "Por favor, cuéntanos tu consulta" })
     .trim()
     .min(1, "Por favor, cuéntanos tu consulta"),
 });
 
-
 export const validateContactForm = (values) => {
   const result = contactSchema.safeParse(values);
   const errors = {};
 
   if (!result.success) {
-
     result.error.issues.forEach((issue) => {
       const field = issue.path[0];
       if (!errors[field]) {
