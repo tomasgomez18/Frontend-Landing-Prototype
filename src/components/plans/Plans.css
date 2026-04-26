@@ -218,7 +218,7 @@
   background-color: #c1b5b5fe; /* <-- ACÁ CAMBIÁS EL COLOR DE FONDO (Probá con #ffffff o #f1f5f9) */
   display: flex;
   align-items: center;
-  justify-content: center;
+justify-content: space-around;
   padding: 30px ; /* Le damos un poco más de aire vertical */
   margin-bottom: 30px; /* Y la separamos bien de la sección de planos de abajo */
   margin-top: 0;
@@ -231,6 +231,7 @@
   width: 100%;
   display: flex;
   flex-direction: row;
+  justify-content: space-between;
   align-items: stretch; /* Permite que las líneas divisorias ocupen todo el alto */
   gap: 20px; /* Reducido para dar lugar a la nueva columna */
 }
@@ -239,7 +240,7 @@
   flex: 0 0 200px; /* Ancho ajustado para 4 columnas */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
   text-align: center;
   gap: 15px;
@@ -247,12 +248,11 @@
 }
 
 .typology-logo-col img {
-  width: 100%;
-  max-height: 150px; /* <-- 2. ALTO MÁXIMO DEL LOGO (Si querés achicar el logo, bajalo a 150px o 120px) */
+  width: auto;
+  max-width: 100%;
+  height: 150px; /* Altura unificada para que los logos de todos los proyectos se vean del mismo tamaño */
   object-fit: contain;
   filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
-  
-  
 }
 
 .typology-logo-placeholder {
@@ -274,8 +274,9 @@
   flex-direction: column;
   gap: 3px;
   margin: 0;
-  text-align: center;
-  letter-spacing: -0.5px;
+  align-items: start;
+  text-align: start;
+  
 }
 
 .typ-title-top {
