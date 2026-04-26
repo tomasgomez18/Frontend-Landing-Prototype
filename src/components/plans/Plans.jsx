@@ -565,7 +565,25 @@ export const Plans = ({
                       <span className="typ-sup-val">
                         {currentFloorData.sup}
                       </span>
-                      <span className="typ-sup-lbl">Totales</span>
+                      <span className="typ-sup-lbl">
+                        {currentFloorData.supLabel || "Totales"}
+                      </span>
+                    </div>
+                  )}
+                  {currentFloorData.sup2 && (
+                    <div className="typ-sup-block">
+                      <span
+                        className="typ-sup-val"
+                        style={{ fontSize: "1.4rem" }}
+                      >
+                        {currentFloorData.sup2}
+                      </span>
+                      <span
+                        className="typ-sup-lbl"
+                        style={{ fontSize: "1rem", color: "#64748b" }}
+                      >
+                        {currentFloorData.sup2Label}
+                      </span>
                     </div>
                   )}
                   {currentFloorData.detalle && (
