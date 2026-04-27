@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { ChevronLeft, ChevronRight, FileText, Store, Warehouse, Maximize } from "lucide-react";
 import { motion } from "framer-motion";
 import "./Projects.css";
 import Plans from "../plans/Plans";
@@ -711,6 +711,15 @@ export const projectsData = [
 const GpsCustomView = ({ project, onBack }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
+  const getBottomCardIcon = (iconName) => {
+    switch (iconName) {
+      case "Store": return <Store size={28} />;
+      case "Warehouse": return <Warehouse size={28} />;
+      case "Maximize": return <Maximize size={28} />;
+      default: return <img src={iconName} alt="icono" style={{ width: "35px", height: "35px", objectFit: "contain", borderRadius: "4px" }} />;
+    }
+  };
+
   const nextSlide = () => {
     if (!project.carouselImages) return;
     setCurrentSlide((prev) =>
@@ -724,9 +733,8 @@ const GpsCustomView = ({ project, onBack }) => {
       prev === 0 ? project.carouselImages.length - 1 : prev - 1,
     );
   };
-
   return (
-    <div className={`gps-master-container ${project.themeClass}`}>
+    <div className={`gps-master-container ${project.themeClass}`}>  
       {/* Hero Section */}
       <div className="detail-hero-banner">
         <div className="detail-hero-image-wrapper">
@@ -750,31 +758,13 @@ const GpsCustomView = ({ project, onBack }) => {
 
           {/* Botones de navegación (G, P, S) y Brochure */}
           <div className="detail-hero-tabs">
-            {project.planos && project.planos.length > 0 && (
-              <div className="planos-tabs">
-                {project.planos.map((plano) => (
-                  <button
-                    key={plano.id}
-                    className="tab-btn detail-tab-btn"
-                    style={{ fontSize: '1.2rem', padding: '10px 24px', minWidth: '60px', textAlign: 'center' }}
-                    onClick={() => {
-                      const element = document.getElementById(`seccion-${plano.letra}`);
-                      if (element) {
-                        const y = element.getBoundingClientRect().top + window.scrollY - 80;
-                        window.scrollTo({ top: y, behavior: "smooth" });
-                      }
-                    }}
-                  >
-                    {plano.letra}
-                  </button>
-                ))}
-              </div>
-            )}
             
             {project.brochureUrl ? (
               <a
                 href={project.brochureUrl}
-                download
+                download="GpsBrochure"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-brochure detail-brochure-btn"
               >
                 <FileText size={18} /> Descargar Brochure
@@ -834,56 +824,7 @@ const GpsCustomView = ({ project, onBack }) => {
         </div>
       )}
 
-      {/* Resumen / Stats (Nueva Sección) */}
-      {project.resumenCards && (
-        <div
-          className="gps-resumen-section"
-          style={{ backgroundImage: `url(${project.resumenBg})` }}
-        >
-          <div className="gps-resumen-overlay"></div>
-          <div className="gps-resumen-cards-container">
-            {project.resumenCards.map((card, idx) => (
-              <motion.div
-                key={idx}
-                className="gps-resumen-card"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.15, duration: 0.6 }}
-              >
-                <div className="gps-resumen-card-icon">
-                  <img src={card.icon} alt="Icono" />
-                </div>
-                <div className="gps-resumen-card-content">
-                  <div className="gps-rs-header">
-                    {card.title && (
-                      <span className="gps-rs-title">{card.title}</span>
-                    )}
-                    {card.subtitle && (
-                      <span className="gps-rs-subtitle">{card.subtitle}</span>
-                    )}
-                  </div>
-                  {card.specs && card.specs.length > 0 && (
-                    <div className="gps-resumen-specs">
-                      {card.specs.map((spec, i) => (
-                        <div key={i} className="gps-resumen-spec">
-                          <span className="gps-rs-lbl">{spec.label}</span>
-                          <span className="gps-rs-val">
-                            {spec.value} <small>{spec.unit}</small>
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Etapas */}
-      <div
+       <div
         className="gps-etapas-row"
         style={{ backgroundImage: `url(${project.resumenBg})` }}
       >
@@ -904,7 +845,7 @@ const GpsCustomView = ({ project, onBack }) => {
                 paddingRight: "20px",
               }}
             >
-              04
+              <img src={project.logo} alt="Logo GPS" style={{ height: "60px", objectFit: "contain", filter: "brightness(0) invert(1)" }} />
             </span>
             <h2 style={{ color: "#fff" }}>Etapas</h2>
           </div>
@@ -953,56 +894,68 @@ const GpsCustomView = ({ project, onBack }) => {
         </div>
       </div>
 
-      {/* Tipologías (G / P / S) */}
-      {project.planos?.map((plano) => (
-        <div key={plano.id} id={`seccion-${plano.letra}`} className="gps-typo-block">
-          <div className="gps-typo-top">
-            <div className="gps-typo-letter-box">
-              <span className="gps-massive-letter">{plano.letra}</span>
-            </div>
-            <div className="gps-typo-desc-box">
-              <h2
-                style={{
-                  fontSize: "3rem",
-                  fontWeight: 900,
-                  marginBottom: "10px",
-                }}
-              >
-                {plano.tipo}
-              </h2>
-              <h4
-                style={{
-                  color: "#888",
-                  marginBottom: "20px",
-                  fontSize: "1.2rem",
-                  textTransform: "uppercase",
-                }}
-              >
-                {plano.subtitle}
-              </h4>
-              <p style={{ lineHeight: 1.6, color: "#444" }}>{plano.desc}</p>
-            </div>
-          </div>
-          <div className="gps-typo-bottom">
-            <table className="gps-table">
-              <thead>
-                <tr>
-                  <th>UNIDAD</th>
-                  <th>SUPERFICIE</th>
-                </tr>
-              </thead>
-              <tbody>
-                {plano.unidades?.map((u) => (
-                  <tr key={u.id}>
-                    <td style={{ color: "#fff" }}>{u.id}</td>
-                    <td style={{ color: "#fff" }}>{u.sup}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      {/* Resumen / Stats (Nueva Sección) */}
+     <section className="gps-features-section">
+      <div className="gps-features-main-container">
+        {/* === Galería de Imágenes Superiores (Fila de Fotos) === */}
+        <div className="gps-features-images-row">
+          {project.featuresGallery?.map((item, idx) => (
+            <motion.div 
+              key={idx} 
+              className="gps-features-image-wrapper"
+              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: false, margin: "-50px" }}
+              transition={{ delay: idx * 0.15, duration: 0.6, ease: "easeOut" }}
+            >
+              <img src={item.image} alt={item.text || `Feature ${idx + 1}`} />
+            </motion.div>
+          ))}
         </div>
-      ))}
+
+        {/* === Sección de Texto Inferior (Gradient y Títulos) === */}
+        <div className="gps-features-text-bar">
+          {project.featuresGallery?.map((item, idx) => (
+            <motion.div 
+              key={idx} 
+              className="gps-features-text-item"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false }}
+              transition={{ delay: idx * 0.15 + 0.3, duration: 0.5 }}
+            >
+              <span className="gps-features-title">{item.text}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+      {/* Nuevas 3 Cards Inferiores */}
+      {project.bottomCards && (
+        <section className="gps-bottom-cards-section">
+          <div className="gps-bottom-cards-grid">
+            {project.bottomCards.map((card, idx) => (
+              <motion.div 
+                key={idx} 
+                className="gps-bottom-card"
+                initial={{ opacity: 0, rotateY: 90, scale: 0.8 }}
+                whileInView={{ opacity: 1, rotateY: 0, scale: 1 }}
+                viewport={{ once: false, margin: "-50px" }}
+                transition={{ delay: idx * 0.2, duration: 0.8, type: "spring", stiffness: 50, damping: 10 }}
+              >
+                <img src={card.image} alt={card.title} loading="lazy" />
+                <div className="gps-bottom-card-overlay">
+                  <h3 className="gps-bottom-card-title">
+                    {card.icon && <span className="gps-bottom-card-icon">{getBottomCardIcon(card.icon)}</span>}
+                    {card.title}
+                  </h3>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Mapa Location */}
       {project.mapData && (
@@ -1160,5 +1113,4 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     </section>
   );
 };
-
 export default Projects;
