@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { motion } from "framer-motion";
 import "./Projects.css";
 import Plans from "../plans/Plans";
 import Location from "../location/Location";
@@ -7,6 +8,8 @@ import CasasDelRioBrochure from "../../assets/pdf/MOLCA_Casas del Rio-Brochure M
 import DuplexLibertadBrochure from "../../assets/pdf/MOLCA-Duplex Libertad-brochure.pdf";
 import EdificioMitreBrochure from "../../assets/pdf/MOLCA_Mitre2695-Brochure.pdf";
 import { getImageUrl } from "../../utils/cloudinary";
+import { gpsProject } from "./gpsData";
+import "./GpsProject.css";
 
 // --- LLAMADAS A CLOUDINARY ---
 // Importamos las imágenes usando la función optimizadora.
@@ -208,112 +211,7 @@ const LogoEM = getImageUrl(
 );
 
 export const projectsData = [
-  {
-    id: 4,
-    name: "GPS - Green Park Storage",
-    location: "Salta Capital",
-    status: "LANZAMIENTO 2026",
-    category: "Lanzamiento",
-    // TEMPORAL: Usamos las imágenes de Mitre para que no tire error.
-    image: EM4,
-    logo: LogoEM,
-    typologyLogo: EMLOGO,
-    headerImage: EM4,
-    description:
-      "Un nuevo concepto en espacios de almacenamiento y logística. GPS está diseñado con infraestructura de primer nivel para brindar soluciones eficientes y seguras a tu medida.",
-    brochureUrl: null,
-    themeClass: "theme-nuevo",
-    carouselImages: [EM4, EM3, EM2],
-    servicios: [
-      "Seguridad 24hs",
-      "Control de acceso automático",
-      "Monitoreo por cámaras CCTV",
-      "Amplias calles de circulación",
-    ],
-    technicalSpecs: [
-      {
-        icon: "Award",
-        title: "Calidad Constructiva",
-        features: [
-          "Estructura metálica de alta resistencia",
-          "Pisos industriales para tránsito pesado",
-          "Iluminación LED de bajo consumo",
-          "Portones automatizados",
-        ],
-      },
-    ],
-    planos: [
-      {
-        id: 400,
-        tipo: "GPS GENERAL",
-        subtitle: "Masterplan",
-        sup: "Consultar",
-        supLabel: "Totales",
-        img: EM4,
-        specsImages: [EM4],
-        carouselImages: [EM4, EM3, EM2],
-        axonometriaImages: [EM4],
-        planoImages: [EM4],
-        typologyLogo: EMLOGO,
-        leftTitle: "Infraestructura",
-        rightTitle: "Detalles",
-        features: [
-          { text: "Acceso vehicular pesado", icon: "Car" },
-          { text: "Estacionamiento", icon: "Car" },
-          { text: "Vigilancia", icon: "Award" },
-        ],
-        technicalSpecs: [
-          {
-            features: [
-              "Calles interiores pavimentadas",
-              "Desagües pluviales integrados",
-              "Cerco perimetral de seguridad",
-            ],
-          },
-        ],
-      },
-      {
-        id: 401,
-        tipo: "TIPOLOGÍA a",
-        subtitle: "Unidad de Almacenamiento",
-        sup: "50 m²",
-        supLabel: "Cubiertos",
-        sup2: "10 m²",
-        sup2Label: "Descubiertos",
-        img: EM3,
-        typologyLogo: EMLOGO,
-        specsImages: [EM3],
-        carouselImages: [EM3, EM2],
-        axonometriaImages: [EM3],
-        planoImages: [EM3],
-        features: [
-          { text: "Espacio de guardado", icon: "Warehouse" },
-          { text: "Doble altura libre", icon: "Sun" },
-        ],
-        technicalSpecs: [
-          {
-            features: [
-              "Piso de hormigón alisado",
-              "Cubierta térmica",
-              "Cortina metálica enrollable",
-            ],
-          },
-        ],
-      },
-    ],
-    mapData: {
-      locationDesc:
-        "Situado estratégicamente para optimizar la logística, con conexión rápida a las principales rutas y avenidas de la ciudad.",
-      mapImage: EM4,
-      embedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Ruta+9+Salta",
-      points: [
-        { name: "Ruta Nacional", time: "2 min", icon: "MapPin" },
-        { name: "Centro Comercial", time: "10 min", icon: "ShoppingBag" },
-      ],
-    },
-  },
+  gpsProject,
   {
     id: 1,
     name: "Casas del Río",
@@ -809,6 +707,311 @@ export const projectsData = [
   },
 ];
 
+// --- VISTA EXCLUSIVA PARA GPS (Diseño Industrial Brutalista) ---
+const GpsCustomView = ({ project, onBack }) => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const nextSlide = () => {
+    if (!project.carouselImages) return;
+    setCurrentSlide((prev) =>
+      prev === project.carouselImages.length - 1 ? 0 : prev + 1,
+    );
+  };
+
+  const prevSlide = () => {
+    if (!project.carouselImages) return;
+    setCurrentSlide((prev) =>
+      prev === 0 ? project.carouselImages.length - 1 : prev - 1,
+    );
+  };
+
+  return (
+    <div className={`gps-master-container ${project.themeClass}`}>
+      {/* Hero Section */}
+      <div className="detail-hero-banner">
+        <div className="detail-hero-image-wrapper">
+          <img
+            src={project.headerImage}
+            alt={`Fondo de ${project.name}`}
+            className="detail-hero-image"
+          />
+        </div>
+        <div className="detail-hero-overlay"></div>
+        <div className="detail-hero-content">
+          <button className="back-btn" onClick={onBack}>
+            ← Volver a Proyectos
+          </button>
+          <h2 className="detail-hero-title planos-title">
+            <span>{project.name}</span>
+          </h2>
+          <p className="detail-hero-desc planos-description">
+            {project.description}
+          </p>
+
+          {/* Botones de navegación (G, P, S) y Brochure */}
+          <div className="detail-hero-tabs">
+            {project.planos && project.planos.length > 0 && (
+              <div className="planos-tabs">
+                {project.planos.map((plano) => (
+                  <button
+                    key={plano.id}
+                    className="tab-btn detail-tab-btn"
+                    style={{ fontSize: '1.2rem', padding: '10px 24px', minWidth: '60px', textAlign: 'center' }}
+                    onClick={() => {
+                      const element = document.getElementById(`seccion-${plano.letra}`);
+                      if (element) {
+                        const y = element.getBoundingClientRect().top + window.scrollY - 80;
+                        window.scrollTo({ top: y, behavior: "smooth" });
+                      }
+                    }}
+                  >
+                    {plano.letra}
+                  </button>
+                ))}
+              </div>
+            )}
+            
+            {project.brochureUrl ? (
+              <a
+                href={project.brochureUrl}
+                download
+                className="btn-brochure detail-brochure-btn"
+              >
+                <FileText size={18} /> Descargar Brochure
+              </a>
+            ) : (
+              <button
+                className="btn-brochure detail-brochure-btn disabled"
+                disabled
+              >
+                <FileText size={18} /> Brochure no disponible
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Galería (Reemplaza Características) */}
+      {project.carouselImages && project.carouselImages.length > 0 && (
+        <div className="project-detail-carousel">
+          <button className="pd-nav-btn prev" onClick={prevSlide}>
+            <ChevronLeft size={24} />
+          </button>
+          <div className="pd-carousel-track">
+            {project.carouselImages.map((img, index) => {
+              let positionClass = "";
+              const total = project.carouselImages.length;
+              if (index === currentSlide) positionClass = "active";
+              else if (
+                index === (currentSlide === 0 ? total - 1 : currentSlide - 1)
+              )
+                positionClass = "prev";
+              else if (
+                index === (currentSlide === total - 1 ? 0 : currentSlide + 1)
+              )
+                positionClass = "next";
+
+              return (
+                <div
+                  key={index}
+                  className={`pd-slide ${positionClass}`}
+                  onClick={() =>
+                    positionClass !== "active" && setCurrentSlide(index)
+                  }
+                >
+                  <img
+                    src={img}
+                    alt={`Galería GPS ${index + 1}`}
+                    loading="lazy"
+                  />
+                </div>
+              );
+            })}
+          </div>
+          <button className="pd-nav-btn next" onClick={nextSlide}>
+            <ChevronRight size={24} />
+          </button>
+        </div>
+      )}
+
+      {/* Resumen / Stats (Nueva Sección) */}
+      {project.resumenCards && (
+        <div
+          className="gps-resumen-section"
+          style={{ backgroundImage: `url(${project.resumenBg})` }}
+        >
+          <div className="gps-resumen-overlay"></div>
+          <div className="gps-resumen-cards-container">
+            {project.resumenCards.map((card, idx) => (
+              <motion.div
+                key={idx}
+                className="gps-resumen-card"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.15, duration: 0.6 }}
+              >
+                <div className="gps-resumen-card-icon">
+                  <img src={card.icon} alt="Icono" />
+                </div>
+                <div className="gps-resumen-card-content">
+                  <div className="gps-rs-header">
+                    {card.title && (
+                      <span className="gps-rs-title">{card.title}</span>
+                    )}
+                    {card.subtitle && (
+                      <span className="gps-rs-subtitle">{card.subtitle}</span>
+                    )}
+                  </div>
+                  {card.specs && card.specs.length > 0 && (
+                    <div className="gps-resumen-specs">
+                      {card.specs.map((spec, i) => (
+                        <div key={i} className="gps-resumen-spec">
+                          <span className="gps-rs-lbl">{spec.label}</span>
+                          <span className="gps-rs-val">
+                            {spec.value} <small>{spec.unit}</small>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Etapas */}
+      <div
+        className="gps-etapas-row"
+        style={{ backgroundImage: `url(${project.resumenBg})` }}
+      >
+        <div className="gps-etapas-overlay"></div>
+        <div className="gps-etapas-left">
+          <div
+            className="gps-header-num"
+            style={{
+              padding: 0,
+              marginBottom: "30px",
+              borderBottomColor: "rgba(255, 255, 255, 0.31)",
+            }}
+          >
+            <span
+              style={{
+                color: "var(--gps-red)",
+                borderRight: "3px solid rgba(255,255,255,0.2)",
+                paddingRight: "20px",
+              }}
+            >
+              04
+            </span>
+            <h2 style={{ color: "#fff" }}>Etapas</h2>
+          </div>
+          {project.etapasDesc && (
+            <motion.div
+              className="gps-etapas-footer"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+            >
+              <p>{project.etapasDesc}</p>
+            </motion.div>
+          )}
+        </div>
+        <div className="gps-etapas-right">
+          <ul className="gps-etapas-list">
+            {project.etapas?.map((e, index) => (
+              <motion.li
+                key={e.num}
+                className="gps-etapa-item right-aligned"
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.15, duration: 0.6 }}
+              >
+                <div className="gps-etapa-label-group">
+                  <div
+                    className="gps-etapa-num"
+                    style={{ backgroundColor: e.color }}
+                  >
+                    {e.num}
+                  </div>
+                  <span>{e.label}</span>
+                </div>
+                {e.icon && (
+                  <img
+                    src={e.icon}
+                    alt="Icono Etapa"
+                    className="gps-etapa-icon"
+                  />
+                )}
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Tipologías (G / P / S) */}
+      {project.planos?.map((plano) => (
+        <div key={plano.id} id={`seccion-${plano.letra}`} className="gps-typo-block">
+          <div className="gps-typo-top">
+            <div className="gps-typo-letter-box">
+              <span className="gps-massive-letter">{plano.letra}</span>
+            </div>
+            <div className="gps-typo-desc-box">
+              <h2
+                style={{
+                  fontSize: "3rem",
+                  fontWeight: 900,
+                  marginBottom: "10px",
+                }}
+              >
+                {plano.tipo}
+              </h2>
+              <h4
+                style={{
+                  color: "#888",
+                  marginBottom: "20px",
+                  fontSize: "1.2rem",
+                  textTransform: "uppercase",
+                }}
+              >
+                {plano.subtitle}
+              </h4>
+              <p style={{ lineHeight: 1.6, color: "#444" }}>{plano.desc}</p>
+            </div>
+          </div>
+          <div className="gps-typo-bottom">
+            <table className="gps-table">
+              <thead>
+                <tr>
+                  <th>UNIDAD</th>
+                  <th>SUPERFICIE</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plano.unidades?.map((u) => (
+                  <tr key={u.id}>
+                    <td style={{ color: "#fff" }}>{u.id}</td>
+                    <td style={{ color: "#fff" }}>{u.sup}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+
+      {/* Mapa Location */}
+      {project.mapData && (
+        <Location customData={project.mapData} isProjectView={true} />
+      )}
+    </div>
+  );
+};
+
 export const Projects = ({ isViewingProject, onProjectView }) => {
   const [viewingProject, setViewingProject] = useState(null);
   const carouselRef = useRef(null);
@@ -867,88 +1070,93 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     <section
       id="proyecto"
       className={`projects-section ${viewingProject ? "is-viewing-details " + viewingProject.themeClass : ""}`}
+      style={viewingProject?.themeClass === "theme-gps" ? { padding: 0 } : {}}
     >
-      <div className="projects-container">
-        {viewingProject ? (
-          <>
-            <Plans
-              data={viewingProject.planos}
-              projectName={viewingProject.name}
-              brochureUrl={viewingProject.brochureUrl}
-              carouselImages={viewingProject.carouselImages}
-              technicalSpecs={viewingProject.technicalSpecs}
-              servicios={viewingProject.servicios}
-              description={viewingProject.description}
-              onBack={handleBack}
-              headerImage={viewingProject.headerImage || viewingProject.image}
-            />
-            {viewingProject.mapData && (
-              <Location
-                customData={viewingProject.mapData}
-                isProjectView={true}
+      {viewingProject?.themeClass === "theme-gps" ? (
+        <GpsCustomView project={viewingProject} onBack={handleBack} />
+      ) : (
+        <div className="projects-container">
+          {viewingProject ? (
+            <>
+              <Plans
+                data={viewingProject.planos}
+                projectName={viewingProject.name}
+                brochureUrl={viewingProject.brochureUrl}
+                carouselImages={viewingProject.carouselImages}
+                technicalSpecs={viewingProject.technicalSpecs}
+                servicios={viewingProject.servicios}
+                description={viewingProject.description}
+                onBack={handleBack}
+                headerImage={viewingProject.headerImage || viewingProject.image}
               />
-            )}
-          </>
-        ) : (
-          <>
-            <div className="projects-header">
-              <span className="subtitle">Portfolio</span>
-              <h2 className="title">
-                Desarrollos que <span>marcan la diferencia</span>
-              </h2>
-            </div>
-            <div className="projects-carousel-wrapper">
-              <button
-                className="carousel-nav-btn prev"
-                onClick={() => scrollCarousel(-1)}
-              >
-                <ChevronLeft size={24} />
-              </button>
-              <div className="projects-grid" ref={carouselRef}>
-                {projectsData.map((project) => (
-                  <div key={project.id} className="project-card">
-                    <div className="card-image">
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="card-status">{project.status}</div>
-                    </div>
-                    <div className="card-overlay">
-                      <div className="card-info">
-                        {project.logo && (
-                          <img
-                            src={project.logo}
-                            alt={`Logo ${project.name}`}
-                            className="card-logo"
-                            loading="lazy"
-                          />
-                        )}
-                        <h3>{project.name}</h3>
-                        <p>{project.location}</p>
-                        <button
-                          className="card-btn"
-                          onClick={() => handleViewProject(project)}
-                        >
-                          Ver Detalles
-                        </button>
+              {viewingProject.mapData && (
+                <Location
+                  customData={viewingProject.mapData}
+                  isProjectView={true}
+                />
+              )}
+            </>
+          ) : (
+            <>
+              <div className="projects-header">
+                <span className="subtitle">Portfolio</span>
+                <h2 className="title">
+                  Desarrollos que <span>marcan la diferencia</span>
+                </h2>
+              </div>
+              <div className="projects-carousel-wrapper">
+                <button
+                  className="carousel-nav-btn prev"
+                  onClick={() => scrollCarousel(-1)}
+                >
+                  <ChevronLeft size={24} />
+                </button>
+                <div className="projects-grid" ref={carouselRef}>
+                  {projectsData.map((project) => (
+                    <div key={project.id} className="project-card">
+                      <div className="card-image">
+                        <img
+                          src={project.image}
+                          alt={project.name}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="card-status">{project.status}</div>
+                      </div>
+                      <div className="card-overlay">
+                        <div className="card-info">
+                          {project.logo && (
+                            <img
+                              src={project.logo}
+                              alt={`Logo ${project.name}`}
+                              className="card-logo"
+                              loading="lazy"
+                            />
+                          )}
+                          <h3>{project.name}</h3>
+                          <p>{project.location}</p>
+                          <button
+                            className="card-btn"
+                            onClick={() => handleViewProject(project)}
+                          >
+                            Ver Detalles
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <button
+                  className="carousel-nav-btn next"
+                  onClick={() => scrollCarousel(1)}
+                >
+                  <ChevronRight size={24} />
+                </button>
               </div>
-              <button
-                className="carousel-nav-btn next"
-                onClick={() => scrollCarousel(1)}
-              >
-                <ChevronRight size={24} />
-              </button>
-            </div>
-          </>
-        )}
-      </div>
+            </>
+          )}
+        </div>
+      )}
     </section>
   );
 };

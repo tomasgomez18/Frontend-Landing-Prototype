@@ -1,0 +1,469 @@
+/* GPS INDUSTRIAL DESIGN - BRUTALIST & FULL WIDTH */
+.theme-gps {
+  --gps-red: #BE1E2D;
+  --gps-red2: #ff041d;
+  --gps-dark: #1A1A1A;
+  --gps-bg-content: #2B2B2B;
+  --gps-white: #ffffff;
+  background-color: #000 !important;
+}
+
+.gps-master-container {
+  width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  color: white;
+}
+
+/* --- SECCIÓN HERO --- */
+.gps-hero-full {
+  height: 80vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 80px 10%;
+  background-size: cover;
+  background-position: center;
+}
+
+.gps-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 60%);
+}
+
+.gps-hero-content {
+  position: relative;
+  z-index: 5;
+}
+
+/* --- SECCIÓN CARACTERÍSTICAS (02) --- */
+.gps-chars-section {
+  padding: 100px 10%;
+  background: var(--gps-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.gps-header-num {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+}
+
+.gps-header-num span {
+  color: var(--gps-red);
+  font-size: 2rem;
+  font-weight: 900;
+  border-right: 2px solid var(--gps-red);
+  padding-right: 20px;
+}
+
+.gps-header-num h2 {
+  font-size: 3rem;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+.gps-chars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+}
+
+.gps-char-card {
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  border: 0.5px solid #222;
+}
+
+.gps-char-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.gps-char-info {
+  padding: 30px;
+  background: var(--gps-bg-content);
+  height: 100%;
+}
+
+.gps-char-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.gps-char-info p {
+  font-size: 0.9rem;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+/* --- SECCIÓN ETAPAS (04) --- */
+.gps-etapas-row {
+  display: flex;
+  position: relative;
+  min-height: 700px;
+  background-size: cover;
+  background-position: center;
+}
+
+.gps-etapas-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.8) 40%, rgba(26,26,26,0.2) 100%);
+  z-index: 1;
+}
+
+.gps-etapas-left {
+  flex: 1;
+  padding: 60px 10%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+}
+
+.gps-etapas-right {
+  flex: 1;
+  padding: 60px 10%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+ 
+}
+
+.gps-etapas-list {
+  
+  list-style: none;
+  margin-top: 40px;
+  padding: 0;
+}
+
+.gps-etapa-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.gps-etapa-item.right-aligned {
+  display: flex;
+
+  justify-content: space-between;
+  text-align: right;
+}
+
+.gps-etapa-label-group {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Mantenemos el espacio entre el número y el texto */
+}
+
+.gps-etapa-num {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.gps-etapa-icon {
+  height: 35px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.gps-etapas-footer {
+  margin-top: 10px;
+  color: #e6e6e6;
+  font-size: 1.2rem; /* <-- ACÁ MANEJÁS EL TAMAÑO EN PC */
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+/* --- SECCIONES DE TIPOLOGÍA (G / P / S) --- */
+.gps-typo-block {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gps-typo-top {
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+
+.gps-typo-letter-box {
+  width: 30%;
+  background: var(--gps-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-massive-letter {
+  font-size: 20rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.2);
+}
+
+.gps-typo-desc-box {
+  flex: 1;
+  background: white;
+  color: black;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gps-typo-bottom {
+  height: 300px;
+  background: #333;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+}
+
+.gps-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gps-table th {
+  color: var(--gps-red);
+  text-align: left;
+  border-bottom: 1px solid #555;
+  padding: 10px;
+}
+
+.gps-table td {
+  padding: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .gps-chars-grid { grid-template-columns: repeat(2, 1fr); }
+  .gps-typo-top { flex-direction: column; }
+  .gps-typo-letter-box { width: 100%; height: 200px; }
+}
+
+/* =========================================
+   RESTAURAR MAPA CLARO EN GPS
+========================================= */
+.gps-master-container .location-section {
+  background-color: #eae8e3 !important; /* Fondo claro igual a los otros proyectos */
+  color: #0f172a !important; /* Resetea el color base de la sección */
+}
+
+.gps-master-container .location-tag {
+  color: var(--gps-red) !important;
+  background-color: rgba(190, 30, 45, 0.1) !important;
+}
+
+.gps-master-container .location-title {
+  color: #0f172a !important;
+}
+
+.gps-master-container .location-title span {
+  color: #64748b !important;
+}
+
+.gps-master-container .location-description {
+  color: #475569 !important;
+}
+
+.gps-master-container .point-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+.gps-master-container .point-card:hover {
+  border-color: var(--gps-red) !important;
+}
+
+.gps-master-container .point-icon {
+  color: var(--gps-red) !important;
+}
+
+.gps-master-container .point-text h4 {
+  color: #0f172a !important;
+}
+
+.gps-master-container .point-text span {
+  color: #64748b !important;
+}
+
+/* =========================================
+   AJUSTE DE MÁRGENES PARA EL HERO GPS
+========================================= */
+.gps-master-container .detail-hero-banner {
+  margin-top: 0 !important;
+}
+
+/* =========================================
+   SECCIÓN RESUMEN / STATS (CARDS PEQUEÑAS)
+========================================= */
+.gps-resumen-section {
+  position: relative;
+  width: 100%;
+  min-height: 700px; /* <--- ACÁ CAMBIÁS LA ALTURA DE LA IMAGEN (ej: 600px, 70vh, etc) */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 50px 5%;
+}
+
+.gps-resumen-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20,20,20,0.95) 0%, rgba(20,20,20,0.2) 100%);
+  z-index: 1;
+}
+
+.gps-resumen-cards-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.gps-resumen-card {
+  background: rgba(60, 60, 60, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 15px 20px;
+ 
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 280px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.gps-resumen-card-icon {
+  flex: 0 0 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-resumen-card-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.gps-resumen-card-content { display: flex; flex-direction: column; gap: 5px; }
+.gps-rs-header { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.gps-rs-title { font-size: 2rem; font-weight: 900; line-height: 1; color: #ffffff; }
+.gps-rs-subtitle { font-size: 0.85rem; font-weight: 600; color: #d1d1d1; text-transform: uppercase; }
+
+.gps-resumen-specs {
+  display: flex; flex-direction: column; gap: 2px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 6px; margin-top: 2px;
+}
+
+.gps-resumen-spec { display: flex; align-items: baseline; gap: 6px; }
+.gps-rs-lbl { font-size: 0.65rem; color: var(--gps-red2); font-weight: 900; letter-spacing: 0.5px; }
+.gps-rs-val { font-size: 0.85rem; font-weight: 700; color: white; }
+.gps-rs-val small { font-size: 0.7rem; color: #aaa; margin-left: 2px;}
+
+/* =========================================
+   RESPONSIVE CELULARES Y TABLETS (GPS ETAPAS Y RESUMEN)
+========================================= */
+@media (max-width: 960px) {
+  /* Ajustes Etapas para no estirar el fondo */
+  .gps-etapas-row {
+    flex-direction: column;
+    min-height: auto;
+    padding: 40px 0;
+    background-position: center;
+  }
+  .gps-etapas-left, 
+  .gps-etapas-right {
+    padding: 10px 5%;
+    width: 100%;
+  }
+  .gps-header-num {
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 15px !important;
+  }
+  .gps-etapas-list {
+    width: 100%;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .gps-etapa-item {
+    margin-bottom: 15px;
+    font-size: 0.95rem; /* Achicamos un poco la letra para que entre la frase larga */
+  }
+  .gps-etapa-label-group {
+    gap: 12px; /* Juntamos un poco más el número con el texto */
+    text-align: left; /* Si el texto baja de renglón, queda prolijo a la izquierda */
+    line-height: 1.3;
+  }
+  .gps-etapa-item.right-aligned {
+    justify-content: space-between;
+    width: 100%;
+    max-width: 400px; /* Le damos un ancho máximo para que no se estire en tablets */
+  }
+  .gps-etapas-footer {
+    text-align: start;
+    margin: 10px auto 20px auto;
+    font-size: 1rem; /* Tamaño corregido para celular */
+    max-width: 90%;
+  }
+
+  /* Ajustes Resumen para no estirar el fondo */
+  .gps-resumen-section {
+    min-height: auto;
+    padding: 40px 5%;
+  }
+  .gps-resumen-card {
+    min-width: 45%;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .gps-resumen-card {
+    min-width: 100%; /* 1 tarjeta por fila en celulares pequeños */
+  }
+}

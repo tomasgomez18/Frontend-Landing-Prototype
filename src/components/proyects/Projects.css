@@ -885,6 +885,37 @@
   border-color: #5d4d4a !important;
 }
 
+/* Color del título en GPS */
+.projects-section.theme-gps .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important;
+  color: #e4e4e7 !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+   TOQUE ROJO/GRIS PARA GPS (BANNER)
+========================================= */
+.theme-gps .detail-hero-overlay {
+  background: linear-gradient(135deg, rgba(39, 39, 42, 0.95) 20%, rgba(190, 30, 46, 0.34) 50%);
+}
+
+.projects-section.theme-gps .detail-hero-content .detail-brochure-btn {
+  background: #BE1E2D !important;
+  border-color: #BE1E2D !important;
+}
+
+.projects-section.theme-gps .detail-hero-content .detail-brochure-btn:hover {
+  background: #961622 !important; /* Un rojo un poco más oscuro al pasar el mouse */
+}
+
+.projects-section.theme-gps .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-gps .detail-hero-content .detail-tab-btn.active {
+  background: #BE1E2D !important;
+  color: #ffffff !important;
+  border-color: #BE1E2D !important;
+}
+
 /* =========================================
    TOQUE VERDE PARA CASAS DEL RÍO (BANNER)
 ========================================= */
@@ -940,8 +971,8 @@
   .theme-mitre .detail-hero-overlay {
     background: linear-gradient(135deg, rgba(20, 15, 14, 0.9) 50%, rgba(93, 77, 74, 0.3) 100%);
   }
-  .projects-section.is-viewing-details .detail-hero-content .detail-hero-title {
-    font-size: 2.5rem;
+  .theme-gps .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(20, 20, 23, 0.9) 50%, rgba(190, 30, 45, 0.3) 100%);
   }
   .detail-hero-tabs {
     flex-direction: column;
@@ -1023,6 +1054,9 @@
 }
 .projects-section.theme-nuevo .project-detail-carousel {
   background-color: #0f172a; /* Slate oscuro */
+}
+.projects-section.theme-gps .project-detail-carousel {
+  background-color: #1a1a1a; /* Gris muy oscuro casi negro */
 }
 
 .pd-carousel-track {
