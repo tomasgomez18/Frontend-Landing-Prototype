@@ -1,4 +1,8 @@
 import { getImageUrl } from "../../utils/cloudinary";
+import GpsBrochure from "../../assets/pdf/MOLCA-Brochure-GPS-v2.pdf";
+import logoGps1 from '../../../public/img/LogoGps1.jpeg'
+import logoGps2 from '../../../public/img/LogoGps2.jpeg'
+import logoGps3 from '../../../public/img/LogoGps3.jpeg'
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
 const GPS1 = getImageUrl(
@@ -25,6 +29,18 @@ const GPS7 = getImageUrl(
 const GPS8 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_8_vpiage.png",
 ); // Mapa de GPS
+const GPS9 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_7_fuf7kn.png",
+); 
+const GPS10 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_6_wcelka.png",
+); 
+const GPS11 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_4_vmzvcd.png",
+);
+const GPS12 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_5_c70l0j.png",
+); 
 const GPS_ICON_PNG = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
 ); // Loguito PNG temporal
@@ -42,6 +58,7 @@ export const gpsProject = {
   carouselImages: [GPS3, GPS4, GPS5, GPS6, GPS7],
   description:
     "Nace como una infraestructura pensada para las empresas que buscan progreso y organizar su logística. Un complejo donde depósitos, locales y servicios se integran para convertirse en la base operativa de negocios que buscan expandirse",
+  brochureUrl: GpsBrochure,
 
   // SECCIÓN 02: Características
   caracteristicas: [
@@ -70,6 +87,45 @@ export const gpsProject = {
       img: GPS6,
     },
   ],
+
+  // NUEVA GALERÍA DE FOTOS HORIZONTAL
+  featuresGallery: [
+    {
+      image: GPS9,
+      text: "Ecosistema Corporativo Integral"
+    },
+    {
+      image: GPS12,
+      text: "Paseo Comercial y Polo Gastronómico"
+    },
+    {
+      image: GPS10,
+      text: "Seguridad y gestión profesional"
+    },
+    {
+      image: GPS11,
+      text: "Funcionalidad logística"
+    }
+  ],
+
+  // NUEVAS 3 CARDS INFERIORES
+  bottomCards: [
+    {
+      title: "Locales Comerciales",
+      image: GPS3,
+      icon: logoGps1
+    },
+    {
+      title: "Depósitos",
+      image: GPS4,
+      icon: logoGps2
+    },
+    {
+      title: "Planta Libre",
+      image: GPS5,
+      icon: logoGps3,
+    }
+  ],  
 
   // SECCIÓN NUEVA: Resumen / Stats
   resumenBg: GPS8,
