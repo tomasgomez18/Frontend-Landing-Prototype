@@ -1,8 +1,5 @@
 import { getImageUrl } from "../../utils/cloudinary";
 import GpsBrochure from "../../assets/pdf/MOLCA-Brochure-GPS-v2.pdf";
-import logoGps1 from '../../../public/img/LogoGps1.jpeg'
-import logoGps2 from '../../../public/img/LogoGps2.jpeg'
-import logoGps3 from '../../../public/img/LogoGps3.jpeg'
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
 const GPS1 = getImageUrl(
@@ -113,17 +110,17 @@ export const gpsProject = {
     {
       title: "Locales Comerciales",
       image: GPS3,
-      icon: logoGps1
+      icon: "/img/LogoGps1.jpeg"
     },
     {
       title: "Depósitos",
       image: GPS4,
-      icon: logoGps2
+      icon: "/img/LogoGps2.jpeg"
     },
     {
       title: "Planta Libre",
       image: GPS5,
-      icon: logoGps3,
+      icon: "/img/LogoGps3.jpeg"
     }
   ],  
 
