@@ -467,3 +467,73 @@
     min-width: 100%; /* 1 tarjeta por fila en celulares pequeños */
   }
 }
+
+/* =========================================
+   NUEVAS 3 CARDS INFERIORES
+========================================= */
+.gps-bottom-cards-section {
+  padding: 80px 10%;
+  background-color: var(--gps-dark); /* Fondo oscuro elegante que resalta las tarjetas */
+}
+
+.gps-bottom-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  perspective: 1000px; /* Otorga profundidad al efecto Flip 3D */
+}
+
+.gps-bottom-card {
+  position: relative;
+  overflow: hidden;
+  height: 400px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gps-bottom-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gps-bottom-card:hover img {
+  transform: scale(1.05);
+}
+
+.gps-bottom-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 30px;
+}
+
+.gps-bottom-card-title {
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gps-bottom-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gps-red); /* Toque de color institucional */
+}
+
+@media (max-width: 960px) {
+  .gps-bottom-cards-section {
+    padding: 60px 5%;
+  }
+  .gps-bottom-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
