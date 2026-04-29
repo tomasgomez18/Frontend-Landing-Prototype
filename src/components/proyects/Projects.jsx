@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, FileText, Store, Warehouse, Maximize } from "lucide-react";
 import { motion } from "framer-motion";
 import "./Projects.css";
@@ -53,9 +53,6 @@ const CR12 = getImageUrl(
 const CR13 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776976278/WhatsApp_Image_2026-04-23_at_5.30.42_PM_wwtwsi.jpg",
 );
-const CR14 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012106/CR4_xiwqge.png",
-);
 const CR15 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776483608/CR8_xflevr.webp",
 );
@@ -100,12 +97,6 @@ const DL7 = getImageUrl(
 );
 const DL8 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886750/DL_mapa_hsdnux.png",
-);
-const DL9 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011958/DL2_nhncaa.png",
-);
-const DL10 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011967/DL5_xxeevb.png",
 );
 const DLLogo = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886748/DL_duplex_evtuaz.png",
@@ -253,7 +244,7 @@ export const projectsData = [
         img: CR2,
         typologyLogo: CRLOGOa, // <-- Asignamos el logo
         specsImages: [FotoCardAzulB, FotoCardAzulA], // <-- Array de imágenes (una para PB y otra para PA)
-        carouselImages: [CR4, CR8, CR21, CR14], // <-- AQUÍ PUEDES AGREGAR/QUITAR IMÁGENES PARA LA TIPOLOGÍA A
+        carouselImages: [CR4, CR8, CR21, CR5], // <-- AQUÍ PUEDES AGREGAR/QUITAR IMÁGENES PARA LA TIPOLOGÍA A
         axonometriaImages: [CR11, CR12], // <-- IMÁGENES AXONOMETRÍA TIPOLOGÍA A
         planoImages: [CR9, CR10], // <-- IMÁGENES PLANO TIPOLOGÍA A
         technicalSpecs: [
@@ -396,7 +387,7 @@ export const projectsData = [
         sup: "87,37 m²",
         img: DL5,
         typologyLogo: CRLOGOa, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
-        specsImages: [DL9, DL10], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
+        specsImages: [DL4, DL3], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
         carouselImages: [DL1, DL2, DL3, DL4],
         axonometriaImages: [DL6, DL7] /* 0: Planta Baja, 1: Planta Alta */,
         planoImages: [

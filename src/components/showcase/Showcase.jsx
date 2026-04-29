@@ -1,43 +1,13 @@
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getImageUrl } from "../../utils/cloudinary";
 import "./Showcase.css";
-import logo1 from '../../assets/clientes/1.png';
-import logo2 from '../../assets/clientes/2.png';
-import logo3 from '../../assets/clientes/3.png';
-import logo4 from '../../assets/clientes/4.png';
-import logo5 from '../../assets/clientes/5.png';
-import logo6 from '../../assets/clientes/6.png';
-import logo7 from '../../assets/clientes/7.png';
-import logo8 from '../../assets/clientes/8.png';
-import logo9 from '../../assets/clientes/9.png';
-import logo10 from '../../assets/clientes/10.png';
-import logo11 from '../../assets/clientes/11.png';
-import logo12 from '../../assets/clientes/12.png';
-import logo13 from '../../assets/clientes/13.png';
-import logo14 from '../../assets/clientes/14.png';
-import logo15 from '../../assets/clientes/15.png';
-import logo16 from '../../assets/clientes/16.png';
-import logo17 from '../../assets/clientes/17.png';
-import logo18 from '../../assets/clientes/18.png';
-import logo19 from '../../assets/clientes/19.png';
-import logo20 from '../../assets/clientes/20.png';
-import logo21 from '../../assets/clientes/21.png';
-import logo22 from '../../assets/clientes/22.png';
-import logo23 from '../../assets/clientes/23.png';
-import logo24 from '../../assets/clientes/24.png';
-import logo25 from '../../assets/clientes/25.png';
-import logo26 from '../../assets/clientes/26.png';
-import logo27 from '../../assets/clientes/27.png';
-import logo28 from '../../assets/clientes/28.png';
-import logo29 from '../../assets/clientes/29.png';
-import logo30 from '../../assets/clientes/30.png';
-import logo31 from '../../assets/clientes/31.png';
-import logo32 from '../../assets/clientes/32.png';
-import logo33 from '../../assets/clientes/33.png';
-import logo34 from '../../assets/clientes/34.png';
-import logo35 from '../../assets/clientes/35.png';
+
+const logoModules = import.meta.glob('../../assets/clientes/*.png', { eager: true });
+const logos = Object.values(logoModules).map(module => module.default);
+
+const dummyClients = logos.map(logo => ({ imgLogo: logo }));
 
 const projects = [
   {
@@ -114,114 +84,6 @@ const projects = [
   },
 ];
 
-const dummyClients = [
-{
-  imgLogo: logo1,
-},
-{
-  imgLogo: logo2,
-},
-{
-  imgLogo: logo3,
-},
-{
-  imgLogo: logo4,
-},
-{
-  imgLogo: logo5,
-},
-{
-  imgLogo: logo6,
-},
-{
-  imgLogo: logo7,
-},
-{
-  imgLogo: logo8,
-},
-{
-  imgLogo: logo9,
-},
-{
-  imgLogo: logo10,
-},
-{
-  imgLogo: logo11,
-},
-{
-  imgLogo: logo12,
-},
-{
-  imgLogo: logo13,
-},
-{
-  imgLogo: logo14,
-},
-{
-  imgLogo: logo15,
-},
-{
-  imgLogo: logo16,
-},
-{
-  imgLogo: logo17,
-},
-{
-  imgLogo: logo18,
-},
-{
-  imgLogo: logo19,
-},
-{
-  imgLogo: logo20,
-},
-{
-  imgLogo: logo21,
-},
-{
-  imgLogo: logo22,
-},
-{
-  imgLogo: logo23,
-},
-{
-  imgLogo: logo24,
-},
-{
-  imgLogo: logo25,
-},
-{
-  imgLogo: logo26,
-},
-{
-  imgLogo: logo27,
-},
-{
-  imgLogo: logo28,
-},
-{
-  imgLogo: logo29,
-},
-{
-  imgLogo: logo30,
-},
-{
-  imgLogo: logo31,
-},
-{
-  imgLogo: logo32,
-},
-{
-  imgLogo: logo33,
-},
-{
-  imgLogo: logo34,
-},
-{
-  imgLogo: logo35,
-},
-];
-
 export const Showcase = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -230,9 +92,9 @@ export const Showcase = () => {
     setCurrentIndex((prev) => (prev + 1) % projects.length);
   }, []);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
-  };
+  }, []);
 
   // Autoplay que se detiene si el usuario pone el ratón encima
   useEffect(() => {
@@ -296,13 +158,13 @@ export const Showcase = () => {
 
         {/* Cinta de logos */}
         <div className="clients-ticker-wrapper">
-          <p className="clients-ticker-title">Clientes que confían en nosotros</p>
+          <p className="clients-ticker-title">CLIENTES</p>
           <div className="clients-ticker">
             {[...Array(2)].map((_, trackIndex) => (
               <div key={`track-${trackIndex}`} className="clients-ticker-track">
                 {dummyClients.map((client, i) => (
                   <div key={`${trackIndex}-${i}`} className="client-logo">
-                    <img src={client.imgLogo} alt={`Cliente ${i + 1}`} loading="lazy" decoding="async" />
+                    <img src={client.imgLogo} alt={`Cliente ${i + 1}`} loading="eager" decoding="async" />
                   </div>
                 ))}
               </div>
