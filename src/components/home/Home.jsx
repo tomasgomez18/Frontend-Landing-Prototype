@@ -1,7 +1,8 @@
-import React, { Suspense, lazy } from "react";
+import { Suspense, lazy } from "react";
 import { Hero } from "../hero/Hero";
 import { Projects } from "../proyects/Projects";
 import { WelcomeScreen } from "../welcomeScreen/WelcomeScreen";
+import { WhatsAppButton } from "../contact/WhatsAppButton";
 
 const About = lazy(() =>
   import("../about/About").then((module) => ({ default: module.About })),
@@ -11,9 +12,6 @@ const Showcase = lazy(() =>
 );
 const Gallery = lazy(() =>
   import("../gallery/Gallery").then((module) => ({ default: module.Gallery })),
-);
-const Contact = lazy(() =>
-  import("../contact/Contact").then((module) => ({ default: module.Contact })),
 );
 const Footer = lazy(() =>
   import("../hero/Footer").then((module) => ({ default: module.Footer })),
@@ -57,14 +55,12 @@ export const Home = ({ isViewingProject, setIsViewingProject }) => {
           <Showcase />
         </Suspense>
       )}
-      <div id="contacto">
-        <Suspense fallback={<Fallback color="#0f172a" />}>
-          <Contact />
-        </Suspense>
-      </div>
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+      
+      {/* Botón de WhatsApp Global */}
+      <WhatsAppButton />
     </>
   );
 };
