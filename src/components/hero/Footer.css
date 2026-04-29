@@ -1,6 +1,6 @@
 .footer-section {
   background-color: #080c17; /* Un tono apenas más oscuro que la sección de contacto para hacer contraste */
-  padding: 50px 0 40px;
+  padding: 60px 0 30px;
   border-top: 1px solid rgba(255, 255, 255, 0.05); /* Sutil línea separadora */
 }
 
@@ -10,13 +10,11 @@
   padding: 0 40px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
+  gap: 40px;
 }
 
 .footer-logo {
-  max-width: 130px;
+  max-width: 130px; 
   height: auto;
   opacity: 0.5; /* Lo hacemos sutil para no robar protagonismo */
   filter: brightness(0) invert(1); /* Lo vuelve blanco puro */
@@ -25,6 +23,109 @@
 
 .footer-logo:hover {
   opacity: 0.9; /* Se ilumina al pasar el mouse */
+}
+
+/* --- Top Row: 3 Columnas --- */
+.footer-top-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 40px;
+}
+
+.footer-contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-self: start;
+}
+
+.footer-logo-col {
+  justify-self: center;
+}
+
+.footer-socials-col {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-socials-title {
+  color: white;
+  font-size: 0.9rem;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* --- Información de Contacto Izquierda --- */
+.footer-info-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 15px;
+}
+
+.footer-icon-inline {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.footer-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.footer-info-text h4 {
+  font-size: 0.8rem;
+  color: white;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-info-text p {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --- Redes Sociales --- */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  color: white;
+  background: #10b981;
+  transform: translateY(-3px);
+}
+
+/* --- Bottom Row: Textos Copyright --- */
+.footer-bottom-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 .footer-texts {
@@ -47,10 +148,43 @@
   font-size: 0.75rem; /* Letra un poco más chica */
   text-align: center;
   margin: 0;
+  text-decoration: none; /* Evita el subrayado típico de enlace */
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.footer-developer:hover {
+  opacity: 0.8; /* Efecto sutil al pasar el mouse */
 }
 
 .footer-developer span {
   color: #94a3b8; /* Destaca tu marca */
   font-weight: 600;
   letter-spacing: 0.5px;
+}
+
+/* --- Responsive Celulares y Tablets --- */
+@media (max-width: 968px) {
+  .footer-top-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+  .footer-contact-col {
+    justify-self: center;
+    align-items: center;
+    order: 1;
+  }
+  .footer-info-item {
+    text-align: center;
+  }
+  .footer-socials-col {
+    justify-self: center;
+    align-items: center;
+    order: 2;
+  }
+  .footer-logo-col {
+    order: 3;
+  }
 }
