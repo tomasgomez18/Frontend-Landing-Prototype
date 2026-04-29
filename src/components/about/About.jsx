@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "motion/react";
 import { Building, Monitor, ShieldCheck, MapPin, Hammer, Building2 } from "lucide-react";
 import "./About.css";
@@ -11,19 +10,49 @@ const pillars = [
 ];
 
 const constructionServices = [
-  { id: "01", title: "MOVIMIENTO DE SUELOS", desc: "Excavaciones, nivelaciones, rellenos, terraplenes, defensas, gaviones, canales, hormigones civiles." },
-  { id: "02", title: "HORMIGONES", desc: "Encofrados, armaduras y hormigonado de cualquier tipo de elemento y calidad de hormigón." },
-  { id: "03", title: "ARQUITECTURA", desc: "Construcción tradicional y sistema steel frame." },
-  { id: "04", title: "OBRAS INDUSTRIALES Y METALÚRGICAS", desc: "Estructuras metálicas, naves industriales, documentación técnica y dirección de obras." },
-  { id: "05", title: "OBRAS ELÉCTRICAS", desc: "Subestaciones, paneles solares, inversores, transformadores y sistemas de monitoreo." },
+  { 
+    id: "01", title: "MOVIMIENTO DE SUELOS", desc: "Excavaciones, nivelaciones, rellenos, terraplenes, defensas, gaviones, canales, hormigones civiles.",
+    image: "/public/img/MovimientoDeSuelos.jpg"
+  },
+  { 
+    id: "02", title: "HORMIGONES", desc: "Encofrados, armaduras y hormigonado de cualquier tipo de elemento y calidad de hormigón.",
+    image: "/public/img/Hormigonado.jpg"
+  },
+  { 
+    id: "03", title: "ARQUITECTURA", desc: "Construcción tradicional y sistema steel frame.",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
+  },
+  { 
+    id: "04", title: "OBRAS INDUSTRIALES Y METALÚRGICAS", desc: "Estructuras metálicas, naves industriales, documentación técnica y dirección de obras.",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
+  },
+  { 
+    id: "05", title: "OBRAS ELÉCTRICAS", desc: "Subestaciones, paneles solares, inversores, transformadores y sistemas de monitoreo.",
+    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80"
+  },
 ];
 
 const devServices = [
-  { title: "PROYECTOS EN POZO", desc: "Inversión accesible con alta valorización. Financiación y opciones de pago disponibles." },
-  { title: "RESIDENCIAL", desc: "Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio." },
-  { title: "COMERCIAL E INDUSTRIAL", desc: "Locales, depósitos y planta libre. Infraestructura para empresas que buscan operar y crecer." },
-  { title: "GESTIÓN INTEGRAL", desc: "Administración propia, expensas accesibles y acompañamiento en cada etapa del desarrollo." },
-  { title: "TERMINACIONES DE CALIDAD", desc: "Carpintería de aluminio con DVH, porcelanato, mesadas de granito, artefactos de primera línea." },
+  { 
+    title: "PROYECTOS EN POZO", desc: "Inversión accesible con alta valorización. Financiación y opciones de pago disponibles.",
+    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+  },
+  { 
+    title: "RESIDENCIAL", desc: "Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio.",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
+  },
+  { 
+    title: "COMERCIAL E INDUSTRIAL", desc: "Locales, depósitos y planta libre. Infraestructura para empresas que buscan operar y crecer.",
+    image: "/public/img/ComercialEIntegral.jpg"
+  },
+  { 
+    title: "GESTIÓN INTEGRAL", desc: "Administración propia, expensas accesibles y acompañamiento en cada etapa del desarrollo.",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+  },
+  { 
+    title: "TERMINACIONES DE CALIDAD", desc: "Carpintería de aluminio con DVH, porcelanato, mesadas de granito, artefactos de primera línea.",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+  },
 ];
 
 export const About = () => {
@@ -66,20 +95,27 @@ export const About = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            style={{ position: "relative", overflow: "hidden" }}
           >
-            <div className="area-header">
+            {/* Logo estilo Marca de Agua */}
+            <img src="/img/LogoConstructora.jpeg" alt="" aria-hidden="true" style={{ position: "absolute", top: "-20px", right: "-30px", width: "220px", height: "220px", objectFit: "contain", opacity: 0.15, mixBlendMode: "multiply", pointerEvents: "none", transform: "rotate(-15deg)", zIndex: 0 }} />
+
+            <div className="area-header" style={{ marginBottom: "30px", position: "relative", zIndex: 1 }}>
               <div className="area-info">
                 <h3 className="area-type-title">CONSTRUCTORA <span>MOLCA</span></h3>
                 <p className="area-type-desc">
                   Ejecutamos obras con equipos técnicos especializados, rigor en plazos y costos, y control de calidad en cada etapa.
                 </p>
               </div>
-              <Hammer className="area-bg-icon" size={120} />
             </div>
 
-            <div className="area-services-grid">
+            <div className="area-services-grid" style={{ position: "relative", zIndex: 1 }}>
               {constructionServices.map((s) => (
                 <div key={s.id} className="service-card-modern">
+                  {/* IMAGEN DE HOVER */}
+                  <img src={s.image} alt={s.title} className="service-hover-bg" />
+                  <div className="service-hover-overlay"></div>
+
                   <span className="service-number">{s.id}</span>
                   <div className="service-content">
                     <h4>{s.title}</h4>
@@ -97,20 +133,27 @@ export const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
+            style={{ position: "relative", overflow: "hidden" }}
           >
-            <div className="area-header">
+            {/* Logo estilo Marca de Agua */}
+            <img src="/img/LogoDesarrolladora.jpeg" alt="" aria-hidden="true" style={{ position: "absolute", top: "-20px", right: "-30px", width: "220px", height: "220px", objectFit: "contain", opacity: 0.15, mixBlendMode: "multiply", pointerEvents: "none", transform: "rotate(15deg)", zIndex: 0 }} />
+
+            <div className="area-header" style={{ marginBottom: "30px", position: "relative", zIndex: 1 }}>
               <div className="area-info">
                 <h3 className="area-type-title">DESARROLLADORA <span>MOLCA</span></h3>
                 <p className="area-type-desc">
                   Desarrollamos proyectos residenciales y comerciales desde la concepción hasta la entrega, con propuesta de valor definida.
                 </p>
               </div>
-              <Building2 className="area-bg-icon" size={120} />
             </div>
 
-            <div className="area-services-grid">
+            <div className="area-services-grid" style={{ position: "relative", zIndex: 1 }}>
               {devServices.map((s, i) => (
                 <div key={i} className="service-card-modern alt-style">
+                  {/* IMAGEN DE HOVER */}
+                  <img src={s.image} alt={s.title} className="service-hover-bg" />
+                  <div className="service-hover-overlay"></div>
+
                   <div className="service-dot"></div>
                   <div className="service-content">
                     <h4>{s.title}</h4>
