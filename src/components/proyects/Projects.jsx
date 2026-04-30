@@ -211,7 +211,7 @@ export const projectsData = [
     category: "Casas del Río",
     image: CR1,
     logo: LogoCR,
-    headerImage: CR7,
+    headerImage: CR7, 
     description:
       "Ubicado en una de las zonas más tranquilas de San Lorenzo. Un desarrollo residencial pensado para quienes buscan vivir mejor, en equilibrio con la naturaleza, sin resignar confort ni ubicación. Cada metro cuadrado está diseñado para aprovechar la luz natural y potenciar la conexión armónica con el exterior.",
     brochureUrl: CasasDelRioBrochure,
@@ -958,7 +958,6 @@ const GpsCustomView = ({ project, onBack }) => {
 
 export const Projects = ({ isViewingProject, onProjectView }) => {
   const [viewingProject, setViewingProject] = useState(null);
-  const carouselRef = useRef(null);
 
   useEffect(() => {
     if (isViewingProject === false) {
@@ -1000,15 +999,10 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     }, 10);
   };
 
-  const scrollCarousel = (direction) => {
-    if (carouselRef.current) {
-      const scrollAmount = 430; // 400px de la tarjeta + 30px del espacio (gap)
-      carouselRef.current.scrollBy({
-        left: direction * scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
+
+  // Separamos el proyecto estrella (GPS tiene el id: 4) de los demás
+  const starProject = projectsData.find((p) => p.id === 4);
+  const otherProjects = projectsData.filter((p) => p.id !== 4);
 
   return (
     <section
@@ -1048,15 +1042,30 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                   Desarrollos que <span>marcan la diferencia</span>
                 </h2>
               </div>
-              <div className="projects-carousel-wrapper">
-                <button
-                  className="carousel-nav-btn prev"
-                  onClick={() => scrollCarousel(-1)}
-                >
-                  <ChevronLeft size={24} />
-                </button>
-                <div className="projects-grid" ref={carouselRef}>
-                  {projectsData.map((project) => (
+
+              {/* PROYECTO ESTRELLA (GPS) DE ANCHO COMPLETO */}
+              {starProject && (
+                <div className="star-project-wrapper">
+                  {starProject.logo && (
+                    <img src={starProject.logo} alt={`Logo ${starProject.name}`} className="star-logo" />
+                  )}
+                  <div className="star-project-image">
+                    {/* Usamos el headerImage porque suele ser apaisada y se ve mejor de fondo */}
+                    <img src={starProject.headerImage || starProject.image} alt={starProject.name} />
+                  </div>
+                  <div className="star-project-content">
+                    <h3>{starProject.name}</h3>
+                    <p>{starProject.description}</p>
+                    <button className="card-btn star-btn" onClick={() => handleViewProject(starProject)}>
+                      Ver Detalles
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* GRILLA ESTÁTICA DE LOS DEMÁS PROYECTOS */}
+              <div className="projects-grid">
+                  {otherProjects.map((project) => (
                     <div key={project.id} className="project-card">
                       <div className="card-image">
                         <img
@@ -1089,13 +1098,6 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                       </div>
                     </div>
                   ))}
-                </div>
-                <button
-                  className="carousel-nav-btn next"
-                  onClick={() => scrollCarousel(1)}
-                >
-                  <ChevronRight size={24} />
-                </button>
               </div>
             </>
           )}
