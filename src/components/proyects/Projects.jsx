@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, FileText, Store, Warehouse, Maximize } from "lucide-react";
 import { motion } from "framer-motion";
 import "./Projects.css";
@@ -53,9 +53,6 @@ const CR12 = getImageUrl(
 const CR13 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776976278/WhatsApp_Image_2026-04-23_at_5.30.42_PM_wwtwsi.jpg",
 );
-const CR14 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012106/CR4_xiwqge.png",
-);
 const CR15 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776483608/CR8_xflevr.webp",
 );
@@ -100,12 +97,6 @@ const DL7 = getImageUrl(
 );
 const DL8 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886750/DL_mapa_hsdnux.png",
-);
-const DL9 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011958/DL2_nhncaa.png",
-);
-const DL10 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011967/DL5_xxeevb.png",
 );
 const DLLogo = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886748/DL_duplex_evtuaz.png",
@@ -220,7 +211,7 @@ export const projectsData = [
     category: "Casas del Río",
     image: CR1,
     logo: LogoCR,
-    headerImage: CR7,
+    headerImage: CR7, 
     description:
       "Ubicado en una de las zonas más tranquilas de San Lorenzo. Un desarrollo residencial pensado para quienes buscan vivir mejor, en equilibrio con la naturaleza, sin resignar confort ni ubicación. Cada metro cuadrado está diseñado para aprovechar la luz natural y potenciar la conexión armónica con el exterior.",
     brochureUrl: CasasDelRioBrochure,
@@ -253,7 +244,7 @@ export const projectsData = [
         img: CR2,
         typologyLogo: CRLOGOa, // <-- Asignamos el logo
         specsImages: [FotoCardAzulB, FotoCardAzulA], // <-- Array de imágenes (una para PB y otra para PA)
-        carouselImages: [CR4, CR8, CR21, CR14], // <-- AQUÍ PUEDES AGREGAR/QUITAR IMÁGENES PARA LA TIPOLOGÍA A
+        carouselImages: [CR4, CR8, CR21, CR5], // <-- AQUÍ PUEDES AGREGAR/QUITAR IMÁGENES PARA LA TIPOLOGÍA A
         axonometriaImages: [CR11, CR12], // <-- IMÁGENES AXONOMETRÍA TIPOLOGÍA A
         planoImages: [CR9, CR10], // <-- IMÁGENES PLANO TIPOLOGÍA A
         technicalSpecs: [
@@ -396,7 +387,7 @@ export const projectsData = [
         sup: "87,37 m²",
         img: DL5,
         typologyLogo: CRLOGOa, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
-        specsImages: [DL9, DL10], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
+        specsImages: [DL4, DL3], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
         carouselImages: [DL1, DL2, DL3, DL4],
         axonometriaImages: [DL6, DL7] /* 0: Planta Baja, 1: Planta Alta */,
         planoImages: [
@@ -967,7 +958,6 @@ const GpsCustomView = ({ project, onBack }) => {
 
 export const Projects = ({ isViewingProject, onProjectView }) => {
   const [viewingProject, setViewingProject] = useState(null);
-  const carouselRef = useRef(null);
 
   useEffect(() => {
     if (isViewingProject === false) {
@@ -1009,15 +999,10 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     }, 10);
   };
 
-  const scrollCarousel = (direction) => {
-    if (carouselRef.current) {
-      const scrollAmount = 430; // 400px de la tarjeta + 30px del espacio (gap)
-      carouselRef.current.scrollBy({
-        left: direction * scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
+
+  // Separamos el proyecto estrella (GPS tiene el id: 4) de los demás
+  const starProject = projectsData.find((p) => p.id === 4);
+  const otherProjects = projectsData.filter((p) => p.id !== 4);
 
   return (
     <section
@@ -1057,15 +1042,30 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                   Desarrollos que <span>marcan la diferencia</span>
                 </h2>
               </div>
-              <div className="projects-carousel-wrapper">
-                <button
-                  className="carousel-nav-btn prev"
-                  onClick={() => scrollCarousel(-1)}
-                >
-                  <ChevronLeft size={24} />
-                </button>
-                <div className="projects-grid" ref={carouselRef}>
-                  {projectsData.map((project) => (
+
+              {/* PROYECTO ESTRELLA (GPS) DE ANCHO COMPLETO */}
+              {starProject && (
+                <div className="star-project-wrapper">
+                  {starProject.logo && (
+                    <img src={starProject.logo} alt={`Logo ${starProject.name}`} className="star-logo" />
+                  )}
+                  <div className="star-project-image">
+                    {/* Usamos el headerImage porque suele ser apaisada y se ve mejor de fondo */}
+                    <img src={starProject.headerImage || starProject.image} alt={starProject.name} />
+                  </div>
+                  <div className="star-project-content">
+                    <h3>{starProject.name}</h3>
+                    <p>{starProject.description}</p>
+                    <button className="card-btn star-btn" onClick={() => handleViewProject(starProject)}>
+                      Ver Detalles
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* GRILLA ESTÁTICA DE LOS DEMÁS PROYECTOS */}
+              <div className="projects-grid">
+                  {otherProjects.map((project) => (
                     <div key={project.id} className="project-card">
                       <div className="card-image">
                         <img
@@ -1098,13 +1098,6 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                       </div>
                     </div>
                   ))}
-                </div>
-                <button
-                  className="carousel-nav-btn next"
-                  onClick={() => scrollCarousel(1)}
-                >
-                  <ChevronRight size={24} />
-                </button>
               </div>
             </>
           )}

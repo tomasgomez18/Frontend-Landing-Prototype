@@ -1,4 +1,3 @@
-import React from "react";
 import { Settings, Grid, Droplets, ThermometerSun } from "lucide-react";
 import "./TechnicalSpecs.css";
 

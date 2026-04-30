@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Award, Square, Building2, MapPin } from "lucide-react";
 import "./Hero.css";
 
@@ -77,12 +77,13 @@ export const Hero = ({
           muted
           loop
           playsInline
+          preload="metadata"
           poster="https://res.cloudinary.com/da1hje3a1/video/upload/v1776717122/Dji_20240105122627_0006_D_ovr0g5.jpg"
           onLoadedData={() => setIsVideoLoaded(true)}
           className={`hero-video ${isVideoLoaded ? "loaded" : ""}`}
         >
           <source
-            src="https://res.cloudinary.com/da1hje3a1/video/upload/v1776717122/Dji_20240105122627_0006_D_ovr0g5.mp4"
+            src="https://res.cloudinary.com/da1hje3a1/video/upload/v1777491524/WhatsApp_Video_2026-04-29_at_4.36.38_PM_dintzc.mp4"
             type="video/mp4"
           />
         </video>

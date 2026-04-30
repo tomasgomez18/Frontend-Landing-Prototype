@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Lenis from '@studio-freight/lenis'
 import { Navbar } from './components/navbar/Navbar'
 import { Home } from './components/home/Home'

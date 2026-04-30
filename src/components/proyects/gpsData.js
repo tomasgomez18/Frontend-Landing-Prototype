@@ -24,7 +24,7 @@ const GPS7 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-2-_1_yadssx.jpg",
 ); // Mapa de GPS
 const GPS8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_8_vpiage.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777491986/Recurso_3_2x_oxhvov.png",
 ); // Mapa de GPS
 const GPS9 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_7_fuf7kn.png",
@@ -110,8 +110,8 @@ export const gpsProject = {
     {
       title: "Locales Comerciales",
       image: GPS3,
-      icon: "/img/LogoGps1.jpeg"
-    },
+      icon: "/img/Logogps1.jpeg"
+    },  
     {
       title: "Depósitos",
       image: GPS4,

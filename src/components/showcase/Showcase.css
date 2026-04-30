@@ -2,8 +2,6 @@
   background-color: #0d2f49;
   padding: 30px 0;
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: 1000px;
 }
 
 .showcase-container {
@@ -318,37 +316,35 @@
   flex-shrink: 0;
   animation: scrollTicker 50s linear infinite;
   will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .client-logo {
-  height: 190px;
+  height: 390px;
   padding: 0 10px;
   display: flex;
   align-items: center;
   flex-shrink: 0;
   transition: transform 0.3s ease;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .client-logo img {
   height: 100%;
   width: auto;
   object-fit: contain;
-  filter: grayscale(100%) opacity(40%);
-  transition: filter 0.4s ease;
-  will-change: filter;
+  filter: brightness(0) invert(1); /* Convierte los logos a blanco puro y opacidad 100% */
 }
 
 .client-logo:hover {
-  transform: scale(1.1);
-}
-
-.client-logo:hover img {
-  filter: grayscale(0%) opacity(100%);
+  transform: scale(1.15); /* Aumentamos el zoom al hacer hover */
 }
 
 @keyframes scrollTicker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
 }
 
 /* =====================
@@ -370,7 +366,7 @@
     padding-right: 70px;
   }
   .client-logo {
-    height: 160px;
+    height: 260px; /* Aumentamos también el tamaño en celulares */
     padding: 0 6px;
   }
   

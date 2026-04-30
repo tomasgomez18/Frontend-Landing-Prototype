@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, memo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./TipologiaCarousel.css";
 
@@ -81,4 +81,4 @@ const TipologiaCarousel = ({ images = [] }) => {
   );
 };
 
-export default TipologiaCarousel;
+export default memo(TipologiaCarousel);

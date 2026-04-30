@@ -47,69 +47,23 @@
   font-weight: 400;
 }
 
-.projects-carousel-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
 .projects-grid {
   display: flex;
-  gap: 30px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none; /* Oculta la barra en Firefox */
-  -ms-overflow-style: none; /* Oculta la barra en IE/Edge */
-  scroll-behavior: smooth;
+  flex-wrap: wrap; /* Permite que las tarjetas bajen a la siguiente línea si no caben */
+  justify-content: center; /* Centra las tarjetas en la pantalla */
+  gap: 40px; /* Separación pareja entre ellas */
   padding-bottom: 20px; /* Evita que la sombra de las tarjetas se corte */
   width: 100%;
 }
 
-.projects-grid::-webkit-scrollbar {
-  display: none; /* Oculta la barra en Chrome/Safari/Edge */
-}
-
 .project-card {
   position: relative;
-  flex: 0 0 auto;
-  width: 400px; /* Tarjetas más grandes para aprovechar el espacio */
+  flex: 0 1 400px; /* El ancho base es 400px pero permite encogerse si falta espacio */
+  max-width: 100%;
   height: 550px;
   border-radius: 0;
   overflow: hidden;
   cursor: pointer;
-  scroll-snap-align: center;
-}
-
-.carousel-nav-btn {
-  position: absolute;
-  z-index: 10;
-  background: white;
-  border: none;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  color: #0f172a;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.carousel-nav-btn:hover {
-  background: #0f172a;
-  color: white;
-}
-
-.carousel-nav-btn.prev {
-  left: -35px; /* Las alejamos un poco más para que no tapen la tarjeta */
-}
-
-.carousel-nav-btn.next {
-  right: -35px;
 }
 
 /* =========================================
@@ -161,11 +115,8 @@
 
 /* --- Adaptación para celulares --- */
 @media (max-width: 768px) {
-  .carousel-nav-btn {
-    display: none; /* En celulares deslizan con el dedo de forma natural */
-  }
   .project-card {
-    width: 80vw; /* La tarjeta ocupa el 85% para que asome la siguiente */
+    flex: 0 1 100%; /* La tarjeta ocupa todo el ancho disponible en celular */
   }
   .projects-container {
     padding: 0 20px; /* Liberamos espacio a los lados en celular */
@@ -310,6 +261,165 @@
   gap: 8px;
   font-weight: bold;
   transition: transform 0.3s ease;
+}
+
+/* =========================================
+   PROYECTO ESTRELLA (GPS)
+========================================= */
+.star-project-wrapper {
+  width: 100%;
+  height: 340px; /* Tarjeta un poco menos alta, más apaisada */
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 60px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.4s ease; /* Igual que las cards pequeñas, el contenedor no se eleva entero */
+}
+
+.star-project-wrapper:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.star-project-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.star-project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1) !important;
+}
+
+.star-project-wrapper:hover .star-project-image img {
+  transform: scale(1.07); /* Mismo nivel de zoom que las otras cards */
+}
+
+.star-project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 60%, transparent 100%);
+  opacity: 0; /* Ocultamos el degradado inicialmente */
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1) !important;
+}
+
+.star-project-wrapper:hover .star-project-image::after {
+  opacity: 1; /* Aparece el degradado al pasar el mouse */
+}
+
+.star-status {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #BE1E2D; /* Rojo característico de GPS */
+  color: white;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  z-index: 3;
+}
+
+.star-project-content {
+  position: relative;
+  z-index: 2;
+  padding: 30px 40px; /* Reducimos el padding general para que encaje bien en 340px */
+  max-width: 600px;
+  color: white;
+  opacity: 0; /* Ocultamos el texto inicialmente */
+  transform: translateY(20px); /* Lo bajamos un poco */
+  transition: all 0.4s ease;
+}
+
+.star-project-wrapper:hover .star-project-content {
+  opacity: 1; /* El texto aparece */
+  transform: translateY(0); /* Y sube a su posición natural */
+}
+
+.star-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  height: 250px; /* Tamaño mucho más grande */
+  filter: brightness(0) invert(1);
+  opacity: 0; /* Mantiene el logo completamente oculto inicialmente */
+  transform: translate(-50%, -50%) scale(0.8); /* Centrado y preparado para el zoom */
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+  pointer-events: none; /* Evita que el logo gigante bloquee los clics en el botón o textos */
+}
+
+.star-project-wrapper:hover .star-logo {
+  opacity: 1; /* Aparece únicamente al hacer hover */
+  transform: translate(-50%, -50%) scale(1); /* Efecto de aparición con zoom en el centro */
+}
+
+.star-project-content h3 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem); /* Título adaptado a la nueva altura */
+  margin-bottom: 10px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.star-project-content p {
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-size: 0.95rem; /* Texto un poquito más chico */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Solo 2 líneas para que no desborde verticalmente */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.star-btn {
+  background: #BE1E2D;
+  border-color: #BE1E2D;
+  color: white;
+  padding: 10px 24px; /* Botón un poco más ajustado */
+  font-size: 12px;
+}
+
+.star-btn:hover {
+  background: #961622;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(190, 30, 45, 0.3);
+}
+
+@media (max-width: 960px) {
+  .star-project-wrapper {
+    height: 480px; /* Altura más proporcional a las cards inferiores */
+    min-height: 480px;
+    align-items: flex-end;
+    margin-bottom: 40px;
+  }
+  .star-project-image::after {
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 70%, transparent 100%);
+  }
+  .star-project-content {
+    padding: 30px 20px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .star-status {
+    top: 15px;
+    right: 15px;
+  }
+  .star-logo {
+    top: 35%; /* Lo subimos para que el logo no choque con el texto al aparecer */
+    left: 50%;
+    height: 160px; /* Aumentamos el tamaño para que se vea mucho más imponente al hacer hover en celulares */
+  }
 }
 
 .back-btn:hover {

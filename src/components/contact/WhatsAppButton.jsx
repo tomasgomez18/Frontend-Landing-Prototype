@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./WhatsAppButton.css";
 import { siteConfig } from "../../utils/config";
 
@@ -22,7 +22,7 @@ export const WhatsAppButton = () => {
 
   // Limpiamos el número para que sea solo dígitos (requerido por la API de wa.me)
   const phoneNumber =
-    siteConfig?.contact?.phone?.replace(/\D/g, "") || "+5493813611025";
+    siteConfig?.contact?.phone?.replace(/\D/g, "") || "5493874124191";
   const message =
     "¡Hola! Estoy interesado en los desarrollos de Molca. Me gustaría recibir más información."; // <-- Cambia este texto si lo deseas
 

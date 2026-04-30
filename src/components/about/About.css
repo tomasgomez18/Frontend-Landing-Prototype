@@ -209,12 +209,22 @@
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
   transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
 .service-card-modern:hover {
   background: rgba(59, 109, 180, 0.05);
   border-color: rgba(59, 109, 180, 0.2);
   transform: translateX(10px);
+}
+
+/* Aseguramos que los textos queden por encima de la imagen de hover */
+.service-number,
+.service-dot,
+.service-content {
+  position: relative;
+  z-index: 2;
 }
 
 .service-number {
@@ -248,6 +258,40 @@
   font-size: 0.85rem;
   line-height: 1.5;
   margin: 0;
+}
+
+/* --- EFECTO IMAGEN EN HOVER --- */
+.service-hover-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.service-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 59, 98, 0.85) 0%, rgba(15, 59, 98, 0.2) 100%);
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.service-card-modern:hover .service-hover-bg {
+  opacity: 0.8; /* Ajuste para que la foto se vea bien clara */
+  transform: scale(1);
+}
+
+.service-card-modern:hover .service-hover-overlay {
+  opacity: 1;
 }
 
 /* Diferenciación sutil para la segunda columna */
