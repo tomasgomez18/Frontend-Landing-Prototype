@@ -1,8 +1,24 @@
 .projects-section {
   padding: 100px 0;
-  background-color: #faf9f6; 
+  background-color: #ffffff; /* Fondo blanco */
   min-height: 100vh;
   transition: background-color 0.5s ease;
+  position: relative;
+}
+
+/* Marca de agua para la sección de proyectos en el Home */
+.projects-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/molca_iso1.png');
+  background-repeat: repeat;
+  background-size: 60px;
+  opacity: 0.04;
+  opacity: 0.06; /* Subimos apenitas la opacidad para que no se pierda */
+  filter: brightness(0); /* Oscurece la marca de agua para que contraste contra el fondo blanco */
+  pointer-events: none;
+  z-index: 0;
 }
 
 .projects-section.is-viewing-details {
@@ -10,11 +26,18 @@
   padding-bottom: 0;
 }
 
+/* Ocultamos la marca de agua cuando entramos al detalle de un proyecto */
+.projects-section.is-viewing-details::before {
+  display: none;
+}
+
 .projects-container {
   width: 100vw;
   max-width: 100%; /* Utiliza el 94% del ancho de la pantalla */
   margin: 0 auto;
   padding: 0 60px; /* Más padding lateral para resguardar las flechas */
+  position: relative;
+  z-index: 1; /* Asegura que el contenido quede por encima de la marca de agua */
 }
 
 .projects-section.is-viewing-details .projects-container {
@@ -31,26 +54,26 @@
   text-transform: uppercase;
   letter-spacing: 3px;
   font-size: 12px;
-  color: #64748b;
+  color: #64748b; /* Gris oscuro para contrastar con fondo blanco */
   font-weight: 700;
 }
 
 .projects-header .title {
   font-size: clamp(2rem, 4vw, 3.5rem);
-  color: #0f172a;
+  color: #0f172a; /* Título oscuro */
   margin-top: 10px;
   letter-spacing: -2px;
 }
 
 .projects-header .title span {
-  color: #94a3b8;
+  color: #94a3b8; /* Gris medio para el span */
   font-weight: 400;
 }
 
 .projects-grid {
   display: flex;
   flex-wrap: wrap; /* Permite que las tarjetas bajen a la siguiente línea si no caben */
-  justify-content: center; /* Centra las tarjetas en la pantalla */
+  justify-content: space-between; /* Distribuye las tarjetas a lo ancho de la pantalla */
   gap: 40px; /* Separación pareja entre ellas */
   padding-bottom: 20px; /* Evita que la sombra de las tarjetas se corte */
   width: 100%;
@@ -58,8 +81,8 @@
 
 .project-card {
   position: relative;
-  flex: 0 1 400px; /* El ancho base es 400px pero permite encogerse si falta espacio */
-  max-width: 100%;
+  flex: 1 1 380px; /* Permite que las tarjetas crezcan para cubrir el espacio vacío */
+  max-width: 500px; /* Límite para que no se estiren demasiado en pantallas gigantes */
   height: 550px;
   border-radius: 0;
   overflow: hidden;
@@ -117,6 +140,7 @@
 @media (max-width: 768px) {
   .project-card {
     flex: 0 1 100%; /* La tarjeta ocupa todo el ancho disponible en celular */
+    max-width: 100%; /* Asegura que llene la pantalla correctamente en móviles */
   }
   .projects-container {
     padding: 0 20px; /* Liberamos espacio a los lados en celular */
@@ -358,7 +382,8 @@
 
 .star-project-wrapper:hover .star-logo {
   opacity: 1; /* Aparece únicamente al hacer hover */
-  transform: translate(-50%, -50%) scale(1); /* Efecto de aparición con zoom en el centro */
+  transform: translate(-50%, -50%) scale(1.25); /* Sigue acercándose hacia el usuario y se hace más grande */
+  transition: opacity 0.4s ease, transform 2.5s ease; /* Crecimiento suave y continuo al mantener el hover */
 }
 
 .star-project-content h3 {
