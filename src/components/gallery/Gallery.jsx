@@ -16,6 +16,17 @@ const galleryImages = [
     ),
   },
   {
+    id: 9,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
+    ),
+    title: "GPS",
+    size: "small",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
+    ),
+  },
+  {
     id: 2,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011298/CR8_qagyii.webp",
@@ -35,6 +46,17 @@ const galleryImages = [
     size: "small",
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",
+    ),
+  },
+  {
+    id: 10,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-4-_1_zewgfs.jpg",
+    ),
+    title: "GPS",
+    size: "large",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
     ),
   },
   {
@@ -60,6 +82,17 @@ const galleryImages = [
     ),
   },
   {
+    id: 11,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-3-_1_om3hbh.jpg",
+    ),
+    title: "GPS",
+    size: "small",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
+    ),
+  },
+  {
     id: 6,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011707/EM6_xoi1rr.jpg",
@@ -79,6 +112,17 @@ const galleryImages = [
     size: "wide",
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012173/LOGO4_cvwbtm.png",
+    ),
+  },
+  {
+    id: 12,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-8-_1_kltwkx.jpg",
+    ),
+    title: "GPS",
+    size: "wide",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
     ),
   },
   {
@@ -152,6 +196,7 @@ export const Gallery = () => {
                     src={img.logo}
                     alt="Logo Proyecto"
                     className="gallery-project-logo"
+                  style={img.title === "GPS" ? { transform: "scale(1.5)" } : {}}
                   />
                 )}
                 <div className="gallery-text-content">
