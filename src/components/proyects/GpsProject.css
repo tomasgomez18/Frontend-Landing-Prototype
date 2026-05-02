@@ -186,10 +186,11 @@
 }
 
 .gps-etapa-icon {
-  height: 35px;
+  height: 55px; /* Aumentamos el tamaño para que el logo se aprecie mejor */
   width: auto;
-  filter: brightness(0) invert(1);
-  opacity: 0.8;
+  max-width: 120px; /* Evita que desborde si el logo es muy ancho */
+  object-fit: contain;
+  /* Eliminamos el filter y opacity para que respete los colores originales de la imagen */
 }
 
 .gps-etapas-footer {
