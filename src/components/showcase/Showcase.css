@@ -145,6 +145,11 @@
   opacity: 0.8;
 }
 
+/* Agregamos el zoom a la imagen de todas las cards al hacer hover */
+.coverflow-slide:not(.active):hover img {
+  transform: scale(1.05);
+}
+
 .coverflow-slide img {
   width: 100%;
   height: 100%;
@@ -336,10 +341,12 @@
   width: auto;
   object-fit: contain;
   filter: brightness(0) invert(1); /* Convierte los logos a blanco puro y opacidad 100% */
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.client-logo:hover {
-  transform: scale(1.15); /* Aumentamos el zoom al hacer hover */
+/* El logo interno ahora da la sensación de zoom al pasar el mouse por la card */
+.client-logo:hover img {
+  transform: scale(1.15);
 }
 
 @keyframes scrollTicker {

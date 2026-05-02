@@ -165,27 +165,27 @@ export const gpsProject = {
       num: 1,
       label: "Locales Comerciales",
       color: "#BE1E2D",
-      icon: GPS_ICON_PNG,
+      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E1_sfecb8.png",
     },
     {
       num: 2,
       label: "Depósitos Triángulo Central",
       color: "#8B8B8B",
-      icon: GPS_ICON_PNG,
+      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E2_khhwrl.png",
     },
     {
       num: 3,
       label: "Depósitos Ala Sur",
       color: "#E67E22",
-      icon: GPS_ICON_PNG,
+      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E3_pttdvx.png",
     },
     {
       num: 4,
       label: "Depósitos Ala Norte",
       color: "#F1C40F",
-      icon: GPS_ICON_PNG,
+      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E4_gb319p.png",
     },
-    { num: 5, label: "Planta Libre", color: "#27AE60", icon: GPS_ICON_PNG },
+    { num: 5, label: "Planta Libre", color: "#27AE60", icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E5_qd3ff4.png" },
   ],
 
   planos: [
