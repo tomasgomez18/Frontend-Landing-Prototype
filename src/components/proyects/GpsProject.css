@@ -1,7 +1,7 @@
 /* GPS INDUSTRIAL DESIGN - BRUTALIST & FULL WIDTH */
 .theme-gps {
-  --gps-red: #BE1E2D;
-  --gps-red2: #ff041d;
+  --gps-red: #E35336;
+  --gps-red2: #c2432a;
   --gps-dark: #1A1A1A;
   --gps-bg-content: #2B2B2B;
   --gps-white: #ffffff;
@@ -270,37 +270,106 @@
 }
 
 /* =========================================
-   RESTAURAR MAPA CLARO EN GPS
+   MAPA A PANTALLA COMPLETA EN GPS
 ========================================= */
 .gps-master-container .location-section {
-  background-color: #eae8e3 !important; /* Fondo claro igual a los otros proyectos */
-  color: #0f172a !important; /* Resetea el color base de la sección */
+  position: relative;
+  padding: 0 !important;
+  background-color: #000 !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  object-fit: cover;
+}
+
+.gps-master-container .location-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* El contenedor del mapa ahora es el fondo absoluto */
+.gps-master-container .map-container {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transform: none !important; /* Desactiva animación para no dejar huecos */
+}
+
+.gps-master-container .map-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.gps-master-container .static-map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; /* Centramos el foco de la imagen */
+  filter: brightness(0.25); /* Oscurecemos apenas un poco más para que el texto sin fondo sea súper legible */
+}
+
+/* Ocultamos el pin en el modo fondo completo */
+.gps-master-container .custom-map-pin {
+  display: none !important;
+}
+
+/* Animación de entrada para los textos flotantes */
+@keyframes fadeInUpGpsText {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* El contenido de texto flotando encima */
+.gps-master-container .location-content {
+  position: relative;
+  z-index: 2;
+  margin: 0 10%;
+  max-width: 550px;
+  background: transparent !important; /* Sacamos el fondo de tarjeta */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0; /* Quitamos el relleno */
+  border: none;
+  animation: fadeInUpGpsText 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
 .gps-master-container .location-tag {
-  color: var(--gps-red) !important;
-  background-color: rgba(190, 30, 45, 0.1) !important;
+  color: #fff !important;
+  background-color: var(--gps-red) !important;
+  border: none !important;
 }
 
 .gps-master-container .location-title {
-  color: #0f172a !important;
+  color: #fff !important;
 }
 
 .gps-master-container .location-title span {
-  color: #64748b !important;
+  color: #aaa !important;
 }
 
 .gps-master-container .location-description {
-  color: #475569 !important;
+  color: #ddd !important;
 }
 
 .gps-master-container .point-card {
-  background: #ffffff !important;
-  border: 1px solid rgba(0,0,0,0.05) !important;
+  background: rgba(255, 255, 255, 0.05) !important; /* Fondo sutil estilo cristal oscuro */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important; /* Borde súper delicado */
+  padding: 15px 20px !important; /* Espacio interno para armar la cajita */
+  border-radius: 12px !important;
+  transition: transform 0.3s ease, background 0.3s ease !important;
 }
 
 .gps-master-container .point-card:hover {
-  border-color: var(--gps-red) !important;
+  background: rgba(255, 255, 255, 0.1) !important; /* Se iluminan apenas al pasar el mouse */
+  transform: translateX(10px) !important; /* En vez de pintar el fondo, la movemos sutilmente a la derecha */
 }
 
 .gps-master-container .point-icon {
@@ -308,11 +377,65 @@
 }
 
 .gps-master-container .point-text h4 {
-  color: #0f172a !important;
+  color: #fff !important;
 }
 
 .gps-master-container .point-text span {
-  color: #64748b !important;
+  color: #bbb !important;
+}
+
+.gps-master-container .btn-google-maps {
+  background-color: var(--gps-red) !important;
+  color: white !important;
+  border-color: var(--gps-red) !important;
+}
+
+.gps-master-container .btn-google-maps:hover {
+  background-color: var(--gps-red2) !important;
+}
+
+/* =========================================
+   RESTAURAR DISEÑO NORMAL EN CELULARES Y TABLETS
+========================================= */
+@media (max-width: 1024px) {
+  .gps-master-container .location-section {
+    display: block;
+    min-height: auto;
+    padding: 80px 0 !important;
+  }
+  .gps-master-container .location-container {
+    flex-direction: column;
+    padding: 0 5%;
+    gap: 50px;
+  }
+  .gps-master-container .location-content {
+    margin: 50px 5%;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+    text-align: center;
+    animation: none; /* Desactiva la animación flotante */
+  }
+  .gps-master-container .location-description {
+    margin: 0 auto 30px auto;
+  }
+  .gps-master-container .points-grid {
+    text-align: left;
+  }
+  .gps-master-container .point-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 15px !important;
+    border-radius: 12px;
+  }
+  .gps-master-container .map-container {
+    position: relative !important;
+    height: 400px;
+    border-radius: 0 !important;
+  }
+  .gps-master-container .static-map-image {
+    filter: brightness(0.6); /* Aclaramos un poco el mapa para que se vea bien */
+  }
 }
 
 /* =========================================
@@ -411,8 +534,12 @@
   .gps-etapas-row {
     flex-direction: column;
     min-height: auto;
-    padding: 40px 0;
-    background-position: center;
+    padding: 60px 0; 
+    background-image: none !important; /* Ocultamos la imagen en celulares */
+    background-color: #1a1a1a;
+  }
+  .gps-etapas-overlay {
+    display: none; /* Ya no necesitamos el degradado */
   }
   .gps-etapas-left, 
   .gps-etapas-right {

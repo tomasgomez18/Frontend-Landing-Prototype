@@ -1,5 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, FileText, Store, Warehouse, Maximize } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  Store,
+  Warehouse,
+  Maximize,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import "./Projects.css";
 import Plans from "../plans/Plans";
@@ -69,7 +76,7 @@ const CR19 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776022075/DORM_1_a_wp1lsa.png",
 );
 const CR20 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886718/CR_mapa_mspqdw.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777846589/Dise%C3%B1o_sin_t%C3%ADtulo_i0ksxh.png",
 );
 const CR21 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776721881/Dise%C3%B1o_sin_t%C3%ADtulo_20_dspgbs.png",
@@ -96,7 +103,7 @@ const DL7 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304752/axo_planta_alta_am5ayd.png",
 );
 const DL8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886750/DL_mapa_hsdnux.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777846792/Dise%C3%B1o_sin_t%C3%ADtulo_1_mc8nhp.png",
 );
 const DLLogo = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886748/DL_duplex_evtuaz.png",
@@ -165,7 +172,7 @@ const EM21 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304847/AXO_E_lbl0kt.png",
 );
 const EM22 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886787/M_mapa_bovrzp.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777847018/Dise%C3%B1o_sin_t%C3%ADtulo_2_zh5eph.png",
 );
 
 // --- LOGOS DE TIPOLOGÍAS Y FOTOS PARA TARJETA AZUL ---
@@ -211,7 +218,7 @@ export const projectsData = [
     category: "Casas del Río",
     image: CR1,
     logo: LogoCR,
-    headerImage: CR7, 
+    headerImage: CR7,
     description:
       "Ubicado en una de las zonas más tranquilas de San Lorenzo. Un desarrollo residencial pensado para quienes buscan vivir mejor, en equilibrio con la naturaleza, sin resignar confort ni ubicación. Cada metro cuadrado está diseñado para aprovechar la luz natural y potenciar la conexión armónica con el exterior.",
     brochureUrl: CasasDelRioBrochure,
@@ -341,7 +348,8 @@ export const projectsData = [
       mapImage: CR20, // <--- IMAGEN DEL MAPA CASAS DEL RÍO
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28990.58941913101!2d-65.4851!3d-24.7335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941bc4a6007e5e01%3A0x6a2333b28f8042eb!2sVilla%20San%20Lorenzo%2C%20Salta!5e0!3m2!1ses!2sar!4v1710000000000",
-      linkUrl: "https://maps.app.goo.gl/XZmZg2dbMKSggiFF7",
+      linkUrl:
+        "google.com/maps/place/Colombia+286,+A4401+Villa+San+Lorenzo,+Salta/@-24.7401337,-65.4914521,16z/data=!4m5!3m4!1s0x941bea7e816fd7e5:0x40a8ef35af67e059!8m2!3d-24.7273245!4d-65.4815387?entry=tts&g_ep=EgoyMDI2MDExMy4wIPu8ASoASAFQAw%3D%3D&skid=a5145cc5-47bf-42de-a957-3d6eee93f55f",
       points: [
         { name: "Río San Lorenzo", time: "2 min", icon: "Waves" },
         { name: "Quebrada de San Lorenzo", time: "5 min", icon: "Trees" },
@@ -687,7 +695,8 @@ export const projectsData = [
       mapImage: EM22, // <--- IMAGEN DEL MAPA EDIFICIO MITRE
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
-      linkUrl: "https://www.google.com/maps/search/?api=1&query=Salta+Centro",
+      linkUrl:
+        "https://www.google.com/maps/place/Bartolom%C3%A9+Mitre+2695,+A4400+Salta/@-24.7578445,-65.4134843,597m/data=!3m2!1e3!4b1!4m6!3m5!1s0x941bc3d8c9d862e3:0x8a8d4609a098d94a!8m2!3d-24.7578494!4d-65.4109094!16s%2Fg%2F11thrc1v2s?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
       points: [
         { name: "UNSA", time: "3 min", icon: "GraduationCap" },
         { name: "UCASAL", time: "5 min", icon: "BookOpen" },
@@ -704,10 +713,25 @@ const GpsCustomView = ({ project, onBack }) => {
 
   const getBottomCardIcon = (iconName) => {
     switch (iconName) {
-      case "Store": return <Store size={28} />;
-      case "Warehouse": return <Warehouse size={28} />;
-      case "Maximize": return <Maximize size={28} />;
-      default: return <img src={iconName} alt="icono" style={{ width: "35px", height: "35px", objectFit: "contain", borderRadius: "4px" }} />;
+      case "Store":
+        return <Store size={28} />;
+      case "Warehouse":
+        return <Warehouse size={28} />;
+      case "Maximize":
+        return <Maximize size={28} />;
+      default:
+        return (
+          <img
+            src={iconName}
+            alt="icono"
+            style={{
+              width: "35px",
+              height: "35px",
+              objectFit: "contain",
+              borderRadius: "4px",
+            }}
+          />
+        );
     }
   };
 
@@ -725,7 +749,7 @@ const GpsCustomView = ({ project, onBack }) => {
     );
   };
   return (
-    <div className={`gps-master-container ${project.themeClass}`}>  
+    <div className={`gps-master-container ${project.themeClass}`}>
       {/* Hero Section */}
       <div className="detail-hero-banner">
         <div className="detail-hero-image-wrapper">
@@ -749,7 +773,6 @@ const GpsCustomView = ({ project, onBack }) => {
 
           {/* Botones de navegación (G, P, S) y Brochure */}
           <div className="detail-hero-tabs">
-            
             {project.brochureUrl ? (
               <a
                 href={project.brochureUrl}
@@ -815,7 +838,7 @@ const GpsCustomView = ({ project, onBack }) => {
         </div>
       )}
 
-       <div
+      <div
         className="gps-etapas-row"
         style={{ backgroundImage: `url(${project.resumenBg})` }}
       >
@@ -836,7 +859,15 @@ const GpsCustomView = ({ project, onBack }) => {
                 paddingRight: "20px",
               }}
             >
-              <img src={project.logo} alt="Logo GPS" style={{ height: "60px", objectFit: "contain", filter: "brightness(0) invert(1)" }} />
+              <img
+                src={project.logo}
+                alt="Logo GPS"
+                style={{
+                  height: "60px",
+                  objectFit: "contain",
+                  filter: "brightness(0) invert(1)",
+                }}
+              />
             </span>
             <h2 style={{ color: "#fff" }}>Etapas</h2>
           </div>
@@ -885,60 +916,60 @@ const GpsCustomView = ({ project, onBack }) => {
         </div>
       </div>
 
-      {/* Resumen / Stats (Nueva Sección) */}
-     <section className="gps-features-section">
-      <div className="gps-features-main-container">
-        {/* === Galería de Imágenes Superiores (Fila de Fotos) === */}
-        <div className="gps-features-images-row">
+      {/* Nueva Galería de Características */}
+      <section className="gps-features-section">
+        <div className="gps-features-grid">
           {project.featuresGallery?.map((item, idx) => (
-            <motion.div 
-              key={idx} 
-              className="gps-features-image-wrapper"
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: false, margin: "-50px" }}
+            <motion.div
+              key={idx}
+              className="gps-feature-card"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: idx * 0.15, duration: 0.6, ease: "easeOut" }}
             >
-              <img src={item.image} alt={item.text || `Feature ${idx + 1}`} />
+              <div className="gps-feature-image">
+                <img
+                  src={item.image}
+                  alt={item.text || `Feature ${idx + 1}`}
+                  loading="lazy"
+                />
+              </div>
+              <div className="gps-feature-text">
+                <h4>{item.text}</h4>
+              </div>
             </motion.div>
           ))}
         </div>
-
-        {/* === Sección de Texto Inferior (Gradient y Títulos) === */}
-        <div className="gps-features-text-bar">
-          {project.featuresGallery?.map((item, idx) => (
-            <motion.div 
-              key={idx} 
-              className="gps-features-text-item"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
-              transition={{ delay: idx * 0.15 + 0.3, duration: 0.5 }}
-            >
-              <span className="gps-features-title">{item.text}</span>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
 
       {/* Nuevas 3 Cards Inferiores */}
       {project.bottomCards && (
         <section className="gps-bottom-cards-section">
           <div className="gps-bottom-cards-grid">
             {project.bottomCards.map((card, idx) => (
-              <motion.div 
-                key={idx} 
+              <motion.div
+                key={idx}
                 className="gps-bottom-card"
                 initial={{ opacity: 0, rotateY: 90, scale: 0.8 }}
                 whileInView={{ opacity: 1, rotateY: 0, scale: 1 }}
                 viewport={{ once: false, margin: "-50px" }}
-                transition={{ delay: idx * 0.2, duration: 0.8, type: "spring", stiffness: 50, damping: 10 }}
+                transition={{
+                  delay: idx * 0.2,
+                  duration: 0.8,
+                  type: "spring",
+                  stiffness: 50,
+                  damping: 10,
+                }}
               >
                 <img src={card.image} alt={card.title} loading="lazy" />
                 <div className="gps-bottom-card-overlay">
                   <h3 className="gps-bottom-card-title">
-                    {card.icon && <span className="gps-bottom-card-icon">{getBottomCardIcon(card.icon)}</span>}
+                    {card.icon && (
+                      <span className="gps-bottom-card-icon">
+                        {getBottomCardIcon(card.icon)}
+                      </span>
+                    )}
                     {card.title}
                   </h3>
                 </div>
@@ -999,7 +1030,6 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     }, 10);
   };
 
-
   // Separamos el proyecto estrella (GPS tiene el id: 4) de los demás
   const starProject = projectsData.find((p) => p.id === 4);
   const otherProjects = projectsData.filter((p) => p.id !== 4);
@@ -1047,16 +1077,28 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
               {starProject && (
                 <div className="star-project-wrapper">
                   {starProject.logo && (
-                    <img src={starProject.logo} alt={`Logo ${starProject.name}`} className="star-logo" />
+                    <img
+                      src={starProject.logo}
+                      alt={`Logo ${starProject.name}`}
+                      className="star-logo"
+                    />
                   )}
                   <div className="star-project-image">
                     {/* Usamos el headerImage porque suele ser apaisada y se ve mejor de fondo */}
-                    <img src={starProject.headerImage || starProject.image} alt={starProject.name} />
+                    <img
+                      src={starProject.headerImage || starProject.image}
+                      alt={starProject.name}
+                    />
+                    <div className="star-status">{starProject.status}</div>
                   </div>
                   <div className="star-project-content">
                     <h3>{starProject.name}</h3>
-                    <p>{starProject.description}</p>
-                    <button className="card-btn star-btn" onClick={() => handleViewProject(starProject)}>
+
+                    <p>{starProject.location}</p>
+                    <button
+                      className="card-btn star-btn"
+                      onClick={() => handleViewProject(starProject)}
+                    >
                       Ver Detalles
                     </button>
                   </div>
@@ -1065,39 +1107,39 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
 
               {/* GRILLA ESTÁTICA DE LOS DEMÁS PROYECTOS */}
               <div className="projects-grid">
-                  {otherProjects.map((project) => (
-                    <div key={project.id} className="project-card">
-                      <div className="card-image">
-                        <img
-                          src={project.image}
-                          alt={project.name}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <div className="card-status">{project.status}</div>
-                      </div>
-                      <div className="card-overlay">
-                        <div className="card-info">
-                          {project.logo && (
-                            <img
-                              src={project.logo}
-                              alt={`Logo ${project.name}`}
-                              className="card-logo"
-                              loading="lazy"
-                            />
-                          )}
-                          <h3>{project.name}</h3>
-                          <p>{project.location}</p>
-                          <button
-                            className="card-btn"
-                            onClick={() => handleViewProject(project)}
-                          >
-                            Ver Detalles
-                          </button>
-                        </div>
+                {otherProjects.map((project) => (
+                  <div key={project.id} className="project-card">
+                    <div className="card-image">
+                      <img
+                        src={project.image}
+                        alt={project.name}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="card-status">{project.status}</div>
+                    </div>
+                    <div className="card-overlay">
+                      <div className="card-info">
+                        {project.logo && (
+                          <img
+                            src={project.logo}
+                            alt={`Logo ${project.name}`}
+                            className="card-logo"
+                            loading="lazy"
+                          />
+                        )}
+                        <h3>{project.name}</h3>
+                        <p>{project.location}</p>
+                        <button
+                          className="card-btn"
+                          onClick={() => handleViewProject(project)}
+                        >
+                          Ver Detalles
+                        </button>
                       </div>
                     </div>
-                  ))}
+                  </div>
+                ))}
               </div>
             </>
           )}

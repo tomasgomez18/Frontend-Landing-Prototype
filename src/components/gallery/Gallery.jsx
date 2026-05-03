@@ -23,7 +23,7 @@ const galleryImages = [
     title: "GPS",
     size: "small",
     logo: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
   },
   {
@@ -56,7 +56,7 @@ const galleryImages = [
     title: "GPS",
     size: "large",
     logo: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
   },
   {
@@ -89,7 +89,7 @@ const galleryImages = [
     title: "GPS",
     size: "small",
     logo: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
   },
   {
@@ -122,7 +122,7 @@ const galleryImages = [
     title: "GPS",
     size: "wide",
     logo: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
   },
   {
@@ -196,7 +196,6 @@ export const Gallery = () => {
                     src={img.logo}
                     alt="Logo Proyecto"
                     className="gallery-project-logo"
-                  style={img.title === "GPS" ? { transform: "scale(1.5)" } : {}}
                   />
                 )}
                 <div className="gallery-text-content">

@@ -2,6 +2,7 @@
   background-color: #0d2f49;
   padding: 30px 0;
   overflow: hidden;
+  contain: paint; /* Aísla los cálculos de la sección para no afectar el resto de la web */
 }
 
 .showcase-container {
@@ -85,6 +86,7 @@
               z-index 0.6s;
   cursor: pointer;
   backface-visibility: hidden;
+  will-change: transform, opacity; /* Le avisa a la placa de video que prepare la animación con anticipación */
 }
 
 /* Overlay súper ligero para reemplazar filter: brightness() */

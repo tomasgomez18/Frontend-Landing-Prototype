@@ -28,19 +28,31 @@ const GPS8 = getImageUrl(
 ); // Mapa de GPS
 const GPS9 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_7_fuf7kn.png",
-); 
+);
 const GPS10 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_6_wcelka.png",
-); 
+);
 const GPS11 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_4_vmzvcd.png",
 );
 const GPS12 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_5_c70l0j.png",
-); 
+);
 const GPS_ICON_PNG = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
 ); // Loguito PNG temporal
+const GPS_ubicacion = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_3_vugzys.png",
+);
+const GPS13 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/GPS-7-_1_driehd.jpg",
+);
+const GPS14 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_8_vpiage.png",
+);
+const GPS15 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
+);
 
 export const gpsProject = {
   id: 4,
@@ -52,7 +64,7 @@ export const gpsProject = {
   image: GPS1,
   logo: GPS_ICON_PNG /* <--- ACÁ SE COLOCA EL LOGO PARA LA TARJETA DEL HOME */,
   headerImage: GPS2,
-  carouselImages: [GPS3, GPS4, GPS5, GPS6, GPS7],
+  carouselImages: [GPS3, GPS4, GPS5, GPS6, GPS7, GPS13, GPS14, GPS15],
   description:
     "Nace como una infraestructura pensada para las empresas que buscan progreso y organizar su logística. Un complejo donde depósitos, locales y servicios se integran para convertirse en la base operativa de negocios que buscan expandirse",
   brochureUrl: GpsBrochure,
@@ -89,40 +101,40 @@ export const gpsProject = {
   featuresGallery: [
     {
       image: GPS9,
-      text: "Ecosistema Corporativo Integral"
+      text: "Ecosistema Corporativo Integral",
     },
     {
       image: GPS12,
-      text: "Paseo Comercial y Polo Gastronómico"
+      text: "Paseo Comercial y Polo Gastronómico",
     },
     {
       image: GPS10,
-      text: "Seguridad y gestión profesional"
+      text: "Seguridad y gestión profesional",
     },
     {
       image: GPS11,
-      text: "Funcionalidad logística"
-    }
+      text: "Funcionalidad logística",
+    },
   ],
 
   // NUEVAS 3 CARDS INFERIORES
   bottomCards: [
     {
       title: "Locales Comerciales",
-      image: GPS3,
-      icon: "/img/Logogps1.jpeg"
-    },  
+      image: GPS4,
+      icon: "/img/Logogps1.jpeg",
+    },
     {
       title: "Depósitos",
-      image: GPS4,
-      icon: "/img/LogoGps2.jpeg"
+      image: GPS5,
+      icon: "/img/LogoGps2.jpeg",
     },
     {
       title: "Planta Libre",
-      image: GPS5,
-      icon: "/img/LogoGps3.jpeg"
-    }
-  ],  
+      image: GPS15,
+      icon: "/img/LogoGps3.jpeg",
+    },
+  ],
 
   // SECCIÓN NUEVA: Resumen / Stats
   resumenBg: GPS8,
@@ -164,13 +176,13 @@ export const gpsProject = {
     {
       num: 1,
       label: "Locales Comerciales",
-      color: "#BE1E2D",
+      color: "#cb3f4d",
       icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E1_sfecb8.png",
     },
     {
       num: 2,
       label: "Depósitos Triángulo Central",
-      color: "#8B8B8B",
+      color: "#715f5f",
       icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E2_khhwrl.png",
     },
     {
@@ -185,7 +197,12 @@ export const gpsProject = {
       color: "#F1C40F",
       icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E4_gb319p.png",
     },
-    { num: 5, label: "Planta Libre", color: "#27AE60", icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E5_qd3ff4.png" },
+    {
+      num: 5,
+      label: "Planta Libre",
+      color: "#62746a",
+      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E5_qd3ff4.png",
+    },
   ],
 
   planos: [
@@ -227,11 +244,16 @@ export const gpsProject = {
     },
   ],
   mapData: {
-    locationDesc: "Situado estratégicamente en el nodo logístico de Salta.",
-    mapImage: GPS1,
+    locationDesc:
+      "Se alza sobre la colectora de la Circunvalación Oeste, en el corredor productivo que conecta a la ciudad con las principales rutas y zonas industriales.",
+    mapImage: GPS_ubicacion,
+    linkUrl:
+      "https://www.google.com/maps/place/GPS/@-24.8214184,-65.492722,753m/data=!3m2!1e3!4b1!4m6!3m5!1s0x941be9ae5beb24c9:0xdba08d296affc9fe!8m2!3d-24.8214184!4d-65.492722!16s%2Fg%2F11m6r0f459?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" /* <--- REEMPLAZÁ ESTO CON EL LINK REAL DE GOOGLE MAPS */,
     points: [
-      { name: "Acceso Ruta 9", time: "2 min", icon: "Navigation" },
-      { name: "Parque Industrial", time: "8 min", icon: "Factory" },
+      { name: "Aeropuerto", time: "10 min", icon: "Navigation" },
+      { name: "Centro de Salta", time: "8 min", icon: "Factory" },
+      { name: "San Lorenzo Chico", time: "5 min", icon: "Navigation" },
+      { name: "San Luis", time: "5 min", icon: "Factory" },
     ],
   },
 };

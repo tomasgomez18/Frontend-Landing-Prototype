@@ -58,7 +58,7 @@
 .about-p {
   color: #94a3b8;
   line-height: 1.7;
-  font-size: 1rem;
+  font-size: 1.1rem;
   margin-bottom: 20px;
   max-width: 550px;
 }
@@ -94,6 +94,7 @@
   border-radius: 14px;
   color: #93c5fd;
   margin-bottom: 15px;
+  transition: all 0.3s ease;
 }
 
 .pillar-card h3 {
@@ -102,12 +103,27 @@
   color: #f1f5f9;
   margin-bottom: 12px;
   letter-spacing: 0.5px;
+  transition: all 0.3s ease;
 }
 
 .pillar-card p {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: #64748b;
   line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+/* Iluminar los textos y el icono al hacer hover en la sección Quiénes Somos */
+.pillar-card:hover h3,
+.pillar-card:hover p {
+  color: #ffffff !important;
+  text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.9), 0px 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+
+.pillar-card:hover .pillar-icon {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 /* --- Responsive --- */
@@ -181,7 +197,7 @@
 
 .area-type-desc {
   color: #94a3b8;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.6;
   max-width: 450px;
 }
@@ -203,6 +219,8 @@
 
 .service-card-modern {
   display: flex;
+  align-items: center;
+  min-height: 140px; /* Estandariza la altura de todas las tarjetas */
   gap: 20px;
   padding: 25px;
   background: rgba(255, 255, 255, 0.02);
@@ -232,7 +250,7 @@
   font-weight: 900;
   color: #3b6db4;
   opacity: 0.8;
-  padding-top: 4px;
+  transition: all 0.3s ease;
 }
 
 .service-dot {
@@ -240,7 +258,6 @@
   height: 8px;
   background: #3b6db4;
   border-radius: 50%;
-  margin-top: 10px;
   flex-shrink: 0;
 }
 
@@ -251,13 +268,15 @@
   margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  transition: all 0.3s ease;
 }
 
 .service-content p {
   color: #64748b;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   margin: 0;
+  transition: all 0.3s ease;
 }
 
 /* --- EFECTO IMAGEN EN HOVER --- */
@@ -292,6 +311,19 @@
 
 .service-card-modern:hover .service-hover-overlay {
   opacity: 1;
+}
+
+/* Iluminar los textos y el punto al hacer hover para que resalten sobre la imagen */
+.service-card-modern:hover .service-number,
+.service-card-modern:hover .service-content h4,
+.service-card-modern:hover .service-content p {
+  color: #ffffff !important;
+  text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.9), 0px 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+
+.service-card-modern:hover .service-dot {
+  background: #ffffff !important;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.8) !important;
 }
 
 /* Diferenciación sutil para la segunda columna */
