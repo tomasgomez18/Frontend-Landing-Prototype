@@ -74,9 +74,9 @@ const projects = [
   },
   {
     id: 7,
-    title: "EASY Tucumán",
-    location: "Cencosud · Tucumán",
-    category: "Centro Comercial",
+    title: "VEA",
+    location: "Salta - Ciudad Judicial",
+    category: "Supermercado",
     info: "Obra Nueva",
     img: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717399/mapa_ba_2_pnps5v.jpg",
@@ -214,7 +214,9 @@ export const Showcase = () => {
 
         {/* Cinta de logos */}
         <div className="clients-ticker-wrapper">
-          <p className="clients-ticker-title">CLIENTES</p>
+          <h2 className="clients-ticker-title">
+            Clientes que <span>confían en nosotros</span>
+          </h2>
           <div className="clients-ticker">
             {[...Array(2)].map((_, trackIndex) => (
               <div key={`track-${trackIndex}`} className="clients-ticker-track">

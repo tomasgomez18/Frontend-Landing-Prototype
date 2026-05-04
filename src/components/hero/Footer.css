@@ -177,7 +177,13 @@
     order: 1;
   }
   .footer-info-item {
+    flex-direction: column;
+    align-items: center;
     text-align: center;
+    gap: 8px;
+  }
+  .footer-info-text {
+    align-items: center;
   }
   .footer-socials-col {
     justify-self: center;

@@ -7,6 +7,7 @@ import {
   Warehouse,
   Maximize,
 } from "lucide-react";
+import { HeroInfoCard } from "../hero/Hero";
 import { motion } from "framer-motion";
 import "./Projects.css";
 import Plans from "../plans/Plans";
@@ -989,6 +990,7 @@ const GpsCustomView = ({ project, onBack }) => {
 
 export const Projects = ({ isViewingProject, onProjectView }) => {
   const [viewingProject, setViewingProject] = useState(null);
+  const [showMobileBackBtn, setShowMobileBackBtn] = useState(false);
 
   useEffect(() => {
     if (isViewingProject === false) {
@@ -1003,6 +1005,34 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     return () =>
       window.removeEventListener("closeProjectView", handleCloseProject);
   }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (viewingProject) {
+        const section = document.getElementById("proyecto");
+        if (section) {
+          const rect = section.getBoundingClientRect();
+          // Muestra el botón cuando scrolleamos 300px hacia abajo del inicio del proyecto
+          if (rect.top < -300) {
+            setShowMobileBackBtn(true);
+          } else {
+            setShowMobileBackBtn(false);
+          }
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [viewingProject]);
+
+  useEffect(() => {
+    if (viewingProject) {
+      document.body.classList.add("project-open-mobile");
+    } else {
+      document.body.classList.remove("project-open-mobile");
+    }
+    return () => document.body.classList.remove("project-open-mobile");
+  }, [viewingProject]);
 
   const handleViewProject = (project) => {
     setViewingProject(project);
@@ -1040,6 +1070,20 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       className={`projects-section ${viewingProject ? "is-viewing-details " + viewingProject.themeClass : ""}`}
       style={viewingProject?.themeClass === "theme-gps" ? { padding: 0 } : {}}
     >
+      {viewingProject && (
+        <button 
+          className={`mobile-floating-back-btn ${showMobileBackBtn ? 'show-btn' : ''}`} 
+          onClick={handleBack} 
+          aria-label="Volver a Proyectos"
+        >
+          <ChevronLeft size={20} /> Volver a Proyectos
+        </button>
+      )}
+      {viewingProject && (
+        <div className="project-info-card-overlay">
+          <HeroInfoCard />
+        </div>
+      )}
       {viewingProject?.themeClass === "theme-gps" ? (
         <GpsCustomView project={viewingProject} onBack={handleBack} />
       ) : (
@@ -1067,9 +1111,9 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
           ) : (
             <>
               <div className="projects-header">
-                <span className="subtitle">Portfolio</span>
+                <span className=" subtitle">Portfolio</span>
                 <h2 className="title">
-                  Desarrollos que <span>marcan la diferencia</span>
+                   Desarrollos <span>que marcan la diferencia</span>
                 </h2>
               </div>
 

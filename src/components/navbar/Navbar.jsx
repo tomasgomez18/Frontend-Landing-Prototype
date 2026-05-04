@@ -24,7 +24,7 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
     }
     return [
       { id: "inicio", label: "Inicio", icon: Home },
-      { id: "proyecto", label: "Proyecto", icon: Building2 },
+      { id: "proyecto", label: "Proyectos", icon: Building2 },
       { id: "galeria", label: "Galería", icon: Image },
       { id: "nosotros", label: "Nosotros", icon: Users },
       { id: "showcase", label: "Terminados", icon: Trophy },

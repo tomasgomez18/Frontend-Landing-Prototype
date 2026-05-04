@@ -275,16 +275,20 @@
 }
 
 .clients-ticker-title {
-  display: inline-block;
-  padding: 8px 20px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #94a3b8;
-  margin-bottom: 50px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #f1f5f9;
+  line-height: 1.1;
+  margin: 0 0 50px 0;
+  text-align: center;
+}
+
+.clients-ticker-title span {
+  background: linear-gradient(135deg, #ffffff, #3b6db4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .clients-ticker {

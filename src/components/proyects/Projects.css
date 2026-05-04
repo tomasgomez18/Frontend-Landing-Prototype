@@ -160,6 +160,12 @@
     padding-top: 30px;
     padding-bottom: 0;
   }
+  .card-overlay {
+    opacity: 1 !important; /* Muestra el degradado y el contenido siempre en móviles */
+  }
+  .card-info {
+    transform: translateY(0) !important; /* Posiciona el texto y el botón en su lugar final */
+  }
 }
 
 .card-image {
@@ -293,6 +299,47 @@
   gap: 8px;
   font-weight: bold;
   transition: transform 0.3s ease;
+}
+
+/* =========================================
+   BOTÓN FLOTANTE VOLVER (SÓLO MOBILE)
+========================================= */
+.mobile-floating-back-btn {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15, 23, 42, 0.5); /* Fondo transparente efecto cristal */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.mobile-floating-back-btn.show-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mobile-floating-back-btn:active {
+  transform: translateX(-50%) translateY(0) scale(0.95);
 }
 
 /* =========================================
@@ -466,6 +513,7 @@
   }
   .star-project-image::after {
     background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 70%, transparent 100%);
+    opacity: 1; /* Muestra el degradado siempre en móviles */
   }
   .star-project-content {
     padding: 30px 20px;
@@ -474,6 +522,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    opacity: 1; /* Muestra el texto y botón siempre */
+    transform: translateY(0);
   }
   .star-status {
     top: 15px;
@@ -483,6 +533,8 @@
     top: 35%; /* Lo subimos para que el logo no choque con el texto al aparecer */
     left: 50%;
     height: 160px; /* Aumentamos el tamaño para que se vea mucho más imponente al hacer hover en celulares */
+    opacity: 1; /* Muestra el logo gigante de fondo siempre */
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -938,10 +990,9 @@
   transform: translateX(-50%) translateY(0);
 }
 
-.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn {
-  background: rgba(16, 185, 129, 0.9) !important;
+.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn,
+.hero-section .detail-brochure-btn {
   color: white !important;
-  border: 1px solid rgba(16, 185, 129, 0.5) !important;
   padding: 14px 28px;
   border-radius: 14px;
   font-weight: 600;
@@ -952,10 +1003,28 @@
   transition: all 0.3s ease;
 }
 
+/* Color original esmeralda para los proyectos */
+.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn {
+  background: rgba(16, 185, 129, 0.9) !important;
+  border: 1px solid rgba(16, 185, 129, 0.5) !important;
+}
+
 .projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn:hover {
   background: #10b981 !important;
   transform: translateY(-2px);
   box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Color azul acorde al Hero para el botón principal */
+.hero-section .detail-brochure-btn {
+  background: rgba(59, 109, 180, 0.9) !important;
+  border: 1px solid rgba(59, 109, 180, 0.5) !important;
+}
+
+.hero-section .detail-brochure-btn:hover {
+  background: #3b6db4 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(59, 109, 180, 0.3);
 }
 
 /* =========================================
@@ -1159,6 +1228,9 @@
     width: 100%;
     overflow: visible; /* Fundamental para que el menú pueda salir de la tarjeta */
   }
+  .projects-section.is-viewing-details .mobile-floating-back-btn {
+    display: flex;
+  }
   .dropdown-selected-btn {
     width: 100%;
     justify-content: space-between;
@@ -1174,7 +1246,8 @@
   .projects-section.is-viewing-details .detail-hero-content .detail-tab-btn::after {
     display: none; /* Ocultar tooltip en celulares para que no desborde la pantalla */
   }
-  .projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn {
+  .projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn,
+  .hero-section .detail-brochure-btn {
     justify-content: center;
     width: 100%;
     /* Efecto Glassmorphism para el botón en celular */
@@ -1182,6 +1255,17 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* Ocultar elementos de navegación flotantes en celulares al abrir detalles */
+@media (max-width: 768px) {
+  body.project-open-mobile .nav-desktop,
+  body.project-open-mobile .nav-mobile,
+  body.project-open-mobile .whatsapp-float-btn {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 }
 
@@ -1602,5 +1686,27 @@
   }
   .gps-feature-text h4 {
     font-size: 1rem;
+  }
+}
+
+/* =========================================
+   ESTADÍSTICAS DEL HERO EN LOS PROYECTOS
+========================================= */
+.project-info-card-overlay {
+  position: absolute;
+  top: 50vh;
+  transform: translateY(-50%);
+  right: max(40px, calc(50vw - 610px)); /* Alineado matemáticamente al borde derecho del contenedor de 1300px */
+  z-index: 25; /* Lo coloca por encima de los fondos de colores pero debajo de la navegación */
+}
+
+/* Excepción para GPS: Lo empujamos al borde derecho de la pantalla para que no tape sus textos más largos */
+.projects-section.theme-gps .project-info-card-overlay {
+  right: 40px;
+}
+
+@media (max-width: 1023px) {
+  .project-info-card-overlay {
+    display: none; /* Se oculta en móviles para no tapar los títulos, igual que en el Home */
   }
 }

@@ -8,15 +8,17 @@ import {
   Building2,
 } from "lucide-react";
 import "./About.css";
+import LogoConstructora from "../../assets/imgLogos/LogoConstructora.jpeg";
+import LogoDesarrolladora from "../../assets/imgLogos/LogoDesarrolladora.jpeg";
 
 const pillars = [
   {
-    icon: Building,
+    image: LogoConstructora,
     title: "CONSTRUCTORA",
     desc: "Movimiento de suelos, hormigones, arquitectura, obras industriales y eléctricas. Rigor técnico y plazos.",
   },
   {
-    icon: Monitor,
+    image: LogoDesarrolladora,
     title: "DESARROLLADORA",
     desc: "Proyectos residenciales y comerciales desde la concepción hasta la entrega. Valor para inversores.",
   },
@@ -128,7 +130,21 @@ export const About = () => {
           {pillars.map((p, i) => (
             <div key={i} className="pillar-card">
               <div className="pillar-icon">
-                <p.icon size={20} strokeWidth={1.5} />
+                {p.image ? (
+                  <img 
+                    src={p.image} 
+                    alt={p.title} 
+                    style={{ 
+                      width: "85%", 
+                      height: "85%", 
+                      objectFit: "contain", 
+                      mixBlendMode: "lighten",
+                      filter: "grayscale(100%) contrast(200%)"
+                    }} 
+                  />
+                ) : (
+                  p.icon && <p.icon size={24} />
+                )}
               </div>
               <h3>{p.title}</h3>
               <p>{p.desc}</p>
@@ -150,7 +166,7 @@ export const About = () => {
           >
             {/* Logo estilo Marca de Agua */}
             <img
-              src="/img/LogoConstructora.jpeg"
+              src={LogoConstructora}
               alt=""
               aria-hidden="true"
               style={{
@@ -178,7 +194,7 @@ export const About = () => {
                 </h3>
                 <p className="area-type-desc">
                   Ejecutamos obras con equipos técnicos especializados, rigor en
-                  plazos y costos, y control de calidad en cada etapa.
+                  plazos y costos, y control de calidad en cada etapa. De la excavación al detalle de terminación.
                 </p>
               </div>
             </div>
@@ -218,7 +234,7 @@ export const About = () => {
           >
             {/* Logo estilo Marca de Agua */}
             <img
-              src="/img/LogoDesarrolladora.jpeg"
+              src={LogoDesarrolladora}
               alt=""
               aria-hidden="true"
               style={{
@@ -246,7 +262,7 @@ export const About = () => {
                 </h3>
                 <p className="area-type-desc">
                   Desarrollamos proyectos residenciales y comerciales desde la
-                  concepción hasta la entrega, con propuesta de valor definida.
+                  concepción hasta la entrega, con propuesta de valor definida para inversores y compradores finales.
                 </p>
               </div>
             </div>
