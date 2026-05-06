@@ -49,7 +49,7 @@ const textVariants = {
 };
 
 // --- Componente: Carrusel Centrado (Cover Flow) ---
-const ProjectCarousel = ({ images, isSold }) => {
+const ProjectCarousel = ({ images, isSold, children }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isCarouselVisible, setIsCarouselVisible] = useState(false);
   const carouselRef = useRef(null);
@@ -114,6 +114,7 @@ const ProjectCarousel = ({ images, isSold }) => {
       <button className="pd-nav-btn next" onClick={handleNext}>
         <ChevronRight size={24} />
       </button>
+      {children}
     </div>
   );
 };
@@ -274,12 +275,30 @@ export const Plans = ({
     }, 50);
   };
 
+  // --- Función para hacer scroll hacia las especificaciones (terminaciones) ---
+  const scrollToSpecs = () => {
+    setTimeout(() => {
+      if (window.lenis) {
+        window.lenis.scrollTo("#especificaciones-section", {
+          offset: -80,
+          duration: 0.8,
+        });
+      } else {
+        const element = document.getElementById("especificaciones-section");
+        if (element) {
+          const y = element.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }
+    }, 50);
+  };
+
   // --- Función para cambiar de pestaña y hacer scroll ---
   const handleTabClick = (u) => {
     setSelected(u);
     setIsDropdownOpen(false);
     setIsBottomDropdownOpen(false);
-    scrollToViewer();
+    scrollToSpecs();
   };
 
   // --- Función para formatear el texto de la tipología (letra en círculo) ---
@@ -315,62 +334,36 @@ export const Plans = ({
           justifyContent: isBottom ? "center" : "flex-start",
         }}
       >
-        {projectName === "Mitre 2695" ? (
-          <>
-            {data
-              .filter((u) => !u.tipo.toLowerCase().includes("tipolog"))
-              .map((u) => (
+        {projectName === "Mitre 2695" ||
+        (projectName === "Casas del Río" && isBottom && isMobile) ? (
+          <div
+            className={`custom-dropdown-hover ${isDropOpen ? "is-open" : ""}`}
+          >
+            <button
+              className="tab-btn detail-tab-btn dropdown-selected-btn active"
+              onClick={() => setIsDropOpen(!isDropOpen)}
+            >
+              TIPOLOGÍAS
+              <ChevronDown
+                size={18}
+                style={{ transition: "transform 0.3s" }}
+                className="dropdown-arrow"
+              />
+            </button>
+
+            <div className="dropdown-options">
+              {data.map((u) => (
                 <button
                   key={u.id}
-                  className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""}`}
+                  className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""} ${u.vendida ? "is-sold" : "is-available"}`}
+                  data-status={u.vendida ? "VENDIDA" : "DISPONIBLE"}
                   onClick={() => handleTabClick(u)}
                 >
                   {formatTipologia(u.tipo)}
                 </button>
               ))}
-
-            {data.filter((u) => u.tipo.toLowerCase().includes("tipolog"))
-              .length > 0 &&
-              (() => {
-                const dropdownTabs = data.filter((u) =>
-                  u.tipo.toLowerCase().includes("tipolog"),
-                );
-                const isDropdownSelected = dropdownTabs.some(
-                  (u) => u.id === selected.id,
-                );
-
-                return (
-                  <div
-                    className={`custom-dropdown-hover ${isDropOpen ? "is-open" : ""}`}
-                  >
-                    <button
-                      className={`tab-btn detail-tab-btn dropdown-selected-btn ${isDropdownSelected ? "active" : ""}`}
-                      onClick={() => setIsDropOpen(!isDropOpen)}
-                    >
-                      TIPOLOGÍAS
-                      <ChevronDown
-                        size={18}
-                        style={{ transition: "transform 0.3s" }}
-                        className="dropdown-arrow"
-                      />
-                    </button>
-
-                    <div className="dropdown-options">
-                      {dropdownTabs.map((u) => (
-                        <button
-                          key={u.id}
-                          className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""} ${u.vendida ? "is-sold" : "is-available"}`}
-                          data-status={u.vendida ? "VENDIDA" : "DISPONIBLE"}
-                          onClick={() => handleTabClick(u)}
-                        >
-                          {formatTipologia(u.tipo)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
-          </>
+            </div>
+          </div>
         ) : (
           data.map((u) => (
             <button
@@ -518,10 +511,56 @@ export const Plans = ({
                 "relative" /* Necesario para que la marca de agua quede contenida aquí */,
             }}
           >
-            <ProjectCarousel images={currentImages} isSold={selected.vendida} />
+            <ProjectCarousel images={currentImages} isSold={selected.vendida}>
+              {/* Contenedor de Botoneras (Tipologías) dentro del carrusel, en la parte inferior */}
+              <div className="top-tabs-wrapper">
+                {(projectName === "Mitre 2695" ||
+                  projectName === "Casas del Río") &&
+                  data.length > 1 && (
+                    <div className="bottom-tabs-container">
+                      {renderTabs(true)}
+                    </div>
+                  )}
+
+                {/* Botonera de Plantas/Niveles (Subida al carrusel, excepto Tipología A) */}
+                {selected.planoImages &&
+                  selected.planoImages.length > 1 &&
+                  selected.tipo !== "TIPOLOGÍA A" && (
+                    <div className="bottom-tabs-container">
+                      {selected.planoImages.map((_, idx) => {
+                        const label =
+                          selected.floorData &&
+                          selected.floorData[idx] &&
+                          selected.floorData[idx].tabLabel
+                            ? selected.floorData[idx].tabLabel
+                            : idx === 0
+                              ? "Planta Baja"
+                              : idx === 1
+                                ? "Planta Alta"
+                                : `Nivel ${idx + 1}`;
+                        return (
+                          <button
+                            key={idx}
+                            onClick={() => {
+                              setImageIndex(idx);
+                              scrollToSpecs();
+                            }}
+                            className={`tab-btn detail-tab-btn ${imageIndex === idx ? "active" : ""}`}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+              </div>
+            </ProjectCarousel>
 
             {/* === NUEVA SECCIÓN DE ESPECIFICACIONES HORIZONTALES === */}
-            <div className="typology-specs-section">
+            <div
+              id="especificaciones-section"
+              className="typology-specs-section"
+            >
               <div className="typology-specs-container">
                 {/* Columna 1: Logo y Título */}
                 <div className="typology-logo-col">
@@ -722,18 +761,6 @@ export const Plans = ({
 
             {/* === AQUÍ RENDERIZAREMOS EL NUEVO COMPONENTE === */}
             <div className="technical-view-main">
-              {/* Contenedor Superior para Botoneras (Plantas y Tipologías) */}
-              <div className="top-tabs-wrapper">
-                {/* Botonera de Tipologías movida a la parte superior */}
-                {(projectName === "Mitre 2695" ||
-                  projectName === "Casas del Río") &&
-                  data.length > 1 && (
-                    <div className="bottom-tabs-container">
-                      {renderTabs(true)}
-                    </div>
-                  )}
-              </div>
-
               <div className="tech-viewport">
                 {/* Capa superpuesta (Izquierda): Ahora es una Foto (Card Azul) */}
                 <div className="tech-specs-wrapper">
@@ -829,32 +856,34 @@ export const Plans = ({
                 </div>
               </div>
 
-              {/* Botonera de Plantas/Niveles movida a la parte inferior */}
-              {selected.planoImages && selected.planoImages.length > 1 && (
-                <div className="tech-tabs-container">
-                  {selected.planoImages.map((_, idx) => {
-                    const label =
-                      selected.floorData &&
-                      selected.floorData[idx] &&
-                      selected.floorData[idx].tabLabel
-                        ? selected.floorData[idx].tabLabel
-                        : idx === 0
-                          ? "Planta Baja"
-                          : idx === 1
-                            ? "Planta Alta"
-                            : `Nivel ${idx + 1}`;
-                    return (
-                      <button
-                        key={idx}
-                        onClick={() => setImageIndex(idx)}
-                        className={`tech-tab-button ${imageIndex === idx ? "active" : ""}`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              {/* Botonera de Plantas/Niveles para TIPOLOGÍA A (Debajo del visor) */}
+              {selected.planoImages &&
+                selected.planoImages.length > 1 &&
+                selected.tipo === "TIPOLOGÍA A" && (
+                  <div className="tech-tabs-container">
+                    {selected.planoImages.map((_, idx) => {
+                      const label =
+                        selected.floorData &&
+                        selected.floorData[idx] &&
+                        selected.floorData[idx].tabLabel
+                          ? selected.floorData[idx].tabLabel
+                          : idx === 0
+                            ? "Planta Baja"
+                            : idx === 1
+                              ? "Planta Alta"
+                              : `Nivel ${idx + 1}`;
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => setImageIndex(idx)}
+                          className={`tech-tab-button ${imageIndex === idx ? "active" : ""}`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
             </div>
           </motion.div>
         </AnimatePresence>

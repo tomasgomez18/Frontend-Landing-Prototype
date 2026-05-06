@@ -696,6 +696,8 @@
 }
 
 .theme-nuevo .tab-btn.active,
+.theme-nuevo .bottom-tabs-container .detail-tab-btn:hover,
+.theme-nuevo .bottom-tabs-container .detail-tab-btn.active,
 .theme-nuevo .btn-brochure,
 .theme-nuevo .btn-google-maps {
   background-color: #334155 !important; /* Color de fondo de los botones */
@@ -1091,7 +1093,9 @@
 }
 
 .projects-section.theme-duplex .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-duplex .detail-hero-content .detail-tab-btn.active {
+.projects-section.theme-duplex .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-duplex .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-duplex .bottom-tabs-container .detail-tab-btn.active {
   background: #5B5956 !important;
   color: #ffffff !important;
   border-color: #5B5956 !important;
@@ -1122,7 +1126,9 @@
 }
 
 .projects-section.theme-mitre .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-mitre .detail-hero-content .detail-tab-btn.active {
+.projects-section.theme-mitre .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn.active {
   background: #5d4d4a !important;
   color: #ffffff !important;
   border-color: #5d4d4a !important;
@@ -1153,7 +1159,9 @@
 }
 
 .projects-section.theme-gps .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-gps .detail-hero-content .detail-tab-btn.active {
+.projects-section.theme-gps .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-gps .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-gps .bottom-tabs-container .detail-tab-btn.active {
   background: #E35336 !important;
   color: #ffffff !important;
   border-color: #E35336 !important;
@@ -1177,7 +1185,9 @@
 }
 
 .projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn.active {
+.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn.active {
   background: #5D632B !important;
   color: #ffffff !important;
   border-color: #5D632B !important;
@@ -1274,6 +1284,7 @@
 ========================================= */
 .project-detail-carousel {
   position: relative;
+  z-index: 30; /* Eleva el carrusel entero para que su menú desplegable pase por encima de la sección inferior */
   width: 100vw; /* Ocupa el 100% de la pantalla */
  height: 100vh; /* Altura más equilibrada para envolver las tarjetas */
   display: flex;
@@ -1281,7 +1292,8 @@
   justify-content: center;
   margin-top: 0;
   margin-bottom: 0; /* Eliminamos el margen para pegarlo a la sección de abajo */
-  overflow: hidden;
+  /* clip-path permite que los dropdowns se desplieguen hacia abajo ampliamente sin ser cortados */
+  clip-path: inset(0 0 -800px 0);
   box-shadow: inset 0 15px 30px rgba(0, 0, 0, 0.4), inset 0 -15px 30px rgba(0, 0, 0, 0.4);
 }
 

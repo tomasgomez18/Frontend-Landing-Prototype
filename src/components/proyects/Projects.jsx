@@ -506,35 +506,22 @@ export const projectsData = [
     planos: [
       {
         id: 300,
-        tipo: "MITRE 2695",
-        subtitle: "General del Edificio",
+        tipo: "PLANTA BAJA",
+        subtitle: "Planta Baja",
         sup: "Múltiples",
         img: EM1,
-        specsImages: [EM1, EM1], // Fotos para Planta Baja y Terraza
+        specsImages: [EM1],
         carouselImages: [EM2, EM5, EM3, EM4],
-        axonometriaImages: [EM8, EM8] /* [0: Planta Baja, 1: Terraza] */,
-        planoImages: [EM9, EM10] /* [0: Planta Baja, 1: Terraza] */,
+        axonometriaImages: [EM8],
+        planoImages: [EM9],
         typologyLogo: EMLOGO,
         leftTitle: "Espacios",
         rightTitle: "Terminaciones",
-        floorData: [
-          {
-            tabLabel: "Planta Baja",
-            subtitle: "Planta Baja",
-            features: [
-              { text: "Excelente Ubicación", icon: "Sun" },
-              { text: "Hall de Ingreso", icon: "Sofa" },
-              { text: "8 Cocheras Cubiertas", icon: "Car" },
-              { text: "Local Comercial", icon: "Storefront" },
-            ],
-          },
-          {
-            tabLabel: "Terraza",
-            subtitle: "Terraza",
-
-            typologyLogo: EMLOGO,
-            features: [{ text: "18 Bauleras", icon: "Warehouse" }],
-          },
+        features: [
+          { text: "Excelente Ubicación", icon: "Sun" },
+          { text: "Hall de Ingreso", icon: "Sofa" },
+          { text: "8 Cocheras Cubiertas", icon: "Car" },
+          { text: "Local Comercial", icon: "Storefront" },
         ],
         technicalSpecs: [
           {
@@ -714,6 +701,32 @@ export const projectsData = [
           { text: "Balcón", icon: "CloudSun" },
           { text: "Asador", icon: "FlameKindling" },
         ],
+        technicalSpecs: [
+          {
+            features: [
+              "Carpintería de aluminio con DVH",
+              "Pisos de porcelanato",
+              "Artefactos y grifería de primera calidad",
+              "Mesadas de granito",
+              "Placard y muebles bajo mesada en MDF",
+            ],
+          },
+        ],
+      },
+      {
+        id: 306,
+        tipo: "TERRAZA",
+        subtitle: "Terraza",
+        sup: "Múltiples",
+        img: EM1,
+        specsImages: [EM1],
+        carouselImages: [EM2, EM5, EM3, EM4],
+        axonometriaImages: [EM8],
+        planoImages: [EM10],
+        typologyLogo: EMLOGO,
+        leftTitle: "Espacios",
+        rightTitle: "Terminaciones",
+        features: [{ text: "18 Bauleras", icon: "Warehouse" }],
         technicalSpecs: [
           {
             features: [
