@@ -296,6 +296,7 @@ export const projectsData = [
       {
         id: 102,
         tipo: "TIPOLOGÍA B",
+        vendida: true,
         subtitle: "Casa de 1 Planta",
         sup: "141,78 m²",
         dormitorios: "2",
@@ -335,6 +336,7 @@ export const projectsData = [
       {
         id: 103,
         tipo: "TIPOLOGÍA C",
+        vendida: true,
         subtitle: "Casa de 1 Planta",
         sup: "141,84 m²",
         dormitorios: "2",
@@ -385,8 +387,18 @@ export const projectsData = [
     brochureUrl: DuplexLibertadBrochure,
     themeClass: "theme-duplex",
     heroStats: [
-      { icon: "Maximize", end: 87, suffix: ",37 m² total", label: "Superficie" },
-      { icon: "BedDouble", end: 2, suffix: " dorm. · 2 baños", label: "Dormitorios" },
+      {
+        icon: "Maximize",
+        end: 87,
+        suffix: ",37 m² total",
+        label: "Superficie",
+      },
+      {
+        icon: "BedDouble",
+        end: 2,
+        suffix: " dorm. · 2 baños",
+        label: "Dormitorios",
+      },
       { icon: "Sprout", end: 47, suffix: ",92 m²", label: "Jardín" },
       { icon: "Sun", value: "Galería + estac.", label: "Extras" },
     ],
@@ -770,8 +782,20 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
         <div key={i} className="info-item">
           <div className="info-icon-wrapper">{getStatIcon(s.icon)}</div>
           <div className="info-text-wrapper">
-            <span className="info-val" style={s.value ? { fontSize: "1.8rem" } : {}}>
-              {s.value ? s.value : <AnimatedCounter end={s.end || 0} prefix={s.prefix || ""} suffix={s.suffix || ""} delay={1200} />}
+            <span
+              className="info-val"
+              style={s.value ? { fontSize: "1.8rem" } : {}}
+            >
+              {s.value ? (
+                s.value
+              ) : (
+                <AnimatedCounter
+                  end={s.end || 0}
+                  prefix={s.prefix || ""}
+                  suffix={s.suffix || ""}
+                  delay={1200}
+                />
+              )}
             </span>
             <span className="info-lab">{s.label}</span>
           </div>
@@ -1174,7 +1198,10 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       {viewingProject && (
         <div className="project-info-card-overlay">
           {viewingProject.heroStats ? (
-            <ProjectSpecificInfoCard stats={viewingProject.heroStats} themeClass={viewingProject.themeClass} />
+            <ProjectSpecificInfoCard
+              stats={viewingProject.heroStats}
+              themeClass={viewingProject.themeClass}
+            />
           ) : (
             <HeroInfoCard />
           )}

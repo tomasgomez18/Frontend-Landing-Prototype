@@ -101,7 +101,12 @@ const ProjectCarousel = ({ images, isSold }) => {
               className={`pd-slide ${position}`}
               onClick={() => setActiveIndex(index)}
             >
-              <img src={src} alt={`Slide ${index}`} loading="lazy" decoding="async" />
+              <img
+                src={src}
+                alt={`Slide ${index}`}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           );
         })}
@@ -717,33 +722,17 @@ export const Plans = ({
 
             {/* === AQUÍ RENDERIZAREMOS EL NUEVO COMPONENTE === */}
             <div className="technical-view-main">
-              {/* Botonera si hay múltiples plantas/vistas */}
-              {selected.planoImages && selected.planoImages.length > 1 && (
-                <div className="tech-tabs-container">
-                  {selected.planoImages.map((_, idx) => {
-                    // Lee el nombre personalizado o usa el automático por defecto
-                    const label =
-                      selected.floorData &&
-                      selected.floorData[idx] &&
-                      selected.floorData[idx].tabLabel
-                        ? selected.floorData[idx].tabLabel
-                        : idx === 0
-                          ? "Planta Baja"
-                          : idx === 1
-                            ? "Planta Alta"
-                            : `Nivel ${idx + 1}`;
-                    return (
-                      <button
-                        key={idx}
-                        onClick={() => setImageIndex(idx)}
-                        className={`tech-tab-button ${imageIndex === idx ? "active" : ""}`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              {/* Contenedor Superior para Botoneras (Plantas y Tipologías) */}
+              <div className="top-tabs-wrapper">
+                {/* Botonera de Tipologías movida a la parte superior */}
+                {(projectName === "Mitre 2695" ||
+                  projectName === "Casas del Río") &&
+                  data.length > 1 && (
+                    <div className="bottom-tabs-container">
+                      {renderTabs(true)}
+                    </div>
+                  )}
+              </div>
 
               <div className="tech-viewport">
                 {/* Capa superpuesta (Izquierda): Ahora es una Foto (Card Azul) */}
@@ -839,19 +828,34 @@ export const Plans = ({
                   </motion.div>
                 </div>
               </div>
-            </div>
 
-            {/* === BOTONERA INFERIOR === */}
-            {(projectName === "Mitre 2695" ||
-              projectName === "Casas del Río") &&
-              data.length > 1 && (
-                <div className="bottom-tabs-container">
-                  <h3 className="bottom-tabs-title">
-                    Explorar otras tipologías
-                  </h3>
-                  {renderTabs(true)}
+              {/* Botonera de Plantas/Niveles movida a la parte inferior */}
+              {selected.planoImages && selected.planoImages.length > 1 && (
+                <div className="tech-tabs-container">
+                  {selected.planoImages.map((_, idx) => {
+                    const label =
+                      selected.floorData &&
+                      selected.floorData[idx] &&
+                      selected.floorData[idx].tabLabel
+                        ? selected.floorData[idx].tabLabel
+                        : idx === 0
+                          ? "Planta Baja"
+                          : idx === 1
+                            ? "Planta Alta"
+                            : `Nivel ${idx + 1}`;
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => setImageIndex(idx)}
+                        className={`tech-tab-button ${imageIndex === idx ? "active" : ""}`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
