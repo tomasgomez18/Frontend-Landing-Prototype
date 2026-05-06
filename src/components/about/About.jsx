@@ -39,13 +39,13 @@ const constructionServices = [
     id: "01",
     title: "MOVIMIENTO DE SUELOS",
     desc: "Excavaciones, nivelaciones, rellenos, terraplenes, defensas, gaviones, canales, hormigones civiles.",
-    image: "./public/img/MovimientoDeSuelos.jpg",
+    image: "./src/assets/molca/MovimientoDeSuelos.jpg",
   },
   {
     id: "02",
     title: "HORMIGONES",
     desc: "Encofrados, armaduras y hormigonado de cualquier tipo de elemento y calidad de hormigón.",
-    image: "./public/img/Hormigonado.jpg",
+    image: "./src/assets/molca/hormigonado.jpg",
   },
   {
     id: "03",
@@ -74,17 +74,17 @@ const devServices = [
   {
     title: "PROYECTOS EN POZO",
     desc: "Inversión accesible con alta valorización. Financiación y opciones de pago disponibles.",
-    image: "./public/img/PROYECTOSENPOZO.jpg",
+    image: "./src/assets/molca/PROYECTOSENPOZO.jpg",
   },
   {
     title: "RESIDENCIAL",
     desc: "Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio.",
-    image: "./public/img/RESIDENCIAL.jpg",
+    image: "./src/assets/molca/RESIDENCIAL.jpg",
   },
   {
     title: "COMERCIAL E INDUSTRIAL",
     desc: "Infraestructura para empresas que buscan operar y crecer.",
-    image: "./public/img/COMERCIALEINDUSTRIAL.jpg",
+    image: "./src/assets/molca/COMERCIALEINDUSTRIAL.jpg",
   },
   {
     title: "GESTIÓN INTEGRAL",
