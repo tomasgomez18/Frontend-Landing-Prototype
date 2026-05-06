@@ -41,7 +41,7 @@ export const AnimatedCounter = ({
   return (
     <>
       {prefix}
-      {count}
+      {count.toLocaleString("es-AR")}
       {suffix}
     </>
   );

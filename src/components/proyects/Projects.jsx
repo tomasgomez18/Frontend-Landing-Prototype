@@ -9,8 +9,12 @@ import {
   Home,
   Layers,
   MapPin,
+  Car,
+  BedDouble,
+  Sprout,
+  Sun,
 } from "lucide-react";
-import { HeroInfoCard } from "../hero/Hero";
+import { HeroInfoCard, AnimatedCounter } from "../hero/Hero";
 import { motion } from "framer-motion";
 import "./Projects.css";
 import Plans from "../plans/Plans";
@@ -227,6 +231,12 @@ export const projectsData = [
       "Ubicado en una de las zonas más tranquilas de San Lorenzo. Un desarrollo residencial pensado para quienes buscan vivir mejor, en equilibrio con la naturaleza, sin resignar confort ni ubicación. Cada metro cuadrado está diseñado para aprovechar la luz natural y potenciar la conexión armónica con el exterior.",
     brochureUrl: CasasDelRioBrochure,
     themeClass: "theme-casadelrio",
+    heroStats: [
+      { icon: "Home", end: 3, suffix: " unidades", label: "Viviendas" },
+      { icon: "Maximize", end: 102, suffix: " m²", label: "Sup. desde" },
+      { icon: "Layers", value: "1 y 2 plantas", label: "Tipología" },
+      { icon: "MapPin", value: "San Lorenzo", label: "Ubicación" },
+    ],
     carouselImages: [CR2, CR3, CR4, CR5, CR6],
     servicios: ["Electricidad", "Agua", "Gas"],
     technicalSpecs: [
@@ -374,6 +384,12 @@ export const projectsData = [
       "Libertad nace como un punto de partida: un lugar estratégico para quienes eligen construir una nueva etapa, con visión, con acción y con propósito. Estos dúplex están pensados para acompañarte en ese camino, donde cada día suma, cada paso cuenta y el futuro se construye desde el presente.",
     brochureUrl: DuplexLibertadBrochure,
     themeClass: "theme-duplex",
+    heroStats: [
+      { icon: "Maximize", end: 87, suffix: ",37 m² total", label: "Superficie" },
+      { icon: "BedDouble", end: 2, suffix: " dorm. · 2 baños", label: "Dormitorios" },
+      { icon: "Sprout", end: 47, suffix: ",92 m²", label: "Jardín" },
+      { icon: "Sun", value: "Galería + estac.", label: "Extras" },
+    ],
     carouselImages: [DL2, DL3, DL4, DL1],
     servicios: ["Electricidad", "Agua"],
     technicalSpecs: [
@@ -459,6 +475,12 @@ export const projectsData = [
       "Ubicado en una zona privilegiada de Salta, Mitre 2695 redefine el concepto de vivir en la ciudad. Un desarrollo diseñado con altos estándares de calidad, espacios luminosos y terminaciones exclusivas para quienes buscan confort, seguridad y cercanía a todo.",
     brochureUrl: EdificioMitreBrochure,
     themeClass: "theme-mitre",
+    heroStats: [
+      { icon: "Home", end: 18, label: "Dptos. (unidades)" },
+      { icon: "Layers", end: 6, label: "Pisos" },
+      { icon: "Car", end: 8, label: "Cocheras cubiertas" },
+      { icon: "Warehouse", end: 18, label: "Bauleras (1 x dpto.)" },
+    ],
     carouselImages: [EM2, EM5, EM4, EM3],
     servicios: [
       "Agua y electricidad",
@@ -723,6 +745,18 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
         return <Layers size={24} strokeWidth={1.5} />;
       case "MapPin":
         return <MapPin size={24} strokeWidth={1.5} />;
+      case "Store":
+        return <Store size={24} strokeWidth={1.5} />;
+      case "Warehouse":
+        return <Warehouse size={24} strokeWidth={1.5} />;
+      case "Car":
+        return <Car size={24} strokeWidth={1.5} />;
+      case "BedDouble":
+        return <BedDouble size={24} strokeWidth={1.5} />;
+      case "Sprout":
+        return <Sprout size={24} strokeWidth={1.5} />;
+      case "Sun":
+        return <Sun size={24} strokeWidth={1.5} />;
       default:
         return <Maximize size={24} strokeWidth={1.5} />;
     }
@@ -731,12 +765,14 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
   if (!stats || stats.length === 0) return null;
 
   return (
-    <div className={`hero-info-card ${themeClass}`}>
+    <div className="hero-info-card">
       {stats.map((s, i) => (
         <div key={i} className="info-item">
           <div className="info-icon-wrapper">{getStatIcon(s.icon)}</div>
           <div className="info-text-wrapper">
-            <span className="info-val">{s.value}</span>
+            <span className="info-val" style={s.value ? { fontSize: "1.8rem" } : {}}>
+              {s.value ? s.value : <AnimatedCounter end={s.end || 0} prefix={s.prefix || ""} suffix={s.suffix || ""} delay={1200} />}
+            </span>
             <span className="info-lab">{s.label}</span>
           </div>
         </div>
@@ -1137,7 +1173,11 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       )}
       {viewingProject && (
         <div className="project-info-card-overlay">
-          <HeroInfoCard />
+          {viewingProject.heroStats ? (
+            <ProjectSpecificInfoCard stats={viewingProject.heroStats} themeClass={viewingProject.themeClass} />
+          ) : (
+            <HeroInfoCard />
+          )}
         </div>
       )}
       {viewingProject?.themeClass === "theme-gps" ? (

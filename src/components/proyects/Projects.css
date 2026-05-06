@@ -1700,6 +1700,20 @@
   z-index: 25; /* Lo coloca por encima de los fondos de colores pero debajo de la navegación */
 }
 
+/* Forzar colores claros y sombras en la tarjeta para no heredar los textos oscuros de la sección */
+.project-info-card-overlay .info-val {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.project-info-card-overlay .info-lab {
+  color: #cbd5e1 !important;
+}
+
+.project-info-card-overlay .info-icon-wrapper {
+  color: #ffffff !important;
+}
+
 /* Excepción para GPS: Lo empujamos al borde derecho de la pantalla para que no tape sus textos más largos */
 .projects-section.theme-gps .project-info-card-overlay {
   right: 40px;
@@ -1734,9 +1748,3 @@
     object-position: center !important; /* Asegura que quede siempre en el medio */
   }
 }
-
-/* =========================================
-   TARJETA DE RESUMEN (STATS) EN PROYECTOS
-========================================= */
-/* Colores dinámicos para los íconos de la tarjeta heredando las clases del Home */
-.hero-info-card.theme-casadelrio .info-icon-wrapper { color: #d9f99d; }
