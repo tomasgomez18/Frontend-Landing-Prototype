@@ -146,7 +146,6 @@ export const Showcase = () => {
         {/* Carrusel Coverflow (Cartas 3D solapadas) */}
         <div className="coverflow-carousel-section">
           <div className="coverflow-header">
-            <span className="coverflow-tag">Proyectos Terminados</span>
             <h2 className="coverflow-section-title">
               Obras que <span>hablan por sí solas</span>
             </h2>

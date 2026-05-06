@@ -10,6 +10,11 @@ import {
 import "./About.css";
 import LogoConstructora from "../../assets/imgLogos/LogoConstructora.jpeg";
 import LogoDesarrolladora from "../../assets/imgLogos/LogoDesarrolladora.jpeg";
+import MovimientoDeSuelosImg from "../../assets/molca/MovimientoDeSuelos.jpg";
+import HormigonadoImg from "../../assets/molca/hormigonado.jpg";
+import ProyectosEnPozoImg from "../../assets/molca/PROYECTOSENPOZO.jpg";
+import ResidencialImg from "../../assets/molca/RESIDENCIAL.jpg";
+import ComercialIndustrialImg from "../../assets/molca/COMERCIALEINDUSTRIAL.jpg";
 
 const pillars = [
   {
@@ -39,13 +44,13 @@ const constructionServices = [
     id: "01",
     title: "MOVIMIENTO DE SUELOS",
     desc: "Excavaciones, nivelaciones, rellenos, terraplenes, defensas, gaviones, canales, hormigones civiles.",
-    image: "./src/assets/molca/MovimientoDeSuelos.jpg",
+    image: MovimientoDeSuelosImg,
   },
   {
     id: "02",
     title: "HORMIGONES",
     desc: "Encofrados, armaduras y hormigonado de cualquier tipo de elemento y calidad de hormigón.",
-    image: "./src/assets/molca/hormigonado.jpg",
+    image: HormigonadoImg,
   },
   {
     id: "03",
@@ -74,17 +79,17 @@ const devServices = [
   {
     title: "PROYECTOS EN POZO",
     desc: "Inversión accesible con alta valorización. Financiación y opciones de pago disponibles.",
-    image: "./src/assets/molca/PROYECTOSENPOZO.jpg",
+    image: ProyectosEnPozoImg,
   },
   {
     title: "RESIDENCIAL",
     desc: "Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio.",
-    image: "./src/assets/molca/RESIDENCIAL.jpg",
+    image: ResidencialImg,
   },
   {
     title: "COMERCIAL E INDUSTRIAL",
     desc: "Infraestructura para empresas que buscan operar y crecer.",
-    image: "./src/assets/molca/COMERCIALEINDUSTRIAL.jpg",
+    image: ComercialIndustrialImg,
   },
   {
     title: "GESTIÓN INTEGRAL",
