@@ -9,7 +9,17 @@ export const Footer = () => {
     <footer className="footer-section">
       <div className="footer-container">
         <div className="footer-top-row">
-          {/* --- Columna Izquierda: Información de Contacto --- */}
+          {/* --- Columna Izquierda: Inversión --- */}
+          <div className="footer-invest-col">
+            <h3 className="footer-invest-title">
+              ¿Querés invertir o saber más sobre un <span>proyecto?</span>
+            </h3>
+            <p className="footer-invest-desc">
+              Consultá financiación y opciones de pago disponibles. Contactanos.
+            </p>
+          </div>
+
+          {/* --- Columna Centro: Información de Contacto --- */}
           <div className="footer-contact-col">
             <div className="footer-info-item">
               <MapPin size={18} className="footer-icon-inline" />
@@ -36,8 +46,8 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* --- Columna Centro: Logo --- */}
-          <div className="footer-logo-col">
+          {/* --- Columna Derecha: Logo y Redes Sociales --- */}
+          <div className="footer-brand-col">
             <img
               src="/img/molca1.png"
               alt="Molca Desarrolladora"
@@ -45,21 +55,20 @@ export const Footer = () => {
               loading="lazy"
               decoding="async"
             />
-          </div>
 
-          {/* --- Columna Derecha: Redes Sociales --- */}
-          <div className="footer-socials-col">
-            <h4 className="footer-socials-title">Seguinos</h4>
-            <div className="footer-socials">
-              <a href="https://www.instagram.com/molcaconstructora/" target="_blank" rel="noreferrer" className="social-link" aria-label="Instagram">
-                <Instagram size={18} />
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social-link" aria-label="Facebook">
-                <Facebook size={18} />
-              </a>
-              <a href="https://www.linkedin.com/company/molca/" target="_blank" rel="noreferrer" className="social-link" aria-label="LinkedIn">
-                <Linkedin size={18} />
-              </a>
+            <div className="footer-socials-wrapper">
+              <h4 className="footer-socials-title">Seguinos</h4>
+              <div className="footer-socials">
+                <a href="https://www.instagram.com/molcaconstructora/" target="_blank" rel="noreferrer" className="social-link" aria-label="Instagram">
+                  <Instagram size={18} />
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social-link" aria-label="Facebook">
+                  <Facebook size={18} />
+                </a>
+                <a href="https://www.linkedin.com/company/molca/" target="_blank" rel="noreferrer" className="social-link" aria-label="LinkedIn">
+                  <Linkedin size={18} />
+                </a>
+              </div>
             </div>
           </div>
         </div>

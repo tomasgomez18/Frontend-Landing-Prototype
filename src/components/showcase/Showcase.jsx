@@ -1,5 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getImageUrl } from "../../utils/cloudinary";
 import "./Showcase.css";
@@ -15,9 +14,10 @@ const projects = [
   {
     id: 1,
     title: "Jumbo",
-    location: "Buenos Aires · Salta",
+    location: "Salta - San Lorenzo",
     category: "Supermercados",
     info: "Obra Nueva",
+    area: "2.200 m²",
     img: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776716571/IMG_4855_copia_1_kopdt6.jpg",
     ),
@@ -28,46 +28,50 @@ const projects = [
     location: "Aeropuertos Argentina 2000, Salta",
     category: "Aeropuerto",
     info: "Remodelación",
+    area: "10.300 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717798/AEROPUERTO_-_6_syhzyl.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994475/AEROP_wygalz.png",
     ),
   },
   {
     id: 3,
     title: "Banco Macro",
-    location: "Salta · Suc. Pellegrini, Batalla de Salta · Jujuy Tilcara",
+    location: "Salta - Suc. Batalla de Salta",
     category: "Banco",
-    info: "Remodelación - Obra Nueva",
+    info: "Obra Nueva",
+    area: "1.200 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717821/IMG_4783_copia_fncpvv.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994474/MACRO_rtpozs.png",
     ),
   },
   {
     id: 4,
     title: "UCASAL",
-    location: "Universidad Católica de Salta",
-    info: "Auditorio - Pileta olímpica - Laboratorio",
+    location: "Salta",
+    info: "Obra Nueva Auditorio y Esc. de Música",
     category: "Universidad",
+    area: "3.112 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717842/WhatsApp_Image_2025-01-23_at_11.10.28_1_tyenbr.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994474/UCASAL_qswigs.png",
     ),
   },
   {
     id: 5,
     title: "YPF",
-    location: "Combustibles del Norte · Las Lajitas, Salta",
+    location: "Las Lajitas, Salta",
     category: "Estación de Servicio",
     info: "Remodelación Total - Obra Nueva",
+    area: "8.000 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717421/WhatsApp_Image_2024-06-28_at_15.46.50_2_r0adlw.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994475/ypf_nsj1if.png",
     ),
   },
   {
     id: 6,
     title: "LMA Ganfeng Lithium",
-    location: "Proyecto Mariana · Salar del Llullaillaco, Salta",
+    location: "Salta - Salar del Llullaillaco",
     category: "Minería de Litio y Energías Renovables",
-    info: "Oficinas Modulares - Oficinas",
+    info: "Edificio de Seguridad, Oficina de Topografía, Oficina de RRHH, Edificio de Camiones y Oficinas modulares.",
     img: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717761/20231205_104151_lb7r8a.jpg",
     ),
@@ -78,35 +82,38 @@ const projects = [
     location: "Salta - Ciudad Judicial",
     category: "Supermercado",
     info: "Obra Nueva",
+    area: "6.500 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717399/mapa_ba_2_pnps5v.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994474/vea_rqwbc0.png",
     ),
   },
   {
     id: 8,
-    title: "Círculo Médico",
-    location: "Salta",
-    category: "Salud",
-    info: "Obra Nueva",
+    title: "Banco ICBC",
+    location: "Salta - Suc. Centro",
+    category: "Banco",
+    info: "Remodelacion Total",
+    area: "1.000 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717886/WhatsApp_Image_2025-01-23_at_13.58.19_1_gfggtr.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994473/ICBC_babwky.png",
     ),
   },
   {
     id: 9,
-    title: "Unión Industrial de Salta",
-    location: "Sede Social - Salta",
+    title: "Petroandina Minería",
+    location: "Salta - San Antonio de los Cobres",
     category: "Social",
-    info: "Obra Nueva",
+    info: "Red Contra Incendio (RCI)",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717761/20231205_104151_lb7r8a.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994473/petroandiina_owekrz.png",
     ),
   },
 ];
 
 export const Showcase = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const sectionRef = useRef(null);
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % projects.length);
@@ -116,24 +123,28 @@ export const Showcase = () => {
     setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
   }, []);
 
-  // Autoplay que se detiene si el usuario pone el ratón encima
   useEffect(() => {
-    if (isHovered) return;
-    const timer = setInterval(nextSlide, 4500);
-    return () => clearInterval(timer);
-  }, [isHovered, nextSlide]);
+    const element = sectionRef.current;
+    if (!element) return;
 
-  const currentProject = projects[currentIndex];
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsSectionVisible(entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="showcase" className="showcase-section">
+    <section
+      id="showcase"
+      className={`showcase-section${isSectionVisible ? " visible" : ""}`}
+      ref={sectionRef}
+    >
       <div className="showcase-container">
         {/* Carrusel Coverflow (Cartas 3D solapadas) */}
-        <div
-          className="coverflow-carousel-section"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
+        <div className="coverflow-carousel-section">
           <div className="coverflow-header">
             <span className="coverflow-tag">Proyectos Terminados</span>
             <h2 className="coverflow-section-title">
@@ -156,7 +167,8 @@ export const Showcase = () => {
                 else if (index === (currentIndex + 2) % total)
                   position = "next2";
 
-                return (
+                const isSlideVisible = position !== "hidden";
+              return (
                   <div
                     key={project.id}
                     className={`coverflow-slide ${position}`}
@@ -164,21 +176,25 @@ export const Showcase = () => {
                       position !== "active" && setCurrentIndex(index)
                     }
                   >
-                    <img
-                      src={project.img}
-                      alt={project.title}
-                      loading={position !== "hidden" ? "eager" : "lazy"}
-                      decoding="async"
-                    />
-                    <div className="coverflow-text-overlay">
-                      <span className="coverflow-meta">
-                        {project.category} • {project.info}
-                      </span>
-                      <h3 className="coverflow-project-title">
-                        {project.title}
-                      </h3>
-                      <p className="coverflow-location">{project.location}</p>
-                    </div>
+                    {isSlideVisible ? (
+                      <>
+                        <img
+                          src={project.img}
+                          alt={project.title}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="coverflow-text-overlay">
+                          <span className="coverflow-meta">
+                            {project.category} • {project.info} {project.area && ` • ${project.area}`}
+                          </span>
+                          <h3 className="coverflow-project-title">
+                            {project.title}
+                          </h3>
+                          <p className="coverflow-location">{project.location}</p>
+                        </div>
+                      </>
+                    ) : null}
                   </div>
                 );
               })}
