@@ -13,24 +13,24 @@ import LogoDesarrolladora from "../../assets/imgLogos/LogoDesarrolladora.jpeg";
 
 const pillars = [
   {
-    image: LogoConstructora,
-    title: "CONSTRUCTORA",
-    desc: "Movimiento de suelos, hormigones, arquitectura, obras industriales y eléctricas. Rigor técnico y plazos.",
+    num: "01",
+    title: "COMPROMISO",
+    desc: "Cumplimos con lo que prometemos. Plazos, calidad y transparencia en cada etapa del proceso son nuestra marca registrada. No hay obra en la que no estemos presentes de principio a fin.",
   },
   {
-    image: LogoDesarrolladora,
-    title: "DESARROLLADORA",
-    desc: "Proyectos residenciales y comerciales desde la concepción hasta la entrega. Valor para inversores.",
+    num: "02",
+    title: "CALIDAD CONSTRUCTIVA",
+    desc: "Materiales seleccionados, procesos auditados bajo norma ISO 9001 y entrega que supera expectativas. Carpintería DVH, porcelanato, granito, artefactos de primera linea: sin atajos.",
   },
   {
-    icon: ShieldCheck,
-    title: "CERTIFICADA ISO 9001",
-    desc: "Sistema de gestión de calidad auditado por Bureau Veritas. Mejora continua garantizada.",
+    num: "03",
+    title: "VISIÓN DE DESARROLLO",
+    desc: "No construimos solo metros cuadrados. Desarrollamos proyectos con propuesta de valor clara, retorno sostenible y una experiancia auténtica para quienes eligen vivir o invertir en MOLCA.",
   },
   {
-    icon: MapPin,
+    num: "04",
     title: "PRESENCIA NACIONAL",
-    desc: "Jujuy, Salta, Tucumán, Buenos Aires, La Pampa, Corrientes, Santiago del Estero y Mendoza.",
+    desc: "Nuestra huella se extiende desde el norte hasta el centro del país. En cada provincia dejamos algo más que obras: dejamos compromiso, conocimiento del territorio y una forma responsable de hacer.",
   },
 ];
 
@@ -39,13 +39,13 @@ const constructionServices = [
     id: "01",
     title: "MOVIMIENTO DE SUELOS",
     desc: "Excavaciones, nivelaciones, rellenos, terraplenes, defensas, gaviones, canales, hormigones civiles.",
-    image: "/img/MovimientoDeSuelos.jpg",
+    image: "./public/img/MovimientoDeSuelos.jpg",
   },
   {
     id: "02",
     title: "HORMIGONES",
     desc: "Encofrados, armaduras y hormigonado de cualquier tipo de elemento y calidad de hormigón.",
-    image: "/img/Hormigonado.jpg",
+    image: "./public/img/Hormigonado.jpg",
   },
   {
     id: "03",
@@ -74,19 +74,17 @@ const devServices = [
   {
     title: "PROYECTOS EN POZO",
     desc: "Inversión accesible con alta valorización. Financiación y opciones de pago disponibles.",
-    image:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80",
+    image: "./public/img/PROYECTOSENPOZO.jpg",
   },
   {
     title: "RESIDENCIAL",
     desc: "Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio.",
-    image:
-      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+    image: "./public/img/RESIDENCIAL.jpg",
   },
   {
     title: "COMERCIAL E INDUSTRIAL",
-    desc: "Locales, depósitos y planta libre. Infraestructura para empresas que buscan operar y crecer.",
-    image: "/img/ComercialEIntegral.jpg",
+    desc: "Infraestructura para empresas que buscan operar y crecer.",
+    image: "./public/img/COMERCIALEINDUSTRIAL.jpg",
   },
   {
     title: "GESTIÓN INTEGRAL",
@@ -107,50 +105,51 @@ export const About = () => {
     <section id="nosotros" className="about-section">
       {/* SECCIÓN SUPERIOR: PILARES */}
       <div className="about-top-container">
-        <motion.div
-          className="about-intro"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="about-tag">Quiénes Somos</span>
-          <h2 className="about-main-title">
-            UNA EMPRESA QUE <br />
-            <span>construye confianza</span>
-          </h2>
-          <div className="title-underline"></div>
-          <p className="about-p">
-            En MOLCA ejecutamos desarrollos sólidos y eficientes, cuidando cada
-            detalle del proceso: desde el diseño hasta la experiencia final de
-            quienes eligen vivir o trabajar en nuestros proyectos.
-          </p>
-        </motion.div>
+        <div className="about-header-split">
+          <motion.div
+            className="about-title-col"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="about-tag">NUESTROS PILARES</span>
+            <h2 className="about-main-title">
+              LO QUE NOS <br />
+              <span>define como empresa</span>
+            </h2>
+            <div className="title-underline"></div>
+          </motion.div>
+          <motion.div
+            className="about-desc-col"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <p className="about-p">
+              Cada proyecto que llevamos adelante está guiado por valores que no
+              negociamos. La seriedad en el compromiso, la calidad en la
+              ejecución y la visión de largo plazo nos permiten construir
+              relaciones de confianza con clientes, inversores y socios en todo
+              el país.
+            </p>
+          </motion.div>
+        </div>
 
-        <div className="about-pillars-grid">
+        <motion.div
+          className="about-pillars-grid"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+        >
           {pillars.map((p, i) => (
             <div key={i} className="pillar-card">
-              <div className="pillar-icon">
-                {p.image ? (
-                  <img 
-                    src={p.image} 
-                    alt={p.title} 
-                    style={{ 
-                      width: "85%", 
-                      height: "85%", 
-                      objectFit: "contain", 
-                      mixBlendMode: "lighten",
-                      filter: "grayscale(100%) contrast(200%)"
-                    }} 
-                  />
-                ) : (
-                  p.icon && <p.icon size={24} />
-                )}
-              </div>
+              <div className="pillar-icon">{p.num}</div>
               <h3>{p.title}</h3>
               <p>{p.desc}</p>
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* SECCIÓN DE ÁREAS (REDISEÑADA) */}
@@ -194,7 +193,8 @@ export const About = () => {
                 </h3>
                 <p className="area-type-desc">
                   Ejecutamos obras con equipos técnicos especializados, rigor en
-                  plazos y costos, y control de calidad en cada etapa. De la excavación al detalle de terminación.
+                  plazos y costos, y control de calidad en cada etapa. De la
+                  excavación al detalle de terminación.
                 </p>
               </div>
             </div>
@@ -216,7 +216,7 @@ export const About = () => {
                   <span className="service-number">{s.id}</span>
                   <div className="service-content">
                     <h4>{s.title}</h4>
-                    <p>{s.desc}</p>
+                    <p className="service-desc">{s.desc}</p>
                   </div>
                 </div>
               ))}
@@ -262,7 +262,8 @@ export const About = () => {
                 </h3>
                 <p className="area-type-desc">
                   Desarrollamos proyectos residenciales y comerciales desde la
-                  concepción hasta la entrega, con propuesta de valor definida para inversores y compradores finales.
+                  concepción hasta la entrega, con propuesta de valor definida
+                  para inversores y compradores finales.
                 </p>
               </div>
             </div>
@@ -284,7 +285,7 @@ export const About = () => {
                   <div className="service-dot"></div>
                   <div className="service-content">
                     <h4>{s.title}</h4>
-                    <p>{s.desc}</p>
+                    <p className="service-desc">{s.desc}</p>
                   </div>
                 </div>
               ))}
