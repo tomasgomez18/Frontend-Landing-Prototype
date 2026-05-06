@@ -613,19 +613,44 @@
 
 .gps-bottom-card {
   position: relative;
-  overflow: hidden;
   height: 400px;
+  perspective: 1000px; /* Da la profundidad para que el giro se vea en 3D */
   border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
 }
 
-.gps-bottom-card img {
+.gps-bottom-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Efecto hover en PC y al hacer Tap en celulares */
+.gps-bottom-card:hover .gps-bottom-card-inner,
+.gps-bottom-card:active .gps-bottom-card-inner {
+  transform: rotateY(180deg);
+}
+
+.gps-bottom-card-front,
+.gps-bottom-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  overflow: hidden; /* Evita que la imagen se salga del marco al hacer zoom */
+}
+
+.gps-bottom-card-front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
-.gps-bottom-card:hover img {
+.gps-bottom-card:hover .gps-bottom-card-front img {
   transform: scale(1.05);
 }
 
@@ -636,6 +661,39 @@
   display: flex;
   align-items: flex-end;
   padding: 30px;
+}
+
+.gps-bottom-card-back {
+  transform: rotateY(180deg); /* El dorso nace volteado */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+  transform-style: preserve-3d; /* Le dice al navegador que respete las profundidades */
+}
+
+.gps-bottom-card-back img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4) blur(4px); /* Aumentamos de 0.2 a 0.4 para que se note más la foto */
+  z-index: 0;
+  transform: translateZ(-1px); /* Empuja la foto hacia el fondo */
+}
+
+.gps-bottom-card-back p {
+  position: relative;
+  z-index: 10;
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+  transform: translateZ(30px); /* Empuja el texto hacia adelante para que no lo tapen */
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
 }
 
 .gps-bottom-card-title {
