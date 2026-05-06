@@ -171,7 +171,6 @@ export const Gallery = () => {
     <section id="galeria" className="gallery-section">
       <div className="gallery-container">
         <div className="gallery-header">
-          <span className="gallery-tag">Galería Exclusiva</span>
           <h2 className="gallery-title">
             Descubre <span>Nuestros Espacios</span>
           </h2>

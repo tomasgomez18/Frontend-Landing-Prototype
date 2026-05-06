@@ -1164,7 +1164,6 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
           ) : (
             <>
               <div className="projects-header">
-                <span className=" subtitle">Portfolio</span>
                 <h2 className="title">
                   Desarrollos <span>que marcan la diferencia</span>
                 </h2>

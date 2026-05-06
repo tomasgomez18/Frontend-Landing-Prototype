@@ -60,7 +60,7 @@
 .projects-header .title {
   font-size: clamp(2rem, 4vw, 3.5rem);
   color: #0f172a; /* Título oscuro */
-  margin-top: 10px;
+  margin-top: 0; /* Eliminamos el margen superior que lo empujaba hacia abajo */
   letter-spacing: -2px;
 }
 
