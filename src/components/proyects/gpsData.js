@@ -71,10 +71,10 @@ export const gpsProject = {
 
   // ESTADÍSTICAS INDEPENDIENTES PARA EL HERO DEL PROYECTO
   heroStats: [
-    { icon: "Store", end: 16, label: "Locales (109-223 m²)" },
-    { icon: "Warehouse", end: 28, label: "Depósitos (128-416 m²)" },
-    { icon: "Layers", end: 1301, suffix: " m²", label: "Planta libre x planta" },
-    { icon: "Car", end: 70, prefix: "+", label: "Lugares de Estac." },
+    { icon: "Store", value: "109-223 m²", label: " 16 Locales" },
+    { icon: "Warehouse", value: "128-416 m²", label: " 28 Depósitos " },
+    { icon: "Layers", end: 1301, suffix: " m²", label: "Planta libre" },
+    { icon: "Car", end: 70, prefix: "+", label: "Estacionamientos" },
   ],
 
   // SECCIÓN 02: Características
@@ -257,9 +257,10 @@ export const gpsProject = {
   mapData: {
     locationDesc:
       "Se alza sobre la colectora de la Circunvalación Oeste, en el corredor productivo que conecta a la ciudad con las principales rutas y zonas industriales.",
-    mapImage: GPS_ubicacion,
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3248.743873743724!2d-65.492722!3d-24.821418400000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941be9ae5beb24c9%3A0xdba08d296affc9fe!2sGPS!5e1!3m2!1ses-419!2sar!4v1778097035310!5m2!1ses-419!2sar",
     linkUrl:
-      "https://www.google.com/maps/place/GPS/@-24.8214184,-65.492722,753m/data=!3m2!1e3!4b1!4m6!3m5!1s0x941be9ae5beb24c9:0xdba08d296affc9fe!8m2!3d-24.8214184!4d-65.492722!16s%2Fg%2F11m6r0f459?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" /* <--- REEMPLAZÁ ESTO CON EL LINK REAL DE GOOGLE MAPS */,
+      "https://www.google.com/maps/place/GPS/@-24.8214184,-65.492722,753m/data=!3m2!1e3!4b1!4m6!3m5!1s0x941be9ae5beb24c9:0xdba08d296affc9fe!8m2!3d-24.8214184!4d-65.492722!16s%2Fg%2F11m6r0f459?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
     points: [
       { name: "Aeropuerto", time: "10 min", icon: "Navigation" },
       { name: "Centro de Salta", time: "8 min", icon: "Factory" },

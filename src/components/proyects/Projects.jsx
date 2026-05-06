@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -386,7 +387,7 @@ export const projectsData = [
     themeClass: "theme-duplex",
     heroStats: [
       { icon: "Maximize", end: 87, suffix: ",37 m² total", label: "Superficie" },
-      { icon: "BedDouble", end: 2, suffix: " dorm. · 2 baños", label: "Dormitorios" },
+      { icon: "BedDouble", end: 2, suffix: " dormitorio 2 baños", label: "Ambientes" },
       { icon: "Sprout", end: 47, suffix: ",92 m²", label: "Jardín" },
       { icon: "Sun", value: "Galería + estac.", label: "Extras" },
     ],
@@ -769,11 +770,11 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
       {stats.map((s, i) => (
         <div key={i} className="info-item">
           <div className="info-icon-wrapper">{getStatIcon(s.icon)}</div>
-          <div className="info-text-wrapper">
-            <span className="info-val" style={s.value ? { fontSize: "1.8rem" } : {}}>
+          <div className="info-text-wrapper" style={{ display: "flex", flexDirection: "column" }}>
+            <span className="info-val" style={{ fontSize: "1.15rem", fontWeight: "800", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "2px", lineHeight: 1.1 }}>{s.label}</span>
+            <span className="info-lab" style={{ fontSize: "0.85rem", fontWeight: "500", lineHeight: 1.1, textTransform: "lowercase" }}>
               {s.value ? s.value : <AnimatedCounter end={s.end || 0} prefix={s.prefix || ""} suffix={s.suffix || ""} delay={1200} />}
             </span>
-            <span className="info-lab">{s.label}</span>
           </div>
         </div>
       ))}
@@ -784,6 +785,16 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
 // --- VISTA EXCLUSIVA PARA GPS (Diseño Industrial Brutalista) ---
 const GpsCustomView = ({ project, onBack }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [iframeContainer, setIframeContainer] = useState(null);
+
+  useEffect(() => {
+    // Buscamos el contenedor del mapa estático para inyectarle el iframe interactivo
+    const timer = setTimeout(() => {
+      const container = document.querySelector('.gps-master-container .map-frame');
+      if (container) setIframeContainer(container);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, []);
 
   const getBottomCardIcon = (iconName) => {
     switch (iconName) {
@@ -1074,7 +1085,21 @@ const GpsCustomView = ({ project, onBack }) => {
 
       {/* Mapa Location */}
       {project.mapData && (
-        <Location customData={project.mapData} isProjectView={true} />
+        <div className="gps-location-wrapper-standard">
+          <Location customData={project.mapData} isProjectView={true} />
+          {iframeContainer && createPortal(
+            <iframe
+              src={project.mapData.embedUrl}
+              width="100%"
+              height="100%"
+              style={{ border: 0, position: 'absolute', top: 0, left: 0, zIndex: 10 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>,
+            iframeContainer
+          )}
+        </div>
       )}
     </div>
   );
