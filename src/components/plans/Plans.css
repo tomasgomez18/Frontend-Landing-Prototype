@@ -446,7 +446,8 @@ justify-content: space-around;
 .tech-tabs-container {
   display: flex;
   gap: 10px;
-  margin-bottom: 40px;
+  margin-top: 30px;
+  margin-bottom: 10px;
   background: rgba(148, 147, 147, 0.297); /* Efecto difuminado base */
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
@@ -782,26 +783,35 @@ justify-content: space-around;
   .tech-info-grid { flex-direction: column; } /* Apila las listas para que no se aprieten */
 }
   
+/* Contenedor Superior para Botoneras (Plantas y Tipologías) */
+.top-tabs-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  width: 100%;
+  padding: 0 20px;
+  z-index: 20;
+}
+
 /* =========================================
-   BOTONERA INFERIOR DE TIPOLOGÍAS
+   BOTONERA DE TIPOLOGÍAS (AHORA SUPERIOR)
 ========================================= */
 .bottom-tabs-container {
-  width: 100%;
+  width: auto;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  padding: 20px 20px 40px;
+  padding: 0;
   gap: 20px;
   z-index: 20;
 }
 
 .bottom-tabs-title {
-  font-size: 1.2rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 700;
-  margin-bottom: 5px;
+  display: none;
 }
 
 .bottom-tabs-container .detail-tab-btn {

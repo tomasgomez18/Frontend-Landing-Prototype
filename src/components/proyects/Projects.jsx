@@ -297,6 +297,7 @@ export const projectsData = [
       {
         id: 102,
         tipo: "TIPOLOGÍA B",
+        vendida: true,
         subtitle: "Casa de 1 Planta",
         sup: "141,78 m²",
         dormitorios: "2",
@@ -336,6 +337,7 @@ export const projectsData = [
       {
         id: 103,
         tipo: "TIPOLOGÍA C",
+        vendida: true,
         subtitle: "Casa de 1 Planta",
         sup: "141,84 m²",
         dormitorios: "2",
@@ -1199,7 +1201,10 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       {viewingProject && (
         <div className="project-info-card-overlay">
           {viewingProject.heroStats ? (
-            <ProjectSpecificInfoCard stats={viewingProject.heroStats} themeClass={viewingProject.themeClass} />
+            <ProjectSpecificInfoCard
+              stats={viewingProject.heroStats}
+              themeClass={viewingProject.themeClass}
+            />
           ) : (
             <HeroInfoCard />
           )}
