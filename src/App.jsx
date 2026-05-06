@@ -14,25 +14,27 @@ export const App = () => {
     window.scrollTo(0, 0);
 
     const lenis = new Lenis({
-      duration: 1.0, 
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-    })
-    window.lenis = lenis; 
-    
-    // Forzamos a Lenis a anclarse arriba inmediatamente
+    });
+    window.lenis = lenis;
+
     lenis.scrollTo(0, { immediate: true });
 
-    function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-    requestAnimationFrame(raf)
+    let rafId;
+    const loop = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(loop);
+    };
+    rafId = requestAnimationFrame(loop);
+
     return () => {
-      lenis.destroy()
+      if (rafId) cancelAnimationFrame(rafId);
+      lenis.destroy();
       window.lenis = null;
-    }
-  }, [])
+    };
+  }, []);
 
   return (
     <main>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import "./Gallery.css";
 import { getImageUrl } from "../../utils/cloudinary";
@@ -142,16 +142,30 @@ export const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
-    if (selectedImage || isHovered) return;
+    const element = sectionRef.current;
+    if (!element) return;
 
-    // Avanza a la siguiente imagen de forma fluida cada 4 segundos
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsSectionVisible(entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (selectedImage || isHovered || !isSectionVisible) return;
+
     const interval = setInterval(() => {
       setActiveIndex((current) => (current + 1) % galleryImages.length);
-    }, 1300);
+    }, 4000);
     return () => clearInterval(interval);
-  }, [selectedImage, isHovered]);
+  }, [selectedImage, isHovered, isSectionVisible]);
 
   useEffect(() => {
     if (selectedImage) {
@@ -169,7 +183,7 @@ export const Gallery = () => {
 
   return (
     <section id="galeria" className="gallery-section">
-      <div className="gallery-container">
+      <div className="gallery-container" ref={sectionRef}>
         <div className="gallery-header">
           <h2 className="gallery-title">
             Descubre <span>Nuestros Espacios</span>

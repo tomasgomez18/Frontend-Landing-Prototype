@@ -6,18 +6,27 @@ export const WhatsAppButton = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      // Mostrar el botón después de scrollear 500px (al pasar el Hero)
-      if (window.scrollY > 500) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
+    let ticking = false;
+
+    const updateVisibility = () => {
+      const visible = window.scrollY > 500;
+      setIsVisible((current) => {
+        if (current === visible) return current;
+        return visible;
+      });
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateVisibility);
+        ticking = true;
       }
     };
 
-    toggleVisibility(); // Comprobar posición inicial por si se recarga la página
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Limpiamos el número para que sea solo dígitos (requerido por la API de wa.me)

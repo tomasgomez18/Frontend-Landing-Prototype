@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -6,6 +6,9 @@ import {
   Store,
   Warehouse,
   Maximize,
+  Home,
+  Layers,
+  MapPin,
 } from "lucide-react";
 import { HeroInfoCard } from "../hero/Hero";
 import { motion } from "framer-motion";
@@ -1184,6 +1187,8 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                     <img
                       src={starProject.headerImage || starProject.image}
                       alt={starProject.name}
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="star-status">{starProject.status}</div>
                   </div>
@@ -1222,6 +1227,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                             alt={`Logo ${project.name}`}
                             className="card-logo"
                             loading="lazy"
+                            decoding="async"
                           />
                         )}
                         <h3>{project.name}</h3>
