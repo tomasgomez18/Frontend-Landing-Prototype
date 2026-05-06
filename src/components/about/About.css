@@ -7,12 +7,8 @@
 
 .about-tag {
   display: inline-block;
-  padding: 8px 20px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50px;
-  font-size: 12px;
+  border-radius: 0px;
+  font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 3px;
   margin-bottom: 20px;
@@ -24,6 +20,12 @@
   max-width: 1300px;
   margin: 0 auto 80px;
   padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.about-header-split {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 60px;
@@ -44,7 +46,8 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-weight: 800;
+  font-weight: 600;
+  font-size: 2.5rem;
   display: block;
 }
 
@@ -59,14 +62,14 @@
   color: #94a3b8;
   line-height: 1.7;
   font-size: 1.1rem;
-  margin-bottom: 20px;
-  max-width: 550px;
+  margin: 0;
+  max-width: 100%;
 }
 
 /* --- Pillars Grid --- */
 .about-pillars-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
@@ -86,15 +89,12 @@
 .pillar-icon {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, rgba(59, 109, 180, 0.3), rgba(59, 109, 180, 0.1));
-  border: 1px solid rgba(59, 109, 180, 0.3);
-  border-radius: 14px;
-  color: #93c5fd;
+  color: #93c4fd5e;
   margin-bottom: 15px;
   transition: all 0.3s ease;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
 }
 
 .pillar-card h3 {
@@ -116,27 +116,40 @@
 /* Iluminar los textos y el icono al hacer hover en la sección Quiénes Somos */
 .pillar-card:hover h3,
 .pillar-card:hover p {
-  color: #ffffff !important;
+  color: #ffffffe4 !important;
   text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.9), 0px 2px 5px rgba(0, 0, 0, 0.8) !important;
 }
 
 .pillar-card:hover .pillar-icon {
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.4);
-  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+  color: #ffffff6d !important;
+  text-shadow: 0px 4px 15px rgba(255, 255, 255, 0.356);
 }
 
 /* --- Responsive --- */
 @media (max-width: 1024px) {
-  .about-top-container {
+  .about-header-split {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+  .about-pillars-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 768px) {
   .about-main-title { font-size: 2.2rem; }
   .about-pillars-grid { grid-template-columns: 1fr; }
+  
+  /* Centrar el título, etiqueta y línea en celulares */
+  .about-title-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .about-desc-col {
+    text-align: center;
+  }
 }
 
 /* --- Nueva Sección de Áreas Divididas --- */
@@ -268,7 +281,10 @@
   margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
+  max-height: 100px;
+  opacity: 1;
+  overflow: hidden;
 }
 
 .service-content p {
@@ -276,7 +292,10 @@
   font-size: 0.95rem;
   line-height: 1.5;
   margin: 0;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
 }
 
 /* --- EFECTO IMAGEN EN HOVER --- */
@@ -314,9 +333,22 @@
 }
 
 /* Iluminar los textos y el punto al hacer hover para que resalten sobre la imagen */
-.service-card-modern:hover .service-number,
-.service-card-modern:hover .service-content h4,
+.service-card-modern:hover .service-number {
+  color: #ffffff !important;
+  text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.9), 0px 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Ocultar el título en hover */
+.service-card-modern:hover .service-content h4 {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+}
+
+/* Revelar la descripción en hover */
 .service-card-modern:hover .service-content p {
+  max-height: 150px;
+  opacity: 1;
   color: #ffffff !important;
   text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.9), 0px 2px 5px rgba(0, 0, 0, 0.8) !important;
 }
@@ -355,5 +387,21 @@
   }
   .area-type-title {
     font-size: 1.8rem;
+  }
+  
+  /* Desactivar el movimiento lateral de la tarjeta en celulares para mejorar el rendimiento */
+  .service-card-modern:hover {
+    transform: none;
+  }
+  
+  /* Desactivar todas las animaciones de transición en celulares para que el cambio de texto e imagen sea instantáneo y no ralentice */
+  .service-card-modern,
+  .service-content h4,
+  .service-content p,
+  .service-hover-bg,
+  .service-hover-overlay,
+  .service-number,
+  .service-dot {
+    transition: none !important;
   }
 }

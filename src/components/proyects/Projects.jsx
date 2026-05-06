@@ -7,6 +7,7 @@ import {
   Warehouse,
   Maximize,
 } from "lucide-react";
+import { HeroInfoCard } from "../hero/Hero";
 import { motion } from "framer-motion";
 import "./Projects.css";
 import Plans from "../plans/Plans";
@@ -707,6 +708,40 @@ export const projectsData = [
   },
 ];
 
+// --- COMPONENTE SEGURO: Tarjeta de Resumen (Solo si hay datos) ---
+const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
+  const getStatIcon = (iconName) => {
+    switch (iconName) {
+      case "Maximize":
+        return <Maximize size={24} strokeWidth={1.5} />;
+      case "Home":
+        return <Home size={24} strokeWidth={1.5} />;
+      case "Layers":
+        return <Layers size={24} strokeWidth={1.5} />;
+      case "MapPin":
+        return <MapPin size={24} strokeWidth={1.5} />;
+      default:
+        return <Maximize size={24} strokeWidth={1.5} />;
+    }
+  };
+
+  if (!stats || stats.length === 0) return null;
+
+  return (
+    <div className={`hero-info-card ${themeClass}`}>
+      {stats.map((s, i) => (
+        <div key={i} className="info-item">
+          <div className="info-icon-wrapper">{getStatIcon(s.icon)}</div>
+          <div className="info-text-wrapper">
+            <span className="info-val">{s.value}</span>
+            <span className="info-lab">{s.label}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 // --- VISTA EXCLUSIVA PARA GPS (Diseño Industrial Brutalista) ---
 const GpsCustomView = ({ project, onBack }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -720,15 +755,20 @@ const GpsCustomView = ({ project, onBack }) => {
       case "Maximize":
         return <Maximize size={28} />;
       default:
+        // Si es el logo de Locales Comerciales, le aplicamos zoom para compensar el margen blanco de la foto
+        const isLocales = iconName.includes("Logogps1");
+
         return (
           <img
             src={iconName}
             alt="icono"
             style={{
-              width: "35px",
-              height: "35px",
+              width: "40px" /* Las hacemos apenas más grandes a todas */,
+              height: "40px",
               objectFit: "contain",
-              borderRadius: "4px",
+              transform: isLocales
+                ? "scale(1.4)"
+                : "none" /* Zoom del 40% solo al primer logo */,
             }}
           />
         );
@@ -962,16 +1002,30 @@ const GpsCustomView = ({ project, onBack }) => {
                   damping: 10,
                 }}
               >
-                <img src={card.image} alt={card.title} loading="lazy" />
-                <div className="gps-bottom-card-overlay">
-                  <h3 className="gps-bottom-card-title">
-                    {card.icon && (
-                      <span className="gps-bottom-card-icon">
-                        {getBottomCardIcon(card.icon)}
-                      </span>
-                    )}
-                    {card.title}
-                  </h3>
+                <div className="gps-bottom-card-inner">
+                  {/* CARA FRONTAL */}
+                  <div className="gps-bottom-card-front">
+                    <img src={card.image} alt={card.title} loading="lazy" />
+                    <div className="gps-bottom-card-overlay">
+                      <h3 className="gps-bottom-card-title">
+                        {card.icon && (
+                          <span className="gps-bottom-card-icon">
+                            {getBottomCardIcon(card.icon)}
+                          </span>
+                        )}
+                        {card.title}
+                      </h3>
+                    </div>
+                  </div>
+                  {/* CARA TRASERA (DORSO) */}
+                  <div className="gps-bottom-card-back">
+                    <img
+                      src={card.image}
+                      alt={`${card.title} fondo`}
+                      loading="lazy"
+                    />
+                    <p>{card.desc}</p>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -989,6 +1043,7 @@ const GpsCustomView = ({ project, onBack }) => {
 
 export const Projects = ({ isViewingProject, onProjectView }) => {
   const [viewingProject, setViewingProject] = useState(null);
+  const [showMobileBackBtn, setShowMobileBackBtn] = useState(false);
 
   useEffect(() => {
     if (isViewingProject === false) {
@@ -1003,6 +1058,34 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     return () =>
       window.removeEventListener("closeProjectView", handleCloseProject);
   }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (viewingProject) {
+        const section = document.getElementById("proyecto");
+        if (section) {
+          const rect = section.getBoundingClientRect();
+          // Muestra el botón cuando scrolleamos 300px hacia abajo del inicio del proyecto
+          if (rect.top < -300) {
+            setShowMobileBackBtn(true);
+          } else {
+            setShowMobileBackBtn(false);
+          }
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [viewingProject]);
+
+  useEffect(() => {
+    if (viewingProject) {
+      document.body.classList.add("project-open-mobile");
+    } else {
+      document.body.classList.remove("project-open-mobile");
+    }
+    return () => document.body.classList.remove("project-open-mobile");
+  }, [viewingProject]);
 
   const handleViewProject = (project) => {
     setViewingProject(project);
@@ -1040,6 +1123,20 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       className={`projects-section ${viewingProject ? "is-viewing-details " + viewingProject.themeClass : ""}`}
       style={viewingProject?.themeClass === "theme-gps" ? { padding: 0 } : {}}
     >
+      {viewingProject && (
+        <button
+          className={`mobile-floating-back-btn ${showMobileBackBtn ? "show-btn" : ""}`}
+          onClick={handleBack}
+          aria-label="Volver a Proyectos"
+        >
+          <ChevronLeft size={20} /> Volver a Proyectos
+        </button>
+      )}
+      {viewingProject && (
+        <div className="project-info-card-overlay">
+          <HeroInfoCard />
+        </div>
+      )}
       {viewingProject?.themeClass === "theme-gps" ? (
         <GpsCustomView project={viewingProject} onBack={handleBack} />
       ) : (
@@ -1067,9 +1164,9 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
           ) : (
             <>
               <div className="projects-header">
-                <span className="subtitle">Portfolio</span>
+                <span className=" subtitle">Portfolio</span>
                 <h2 className="title">
-                  Desarrollos que <span>marcan la diferencia</span>
+                  Desarrollos <span>que marcan la diferencia</span>
                 </h2>
               </div>
 
@@ -1148,4 +1245,3 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
     </section>
   );
 };
-export default Projects;

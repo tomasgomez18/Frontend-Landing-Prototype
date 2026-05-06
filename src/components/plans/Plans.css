@@ -438,7 +438,7 @@ justify-content: space-around;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 0 80px 0;
+  padding: 20px 0 30px 0;
   font-family: 'Inter', sans-serif;
 }
 
@@ -782,6 +782,108 @@ justify-content: space-around;
   .tech-info-grid { flex-direction: column; } /* Apila las listas para que no se aprieten */
 }
   
+/* =========================================
+   BOTONERA INFERIOR DE TIPOLOGÍAS
+========================================= */
+.bottom-tabs-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px 40px;
+  gap: 20px;
+  z-index: 20;
+}
+
+.bottom-tabs-title {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.bottom-tabs-container .detail-tab-btn {
+  background: transparent;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Colores para Casas del Río */
+.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn {
+  border: 1px solid rgba(93, 99, 43, 0.3);
+  color: #5D632B;
+}
+.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn.active {
+  background: #5D632B !important;
+  color: #ffffff !important;
+}
+.projects-section.theme-casadelrio .bottom-tabs-title {
+  color: #5D632B;
+}
+
+/* Colores para Edificio Mitre */
+.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn {
+  border: 1px solid rgba(93, 77, 74, 0.3);
+  color: #5d4d4a;
+}
+.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn.active {
+  background: #5d4d4a !important;
+  color: #ffffff !important;
+}
+.projects-section.theme-mitre .bottom-tabs-title {
+  color: #5d4d4a;
+}
+
+/* Ajuste de dropdown options para que se vea bien sobre fondo claro (bottom) */
+.bottom-tabs-container .dropdown-options {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+.bottom-tabs-container .dropdown-options .detail-tab-btn {
+  border: none !important; /* Quitamos el borde en las opciones del dropdown */
+  color: #475569 !important;
+}
+
+.projects-section.theme-mitre .bottom-tabs-container .dropdown-options .detail-tab-btn:hover,
+.projects-section.theme-mitre .bottom-tabs-container .dropdown-options .detail-tab-btn.active {
+  background: #5d4d4a !important;
+  color: #ffffff !important;
+}
+
+/* Tooltip de Disponible / Vendida para la botonera inferior */
+.bottom-tabs-container .detail-tab-btn::after {
+  content: attr(data-status);
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 6px 12px;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.bottom-tabs-container .detail-tab-btn.is-sold::after { background: #dc2626; color: white; }
+.bottom-tabs-container .detail-tab-btn.is-available::after { background: #10b981; color: white; }
+.bottom-tabs-container .detail-tab-btn:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 768px) { .bottom-tabs-container .detail-tab-btn::after { display: none; } }
+
 .lightbox-overlay {
   position: fixed;
   top: 0;
@@ -855,4 +957,60 @@ justify-content: space-around;
   .lightbox-nav.prev { left: 10px; }
   .lightbox-nav.next { right: 10px; }
   .lightbox-close { top: 15px; right: 15px; }
+
+  .bottom-tabs-title {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  /* === AJUSTES DE BOTONERAS (TABS) EN CELULARES === */
+  /* Casas del Río: Uno debajo del otro */
+  .projects-section.theme-casadelrio .planos-tabs {
+    flex-direction: column !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 10px !important;
+  }
+  .projects-section.theme-casadelrio .planos-tabs > .detail-tab-btn {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+
+  /* Edificio Mitre: Lado a lado (50% cada uno) */
+  .projects-section.theme-mitre .planos-tabs {
+    flex-wrap: nowrap !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 10px !important;
+  }
+  .projects-section.theme-mitre .planos-tabs > .detail-tab-btn,
+  .projects-section.theme-mitre .planos-tabs > .custom-dropdown-hover {
+    flex: 1;
+    width: 50% !important;
+    box-sizing: border-box !important;
+  }
+  .projects-section.theme-mitre .planos-tabs > .detail-tab-btn,
+  .projects-section.theme-mitre .planos-tabs > .custom-dropdown-hover > .dropdown-selected-btn {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 10px 5px !important;
+    font-size: 0.75rem !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Alinear el menú desplegable hacia la izquierda para que no se corte en la pantalla */
+  .projects-section.theme-mitre .custom-dropdown-hover .dropdown-options {
+    left: auto !important;
+    right: 0 !important;
+    min-width: 180px; /* Asegura que el texto entre perfecto */
+  }
 }

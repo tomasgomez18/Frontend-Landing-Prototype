@@ -123,16 +123,19 @@ export const gpsProject = {
       title: "Locales Comerciales",
       image: GPS4,
       icon: "/img/Logogps1.jpeg",
+      desc: "Más que un local, un ecosistema donde la actividad comercial y el movimiento del complejo se retroalimentan, potenciando la atención al cliente y la relevancia de su negocio en la zona.",
     },
     {
       title: "Depósitos",
       image: GPS5,
       icon: "/img/LogoGps2.jpeg",
+      desc: "Ofrecemos espacios versátiles que facilitan la organización interna y aseguran la fluidez operativa, convirtiéndose en el aliado estratégico para la expansión de su empresa.",
     },
     {
       title: "Planta Libre",
       image: GPS15,
       icon: "/img/LogoGps3.jpeg",
+      desc: "Un punto clave dentro del complejo diseñado para desplegar proyectos comerciales o de servicios de manera flexible, permitiendo una configuración a medida según los objetivos de expansión de cada empresa.",
     },
   ],
 

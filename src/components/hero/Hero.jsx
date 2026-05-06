@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Award, Square, Building2, MapPin } from "lucide-react";
+import { Award, Square, Building2, MapPin, FileText } from "lucide-react";
 import "./Hero.css";
+import BrochurePdf from "../../assets/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
 
-const AnimatedCounter = ({
+export const AnimatedCounter = ({
   end,
   duration = 2000,
   prefix = "",
@@ -46,6 +47,46 @@ const AnimatedCounter = ({
   );
 };
 
+export const HeroInfoCard = () => {
+  return (
+    <div className="hero-info-card" aria-label="Estadísticas de la empresa">
+      <div className="info-item">
+        <div className="info-icon-wrapper">
+          <Award size={24} strokeWidth={1.5} />
+        </div>
+        <div className="info-text-wrapper">
+          <span className="info-val">
+            <AnimatedCounter prefix="+ " end={20} delay={1200} />
+          </span>
+          <span className="info-lab">Años de experiencia</span>
+        </div>
+      </div>
+      <div className="info-item">
+        <div className="info-icon-wrapper">
+          <Building2 size={24} strokeWidth={1.5} />
+        </div>
+        <div className="info-text-wrapper">
+          <span className="info-val">
+            <AnimatedCounter prefix="+ " end={250} delay={1200} />
+          </span>
+          <span className="info-lab">Proyectos Ejecutados</span>
+        </div>
+      </div>
+      <div className="info-item">
+        <div className="info-icon-wrapper">
+          <Square size={24} strokeWidth={1.5} />
+        </div>
+        <div className="info-text-wrapper">
+          <span className="info-val">
+            <AnimatedCounter prefix="+ " end={450} suffix="k" delay={1200} />
+          </span>
+          <span className="info-lab">m² Construidos</span>
+        </div>
+      </div> 
+    </div>
+  );
+};
+
 export const Hero = ({
   variant = "default",
   showInfoCard = true,
@@ -58,15 +99,6 @@ export const Hero = ({
       videoRef.current.playbackRate = 0.75;
     }
   }, [autoplayVideo]);
-  const scrollToSection = (sectionId) => {
-    if (window.lenis) {
-      window.lenis.scrollTo(`#${sectionId}`, { offset: 0, duration: 1 });
-    } else {
-      document
-        .getElementById(sectionId)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <section id="inicio" className={`hero-section hero-section--${variant}`}>
@@ -111,55 +143,18 @@ export const Hero = ({
             <span>Salta, Argentina</span>
           </div>
           <div className="hero-btns-wrapper">
-            <button
-              className="btn-main"
-              onClick={() => scrollToSection("proyecto")}
-              aria-label="Explorar portfolio"
+            <a
+              href={BrochurePdf}
+              download="Brochure_MOLCA.pdf"
+              className="detail-brochure-btn"
+              aria-label="Descargar Brochure"
+              style={{ textDecoration: "none", width: "fit-content" }}
             >
-              Explorar Portfolio
-            </button>
+              <FileText size={18} /> Descargar Brochure
+            </a>
           </div>
         </div>
-        {showInfoCard && (
-          <div
-            className="hero-info-card"
-            aria-label="Estadísticas de la empresa"
-          >
-            <div className="info-item">
-              <div className="info-icon-wrapper">
-                <Award size={24} strokeWidth={1.5} />
-              </div>
-              <div className="info-text-wrapper">
-                <span className="info-val">
-                  <AnimatedCounter prefix="+ " end={20} delay={1200} />
-                </span>
-                <span className="info-lab">Años de Trayectoria</span>
-              </div>
-            </div>
-            <div className="info-item">
-              <div className="info-icon-wrapper">
-                <Building2 size={24} strokeWidth={1.5} />
-              </div>
-              <div className="info-text-wrapper">
-                <span className="info-val">
-                  <AnimatedCounter prefix="+ " end={250} delay={1200} />
-                </span>
-            <span className="info-lab">Proyectos Entregados</span>
-              </div>
-            </div>
-            <div className="info-item">
-              <div className="info-icon-wrapper">
-                <Square size={24} strokeWidth={1.5} />
-              </div>
-              <div className="info-text-wrapper">
-                <span className="info-val">
-                  <AnimatedCounter prefix="+ " end={450000} delay={1200} />
-                </span>
-            <span className="info-lab">Metros Cuadrados Construidos</span>
-              </div>
-            </div> 
-          </div>
-        )}
+        {showInfoCard && <HeroInfoCard />}
       </div>
       <div className="hero-scroll-line" aria-label="Indicador de scroll">
         <span>MOLCA DESARROLLADORA.</span>

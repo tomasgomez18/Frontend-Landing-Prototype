@@ -95,8 +95,17 @@ export const Plans = ({
   const [zoomedData, setZoomedData] = useState(null);
 
   const [imageIndex, setImageIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isBottomDropdownOpen, setIsBottomDropdownOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.innerWidth <= 768 : false,
+  );
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   // --- Variantes para la animación del banner ---
   const heroContentVariants = {
@@ -186,16 +195,6 @@ export const Plans = ({
     setImageIndex(0);
   }, [selected]);
 
-  useEffect(() => {
-    const planoImgs = selected.planoImages || [selected.img];
-    if (isPaused || zoomedData || planoImgs.length <= 1) return;
-
-    const interval = setInterval(() => {
-      setImageIndex((prev) => (prev + 1) % planoImgs.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [isPaused, zoomedData, selected]);
-
   // --- Función para renderizar los iconos dinámicos de la distribución ---
   const getFeatureIcon = (name) => {
     switch (name) {
@@ -260,6 +259,7 @@ export const Plans = ({
   const handleTabClick = (u) => {
     setSelected(u);
     setIsDropdownOpen(false);
+    setIsBottomDropdownOpen(false);
     scrollToViewer();
   };
 
@@ -277,6 +277,95 @@ export const Plans = ({
       );
     }
     return texto; // Si es otro texto (ej. "Planta Baja"), lo deja normal
+  };
+
+  const renderTabs = (isBottom = false) => {
+    const isDropOpen = isBottom ? isBottomDropdownOpen : isDropdownOpen;
+    const setIsDropOpen = isBottom
+      ? setIsBottomDropdownOpen
+      : setIsDropdownOpen;
+
+    return (
+      <div
+        className="planos-tabs"
+        style={{
+          display: "flex",
+          gap: "15px",
+          flexWrap: "wrap",
+          overflow: "visible",
+          justifyContent: isBottom ? "center" : "flex-start",
+        }}
+      >
+        {projectName === "Mitre 2695" ? (
+          <>
+            {data
+              .filter((u) => !u.tipo.toLowerCase().includes("tipolog"))
+              .map((u) => (
+                <button
+                  key={u.id}
+                  className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""}`}
+                  onClick={() => handleTabClick(u)}
+                >
+                  {formatTipologia(u.tipo)}
+                </button>
+              ))}
+
+            {data.filter((u) => u.tipo.toLowerCase().includes("tipolog"))
+              .length > 0 &&
+              (() => {
+                const dropdownTabs = data.filter((u) =>
+                  u.tipo.toLowerCase().includes("tipolog"),
+                );
+                const isDropdownSelected = dropdownTabs.some(
+                  (u) => u.id === selected.id,
+                );
+
+                return (
+                  <div
+                    className={`custom-dropdown-hover ${isDropOpen ? "is-open" : ""}`}
+                  >
+                    <button
+                      className={`tab-btn detail-tab-btn dropdown-selected-btn ${isDropdownSelected ? "active" : ""}`}
+                      onClick={() => setIsDropOpen(!isDropOpen)}
+                    >
+                      TIPOLOGÍAS
+                      <ChevronDown
+                        size={18}
+                        style={{ transition: "transform 0.3s" }}
+                        className="dropdown-arrow"
+                      />
+                    </button>
+
+                    <div className="dropdown-options">
+                      {dropdownTabs.map((u) => (
+                        <button
+                          key={u.id}
+                          className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""} ${u.vendida ? "is-sold" : "is-available"}`}
+                          data-status={u.vendida ? "VENDIDA" : "DISPONIBLE"}
+                          onClick={() => handleTabClick(u)}
+                        >
+                          {formatTipologia(u.tipo)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+          </>
+        ) : (
+          data.map((u) => (
+            <button
+              key={u.id}
+              className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""} ${u.vendida ? "is-sold" : "is-available"}`}
+              data-status={u.vendida ? "VENDIDA" : "DISPONIBLE"}
+              onClick={() => handleTabClick(u)}
+            >
+              {formatTipologia(u.tipo)}
+            </button>
+          ))
+        )}
+      </div>
+    );
   };
 
   return (
@@ -322,89 +411,7 @@ export const Plans = ({
           )}
 
           <motion.div variants={textVariants} className="detail-hero-tabs">
-            <div
-              className="planos-tabs"
-              style={{
-                display: "flex",
-                gap: "15px",
-                flexWrap: "wrap",
-                overflow: "visible",
-              }}
-            >
-              {projectName === "Mitre 2695" ? (
-                <>
-                  {/* 1. Botones generales independientes (Ej: MITRE 2695) */}
-                  {data
-                    .filter((u) => !u.tipo.toLowerCase().includes("tipolog"))
-                    .map((u) => (
-                      <button
-                        key={u.id}
-                        className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""}`}
-                        onClick={() => handleTabClick(u)}
-                      >
-                        {formatTipologia(u.tipo)}
-                      </button>
-                    ))}
-
-                  {/* 2. Dropdown exclusivo de Tipologías para Edificio Mitre */}
-                  {data.filter((u) => u.tipo.toLowerCase().includes("tipolog"))
-                    .length > 0 &&
-                    (() => {
-                      const dropdownTabs = data.filter((u) =>
-                        u.tipo.toLowerCase().includes("tipolog"),
-                      );
-                      const isDropdownSelected = dropdownTabs.some(
-                        (u) => u.id === selected.id,
-                      );
-
-                      return (
-                        <div
-                          className={`custom-dropdown-hover ${isDropdownOpen ? "is-open" : ""}`}
-                        >
-                          <button
-                            className={`tab-btn detail-tab-btn dropdown-selected-btn ${isDropdownSelected ? "active" : ""}`}
-                            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                          >
-                            TIPOLOGÍAS
-                            <ChevronDown
-                              size={18}
-                              style={{ transition: "transform 0.3s" }}
-                              className="dropdown-arrow"
-                            />
-                          </button>
-
-                          <div className="dropdown-options">
-                            {dropdownTabs.map((u) => (
-                              <button
-                                key={u.id}
-                                className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""} ${u.vendida ? "is-sold" : "is-available"}`}
-                                data-status={
-                                  u.vendida ? "VENDIDA" : "DISPONIBLE"
-                                }
-                                onClick={() => handleTabClick(u)}
-                              >
-                                {formatTipologia(u.tipo)}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })()}
-                </>
-              ) : (
-                /* Renderizado normal para Casas del Río, Dúplex Libertad, etc. */
-                data.map((u) => (
-                  <button
-                    key={u.id}
-                    className={`tab-btn detail-tab-btn ${selected.id === u.id ? "active" : ""} ${u.vendida ? "is-sold" : "is-available"}`}
-                    data-status={u.vendida ? "VENDIDA" : "DISPONIBLE"}
-                    onClick={() => handleTabClick(u)}
-                  >
-                    {formatTipologia(u.tipo)}
-                  </button>
-                ))
-              )}
-            </div>
+            {renderTabs(false)}
             {brochureUrl ? (
               <a
                 href={brochureUrl}
@@ -474,10 +481,10 @@ export const Plans = ({
         <AnimatePresence mode="wait">
           <motion.div
             key={selected.id}
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: isMobile ? 1 : 0, x: isMobile ? 0 : 20 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.4 }}
+            exit={{ opacity: isMobile ? 1 : 0, x: isMobile ? 0 : -20 }}
+            transition={{ duration: isMobile ? 0 : 0.4 }}
             className={`planos-content ${selected.tipo.toLowerCase().includes("tipolog") ? "is-tipologia" : "is-general"} ${selected.tipo
               .toLowerCase()
               .replace(/\s+/g, "-")
@@ -724,11 +731,7 @@ export const Plans = ({
                 </div>
               )}
 
-              <div
-                className="tech-viewport"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-              >
+              <div className="tech-viewport">
                 {/* Capa superpuesta (Izquierda): Ahora es una Foto (Card Azul) */}
                 <div className="tech-specs-wrapper">
                   <div className="tech-specs-overlay">
@@ -794,9 +797,15 @@ export const Plans = ({
                   <motion.div
                     key={`axo-${selected.id}-${imageIndex}`}
                     className="tech-axo-overlay"
-                    initial={{ opacity: 0, x: 60 }}
+                    initial={{
+                      opacity: isMobile ? 1 : 0,
+                      x: isMobile ? 0 : 60,
+                    }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                    transition={{
+                      duration: isMobile ? 0 : 0.6,
+                      delay: isMobile ? 0 : 0.2,
+                    }}
                   >
                     <img
                       src={
@@ -817,6 +826,18 @@ export const Plans = ({
                 </div>
               </div>
             </div>
+
+            {/* === BOTONERA INFERIOR === */}
+            {(projectName === "Mitre 2695" ||
+              projectName === "Casas del Río") &&
+              data.length > 1 && (
+                <div className="bottom-tabs-container">
+                  <h3 className="bottom-tabs-title">
+                    Explorar otras tipologías
+                  </h3>
+                  {renderTabs(true)}
+                </div>
+              )}
           </motion.div>
         </AnimatePresence>
       </div>

@@ -85,8 +85,10 @@
               opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
               z-index 0.6s;
   cursor: pointer;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  will-change: transform, opacity; /* Le avisa a la placa de video que prepare la animación con anticipación */
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
 }
 
 /* Overlay súper ligero para reemplazar filter: brightness() */
@@ -143,24 +145,11 @@
   pointer-events: none;
 }
 
-.coverflow-slide:not(.active):hover {
-  opacity: 0.8;
-}
-
-/* Agregamos el zoom a la imagen de todas las cards al hacer hover */
-.coverflow-slide:not(.active):hover img {
-  transform: scale(1.05);
-}
-
 .coverflow-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.coverflow-slide.active img {
-  transform: scale(1.05);
 }
 
 .coverflow-text-overlay {
@@ -275,16 +264,20 @@
 }
 
 .clients-ticker-title {
-  display: inline-block;
-  padding: 8px 20px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #94a3b8;
-  margin-bottom: 50px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #f1f5f9;
+  line-height: 1.1;
+  margin: 0 0 50px 0;
+  text-align: center;
+}
+
+.clients-ticker-title span {
+  background: linear-gradient(135deg, #ffffff, #3b6db4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .clients-ticker {
@@ -322,9 +315,11 @@
   padding-right: 150px;
   flex-shrink: 0;
   animation: scrollTicker 50s linear infinite;
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  animation-play-state: paused;
+}
+
+.showcase-section.visible .clients-ticker-track {
+  animation-play-state: running;
 }
 
 .client-logo {
@@ -334,8 +329,6 @@
   align-items: center;
   flex-shrink: 0;
   transition: transform 0.3s ease;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
 }
 
 .client-logo img {
@@ -380,25 +373,46 @@
   }
   
   .coverflow-wrapper {
-    height: 450px;
+    height: 380px; /* Reducimos la altura del carrusel */
   }
   .coverflow-slide {
-    width: 300px;
-    height: 400px;
+    width: 240px; /* Hacemos las tarjetas más angostas */
+    height: 340px; /* Y más bajas para que entren en celulares chicos */
   }
   .coverflow-slide.prev {
-    transform: translateX(-45%) scale(0.8) translateZ(-50px) rotateY(5deg);
+    transform: translateX(-40%) scale(0.8) translateZ(-50px) rotateY(5deg);
   }
   .coverflow-slide.next {
-    transform: translateX(45%) scale(0.8) translateZ(-50px) rotateY(-5deg);
+    transform: translateX(40%) scale(0.8) translateZ(-50px) rotateY(-5deg);
   }
   .coverflow-slide.prev2 {
-    transform: translateX(-80%) scale(0.6) translateZ(-100px) rotateY(8deg);
+    transform: translateX(-75%) scale(0.6) translateZ(-100px) rotateY(8deg);
   }
   .coverflow-slide.next2 {
-    transform: translateX(80%) scale(0.6) translateZ(-100px) rotateY(-8deg);
+    transform: translateX(75%) scale(0.6) translateZ(-100px) rotateY(-8deg);
+  }
+  .coverflow-text-overlay {
+    padding: 25px; /* Reducimos el padding interno para ganar espacio en la tarjeta chica */
+  }
+  .coverflow-meta {
+    font-size: 10px; /* Reducimos la categoría y metros cuadrados */
+    margin-bottom: 6px;
+  }
+  .coverflow-project-title {
+    font-size: 1.3rem; /* Ajustamos el título en proporción al resto */
+    margin-bottom: 6px;
+  }
+  .coverflow-location {
+    font-size: 0.85rem; /* Reducimos el texto de la ubicación */
   }
   .coverflow-nav-btn {
-    display: none;
+    width: 40px;
+    height: 40px;
+  }
+  .coverflow-nav-btn.prev {
+    left: 5px; /* Pegado al borde izquierdo de la pantalla */
+  }
+  .coverflow-nav-btn.next {
+    right: 5px; /* Pegado al borde derecho de la pantalla */
   }
 }
