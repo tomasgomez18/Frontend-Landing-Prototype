@@ -1710,3 +1710,33 @@
     display: none; /* Se oculta en móviles para no tapar los títulos, igual que en el Home */
   }
 }
+
+/* =========================================
+   AJUSTE DE ESPACIO PARA LA SECCIÓN UBICACIÓN (MAPA)
+========================================= */
+.projects-section.is-viewing-details .location-section {
+  padding-top: 20px !important; /* Reduce el espacio enorme que había entre los planos y el mapa */
+}
+
+@media (max-width: 768px) {
+  .projects-section.is-viewing-details .location-section {
+    padding-top: 0px !important; /* Aún menos espacio en celulares para un flujo más rápido */
+  }
+
+  /* Ajuste para que el mapa de ubicación se vea completo y centrado en celulares (Excluyendo GPS) */
+  .projects-section.is-viewing-details:not(.theme-gps) .map-container {
+    width: 100% !important; /* Ocupa todo el ancho disponible */
+   
+    height: 450px !important; /* Le damos más altura para que sea más rectangular */
+  }
+  .projects-section.is-viewing-details:not(.theme-gps) .static-map-image {
+    object-fit: cover !important; /* 'cover' elimina el margen blanco dejando la imagen a borde completo */
+    object-position: center !important; /* Asegura que quede siempre en el medio */
+  }
+}
+
+/* =========================================
+   TARJETA DE RESUMEN (STATS) EN PROYECTOS
+========================================= */
+/* Colores dinámicos para los íconos de la tarjeta heredando las clases del Home */
+.hero-info-card.theme-casadelrio .info-icon-wrapper { color: #d9f99d; }
