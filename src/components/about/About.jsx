@@ -111,7 +111,7 @@ export const About = () => {
           >
             <span className="about-tag">NUESTROS PILARES</span>
             <h2 className="about-main-title">
-              LO QUE NOS <br />
+              Lo que nos <br />
               <span>define como empresa</span>
             </h2>
             <div className="title-underline"></div>
