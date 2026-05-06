@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
   Home,
-  Building2,
   MapPin,
   Image,
   Users,
   Trophy,
+  PencilRuler,
 } from "lucide-react";
 import "./Navbar.css";
 
@@ -18,13 +18,13 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
     if (isViewingProject) {
       return [
         { id: "inicio-back", label: "Inicio", icon: Home },
-        { id: "proyecto", label: "Detalle", icon: Building2 },
+        { id: "proyectos-back", label: "Proyectos", icon: PencilRuler },
         { id: "ubicacion", label: "Ubicación", icon: MapPin },
       ];
     }
     return [
       { id: "inicio", label: "Inicio", icon: Home },
-      { id: "proyecto", label: "Proyectos", icon: Building2 },
+        { id: "proyecto", label: "Proyectos", icon: PencilRuler },
       { id: "galeria", label: "Galería", icon: Image },
       { id: "nosotros", label: "Nosotros", icon: Users },
       { id: "showcase", label: "Terminados", icon: Trophy },
@@ -35,7 +35,9 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
 
   useEffect(() => {
     sections.forEach(section => {
-      const id = section.id === "inicio-back" ? "proyecto" : section.id;
+      let id = section.id;
+      if (section.id === "inicio-back") id = "proyecto"; // Mantiene la lógica original para el scroll-spy
+      // "proyectos-back" funciona como un botón puro de redirección por lo que no requiere modificar su id
       sectionRefs.current[section.id] = document.getElementById(id);
     });
   }, [sections]);
@@ -82,22 +84,28 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
   }, [sections]);
 
   const scrollToSection = (sectionId) => {
-    if (sectionId === "inicio-back") {
+    if (sectionId === "inicio-back" || sectionId === "proyectos-back") {
       if (setIsViewingProject) setIsViewingProject(false);
       // Disparamos un evento global para forzar el cierre del detalle
       window.dispatchEvent(new Event("closeProjectView"));
+      
+      // Definimos a dónde tiene que escrollear después de cerrar el proyecto
+      const targetId = sectionId === "inicio-back" ? "inicio" : "proyecto";
+
       setTimeout(() => {
         if (window.lenis) {
-          window.lenis.scrollTo("#inicio", {
+          window.lenis.scrollTo(`#${targetId}`, {
             offset: 0,
             duration: 1,
             immediate: false,
           });
         } else {
           document
-            .getElementById("inicio")
+            .getElementById(targetId)
             ?.scrollIntoView({ behavior: "smooth" });
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (targetId === "inicio") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
         }
       }, 100);
       return;
