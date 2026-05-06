@@ -80,7 +80,7 @@ export const Footer = () => {
               &copy; {currentYear} Molca Desarrolladora. Todos los derechos
               reservados.
             </p>
-            <a href="https://wa.me/5493813905024" target="_blank" rel="noreferrer" className="footer-developer">
+            <a target="_blank" rel="noreferrer" className="footer-developer">
               Desarrollo Web by <span>NexusCode</span>
             </a>
           </div>
