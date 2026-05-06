@@ -1,5 +1,9 @@
 import { getImageUrl } from "../../utils/cloudinary";
 import GpsBrochure from "../../assets/pdf/MOLCA-Brochure-GPS-v2.pdf";
+import imgFondoGps from "../../assets/imgLogos/imgFondoGps.jpeg";
+import PlanoGps from "../../assets/molca/PlanoGps.png";
+import imgCajasGps from "../../assets/molca/cajasGps.jpeg";
+import imgCamarasGps from "../../assets/molca/imgCamarasGps.jpeg";
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
 const GPS1 = getImageUrl(
@@ -68,6 +72,7 @@ export const gpsProject = {
   description:
     "Nace como una infraestructura pensada para las empresas que buscan progreso y organizar su logística. Un complejo donde depósitos, locales y servicios se integran para convertirse en la base operativa de negocios que buscan expandirse",
   brochureUrl: GpsBrochure,
+  planoModalImg: PlanoGps,
 
   // ESTADÍSTICAS INDEPENDIENTES PARA EL HERO DEL PROYECTO
   heroStats: [
@@ -83,19 +88,19 @@ export const gpsProject = {
       id: "01",
       titulo: "Ecosistema Corporativo Integral",
       desc: "Fusionamos locales comerciales de primer nivel con depósitos estratégicos.",
-      img: GPS3,
+      img: imgCajasGps,
     },
     {
       id: "02",
       titulo: "Paseo Comercial y Polo Gastronómico",
       desc: "Un espacio vibrante diseñado para convertirse en el nuevo punto de encuentro.",
-      img: GPS4,
+      img: imgFondoGps,
     },
     {
       id: "03",
       titulo: "Seguridad y gestión profesional",
       desc: "Complejo privado con seguridad 24 hs, control de accesos y monitoreo.",
-      img: GPS5,
+      img: imgCamarasGps,
     },
     {
       id: "04",
@@ -108,15 +113,15 @@ export const gpsProject = {
   // NUEVA GALERÍA DE FOTOS HORIZONTAL
   featuresGallery: [
     {
-      image: GPS9,
+      image: imgCajasGps,
       text: "Ecosistema Corporativo Integral",
     },
     {
-      image: GPS12,
+      image: imgFondoGps,
       text: "Paseo Comercial y Polo Gastronómico",
     },
     {
-      image: GPS10,
+      image: imgCamarasGps,
       text: "Seguridad y gestión profesional",
     },
     {
@@ -148,7 +153,7 @@ export const gpsProject = {
   ],
 
   // SECCIÓN NUEVA: Resumen / Stats
-  resumenBg: GPS8,
+  resumenBg: imgFondoGps,
   resumenCards: [
     {
       icon: GPS_ICON_PNG,

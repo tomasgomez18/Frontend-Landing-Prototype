@@ -801,6 +801,7 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
 const GpsCustomView = ({ project, onBack }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [iframeContainer, setIframeContainer] = useState(null);
+  const [showPlanoModal, setShowPlanoModal] = useState(false);
 
   useEffect(() => {
     // Buscamos el contenedor del mapa estático para inyectarle el iframe interactivo
@@ -945,7 +946,6 @@ const GpsCustomView = ({ project, onBack }) => {
 
       <div
         className="gps-etapas-row"
-        style={{ backgroundImage: `url(${project.resumenBg})` }}
       >
         <div className="gps-etapas-overlay"></div>
         <div className="gps-etapas-left">
@@ -985,6 +985,14 @@ const GpsCustomView = ({ project, onBack }) => {
               transition={{ delay: 0.4, duration: 0.6 }}
             >
               <p>{project.etapasDesc}</p>
+            {project.planoModalImg && (
+              <button 
+                className="gps-etapas-btn" 
+                onClick={() => setShowPlanoModal(true)}
+              >
+                <Maximize size={18} /> Ver Detalle de Planta
+              </button>
+            )}
             </motion.div>
           )}
         </div>
@@ -1115,6 +1123,20 @@ const GpsCustomView = ({ project, onBack }) => {
             iframeContainer
           )}
         </div>
+      )}
+
+      {/* Modal para visualizar el Plano GPS en pantalla completa */}
+      {showPlanoModal && createPortal(
+        <div className="lightbox-overlay" onClick={() => setShowPlanoModal(false)}>
+          <button className="lightbox-close" onClick={() => setShowPlanoModal(false)}>×</button>
+          <img
+            src={project.planoModalImg}
+            alt="Detalle de Planta GPS"
+            className="lightbox-image"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>,
+        document.body
       )}
     </div>
   );

@@ -111,15 +111,24 @@
   display: flex;
   position: relative;
   min-height: 700px;
-  background-size: cover;
-  background-position: center;
+  background-color: var(--gps-dark);
+}
+
+/* Marca de agua idéntica a la del carrusel para continuar el diseño */
+.gps-etapas-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/molca_iso1.png');
+  background-repeat: repeat;
+  background-size: 60px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .gps-etapas-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.8) 40%, rgba(26,26,26,0.2) 100%);
-  z-index: 1;
+  display: none;
 }
 
 .gps-etapas-left {
@@ -199,6 +208,28 @@
   font-size: 1.2rem; /* <-- ACÁ MANEJÁS EL TAMAÑO EN PC */
   line-height: 1.6;
   max-width: 480px;
+}
+
+.gps-etapas-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 12px 24px;
+  background-color: transparent;
+  border: 1px solid var(--gps-red);
+  color: var(--gps-white);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gps-etapas-btn:hover {
+  background-color: var(--gps-red);
 }
 
 /* --- SECCIONES DE TIPOLOGÍA (G / P / S) --- */
@@ -456,6 +487,10 @@
     margin: 10px auto 20px auto;
     font-size: 1rem; /* Tamaño corregido para celular */
     max-width: 90%;
+  }
+  .gps-etapas-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* Ajustes Resumen para no estirar el fondo */
