@@ -145,7 +145,7 @@ export const Hero = ({
           <div className="hero-btns-wrapper">
             <a
               href={BrochurePdf}
-              download="Brochure_MOLCA.pdf"
+              download="MOLCA-BrochureInstitucional.pdf"
               className="detail-brochure-btn"
               aria-label="Descargar Brochure"
               style={{ textDecoration: "none", width: "fit-content" }}
