@@ -112,6 +112,7 @@ const projects = [
 
 export const Showcase = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -136,6 +137,12 @@ export const Showcase = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (isHovered || !isSectionVisible) return;
+    const timer = setInterval(nextSlide, 4500);
+    return () => clearInterval(timer);
+  }, [isHovered, isSectionVisible, nextSlide]);
+
   return (
     <section
       id="showcase"
@@ -144,7 +151,11 @@ export const Showcase = () => {
     >
       <div className="showcase-container">
         {/* Carrusel Coverflow (Cartas 3D solapadas) */}
-        <div className="coverflow-carousel-section">
+        <div
+          className="coverflow-carousel-section"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
           <div className="coverflow-header">
             <h2 className="coverflow-section-title">
               Obras que <span>hablan por sí solas</span>
@@ -240,7 +251,7 @@ export const Showcase = () => {
                     <img
                       src={client.imgLogo}
                       alt={`Cliente ${i + 1}`}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                     />
                   </div>

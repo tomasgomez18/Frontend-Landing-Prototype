@@ -1,12 +1,4 @@
 import { motion } from "motion/react";
-import {
-  Building,
-  Monitor,
-  ShieldCheck,
-  MapPin,
-  Hammer,
-  Building2,
-} from "lucide-react";
 import "./About.css";
 import LogoConstructora from "../../assets/imgLogos/LogoConstructora.jpeg";
 import LogoDesarrolladora from "../../assets/imgLogos/LogoDesarrolladora.jpeg";
@@ -172,6 +164,8 @@ export const About = () => {
             <img
               src={LogoConstructora}
               alt=""
+              loading="lazy"
+              decoding="async"
               aria-hidden="true"
               style={{
                 position: "absolute",
@@ -215,6 +209,8 @@ export const About = () => {
                     src={s.image}
                     alt={s.title}
                     className="service-hover-bg"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="service-hover-overlay"></div>
 
@@ -241,6 +237,8 @@ export const About = () => {
             <img
               src={LogoDesarrolladora}
               alt=""
+              loading="lazy"
+              decoding="async"
               aria-hidden="true"
               style={{
                 position: "absolute",
@@ -284,6 +282,8 @@ export const About = () => {
                     src={s.image}
                     alt={s.title}
                     className="service-hover-bg"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="service-hover-overlay"></div>
 

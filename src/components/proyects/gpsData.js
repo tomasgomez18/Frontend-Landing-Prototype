@@ -69,6 +69,14 @@ export const gpsProject = {
     "Nace como una infraestructura pensada para las empresas que buscan progreso y organizar su logística. Un complejo donde depósitos, locales y servicios se integran para convertirse en la base operativa de negocios que buscan expandirse",
   brochureUrl: GpsBrochure,
 
+  // ESTADÍSTICAS INDEPENDIENTES PARA EL HERO DEL PROYECTO
+  heroStats: [
+    { icon: "Store", end: 16, label: "Locales (109-223 m²)" },
+    { icon: "Warehouse", end: 28, label: "Depósitos (128-416 m²)" },
+    { icon: "Layers", end: 1301, suffix: " m²", label: "Planta libre x planta" },
+    { icon: "Car", end: 70, prefix: "+", label: "Lugares de Estac." },
+  ],
+
   // SECCIÓN 02: Características
   caracteristicas: [
     {

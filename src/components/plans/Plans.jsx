@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
@@ -28,17 +28,52 @@ import {
 } from "lucide-react";
 import "./Plans.css";
 
+const heroContentVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const textVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.2, 0.8, 0.2, 1] },
+  },
+};
+
 // --- Componente: Carrusel Centrado (Cover Flow) ---
 const ProjectCarousel = ({ images, isSold }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isCarouselVisible, setIsCarouselVisible] = useState(false);
+  const carouselRef = useRef(null);
 
   useEffect(() => {
-    if (!images || images.length === 0) return;
+    const element = carouselRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsCarouselVisible(entry.isIntersecting),
+      { threshold: 0.2 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!images || images.length === 0 || !isCarouselVisible) return;
     const interval = setInterval(() => {
       setActiveIndex((current) => (current + 1) % images.length);
     }, 4000);
     return () => clearInterval(interval);
-  }, [images]);
+  }, [images, isCarouselVisible]);
 
   if (!images || images.length === 0) return null;
 
@@ -47,7 +82,7 @@ const ProjectCarousel = ({ images, isSold }) => {
     setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
 
   return (
-    <div className="project-detail-carousel">
+    <div className="project-detail-carousel" ref={carouselRef}>
       <button className="pd-nav-btn prev" onClick={handlePrev}>
         <ChevronLeft size={24} />
       </button>
@@ -66,7 +101,7 @@ const ProjectCarousel = ({ images, isSold }) => {
               className={`pd-slide ${position}`}
               onClick={() => setActiveIndex(index)}
             >
-              <img src={src} alt={`Slide ${index}`} />
+              <img src={src} alt={`Slide ${index}`} loading="lazy" decoding="async" />
             </div>
           );
         })}
@@ -106,27 +141,6 @@ export const Plans = ({
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  // --- Variantes para la animación del banner ---
-  const heroContentVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const textVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.2, 0.8, 0.2, 1] },
-    },
-  };
 
   // Tarjetas editables por defecto
   const defaultSpecs = [
