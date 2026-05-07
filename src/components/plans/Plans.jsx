@@ -773,6 +773,8 @@ export const Plans = ({
                       }
                       alt="Especificaciones Visuales"
                       className="clickable-img"
+                      loading="eager"
+                      decoding="sync"
                       onClick={() =>
                         setZoomedData({
                           images: selected.specsImages || [
@@ -809,15 +811,13 @@ export const Plans = ({
                       }
                       initial={{
                         opacity: 0,
-                        filter:
-                          "blur(8px) drop-shadow(0px 5px 15px rgba(0,0,0,0.1))",
                       }}
                       animate={{
                         opacity: 1,
-                        filter:
-                          "blur(0px) drop-shadow(0px 5px 15px rgba(0,0,0,0.1))",
                       }}
                       transition={{ duration: 0.8, ease: "easeInOut" }}
+                      loading="eager"
+                      decoding="sync"
                     />
                   </div>
                 </div>
@@ -845,6 +845,8 @@ export const Plans = ({
                       }
                       alt="Vista Axonométrica"
                       className="clickable-img"
+                      loading="eager"
+                      decoding="sync"
                       onClick={() =>
                         setZoomedData({
                           images: selected.axonometriaImages || [selected.img],

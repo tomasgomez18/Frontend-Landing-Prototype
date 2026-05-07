@@ -492,6 +492,8 @@ justify-content: space-around;
   height: 100%;
   object-fit: cover; /* Probá cambiar la palabra 'cover' por 'contain' si querés que la foto se vea 100% entera */
   object-position: center; /* Asegura que el foco esté siempre en el medio */
+  transform: translateZ(0); /* Fuerza aceleración por hardware en Safari */
+  -webkit-transform: translateZ(0);
 }
 
 .tech-info-grid {
@@ -582,6 +584,8 @@ justify-content: space-around;
   height: 100%;
   object-fit: contain; /* Evita que la imagen pierda su proporción */
   filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 /* Axonometría (Derecha) */
@@ -624,6 +628,8 @@ justify-content: space-around;
   height: 100%;
   object-fit: cover; /* Llena el 100% de la tarjeta eliminando espacios a los lados */
   object-position: center; /* Mantiene el centro de la imagen siempre enfocado */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .clickable-img {
