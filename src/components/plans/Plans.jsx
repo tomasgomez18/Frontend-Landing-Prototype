@@ -279,14 +279,14 @@ export const Plans = ({
   const scrollToSpecs = () => {
     setTimeout(() => {
       if (window.lenis) {
-        window.lenis.scrollTo("#especificaciones-section", {
-          offset: -80,
+        window.lenis.scrollTo("#botonera-inferior", {
+          offset: -25,
           duration: 0.8,
         });
       } else {
-        const element = document.getElementById("especificaciones-section");
+        const element = document.getElementById("botonera-inferior");
         if (element) {
-          const y = element.getBoundingClientRect().top + window.scrollY - 80;
+          const y = element.getBoundingClientRect().top + window.scrollY - 100;
           window.scrollTo({ top: y, behavior: "smooth" });
         }
       }
@@ -513,7 +513,7 @@ export const Plans = ({
           >
             <ProjectCarousel images={currentImages} isSold={selected.vendida}>
               {/* Contenedor de Botoneras (Tipologías) dentro del carrusel, en la parte inferior */}
-              <div className="top-tabs-wrapper">
+              <div className="top-tabs-wrapper" id="botonera-inferior">
                 {(projectName === "Mitre 2695" ||
                   projectName === "Casas del Río") &&
                   data.length > 1 && (
