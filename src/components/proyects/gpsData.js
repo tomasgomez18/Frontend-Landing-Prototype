@@ -1,9 +1,5 @@
 import { getImageUrl } from "../../utils/cloudinary";
 import GpsBrochure from "../../assets/pdf/MOLCA-Brochure-GPS-v2.pdf";
-import imgFondoGps from "../../assets/imgLogos/imgFondoGps.jpeg";
-import PlanoGps from "../../assets/molca/PlanoGps.png";
-import imgCajasGps from "../../assets/molca/cajasGps.jpeg";
-import imgCamarasGps from "../../assets/molca/imgCamarasGps.jpeg";
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
 const GPS1 = getImageUrl(
@@ -57,6 +53,19 @@ const GPS14 = getImageUrl(
 const GPS15 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
 );
+const GPS16 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778122577/eliminar_cartel_2K_202605041304_f4ncly.jpg",
+);
+const GPS17 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778122703/04-cargo.jpg_xkua13.jpg",
+);
+const GPS18 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778122800/surveillance-camera-on-corner-of-industrial-buildi-2026-03-25-01-34-55-utc.jpg_h3negi.jpg",
+);
+const GPS19 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778123179/Recurso_ylayrb.png",
+);
+const GPS20 = getImageUrl("");
 
 export const gpsProject = {
   id: 4,
@@ -72,7 +81,6 @@ export const gpsProject = {
   description:
     "Nace como una infraestructura pensada para las empresas que buscan progreso y organizar su logística. Un complejo donde depósitos, locales y servicios se integran para convertirse en la base operativa de negocios que buscan expandirse",
   brochureUrl: GpsBrochure,
-  planoModalImg: PlanoGps,
 
   // ESTADÍSTICAS INDEPENDIENTES PARA EL HERO DEL PROYECTO
   heroStats: [
@@ -88,19 +96,18 @@ export const gpsProject = {
       id: "01",
       titulo: "Ecosistema Corporativo Integral",
       desc: "Fusionamos locales comerciales de primer nivel con depósitos estratégicos.",
-      img: imgCajasGps,
+      img: GPS17,
     },
     {
       id: "02",
       titulo: "Paseo Comercial y Polo Gastronómico",
       desc: "Un espacio vibrante diseñado para convertirse en el nuevo punto de encuentro.",
-      img: imgFondoGps,
+      img: GPS16,
     },
     {
       id: "03",
       titulo: "Seguridad y gestión profesional",
       desc: "Complejo privado con seguridad 24 hs, control de accesos y monitoreo.",
-      img: imgCamarasGps,
     },
     {
       id: "04",
@@ -113,20 +120,24 @@ export const gpsProject = {
   // NUEVA GALERÍA DE FOTOS HORIZONTAL
   featuresGallery: [
     {
-      image: imgCajasGps,
+      image: GPS17,
       text: "Ecosistema Corporativo Integral",
+      desc: "Fusionamos locales comerciales de primer nivel con depósitos estratégicos, creando el entorno ideal para empresas que buscan optimizar su funcionamiento diario y proyectar una expansión sólida y eficiente.",
     },
     {
-      image: imgFondoGps,
+      image: GPS16,
       text: "Paseo Comercial y Polo Gastronómico",
+      desc: "Un espacio vibrante diseñado para convertirse en el nuevo punto de encuentro de la zona. Un entorno dinámico que combina arquitectura de vanguardia con una experiencia urbana única.",
     },
     {
-      image: imgCamarasGps,
+      image: GPS18,
       text: "Seguridad y gestión profesional",
+      desc: "Complejo privado con seguridad 24 hs, control de accesos, monitoreo y administración.",
     },
     {
       image: GPS11,
       text: "Funcionalidad logística",
+      desc: "Circulación fluida para transporte pesado, amplios estacionamientos y zonas de carga optimizadas. Un entorno diseñado para potenciar la operatividad y el rendimiento de las empresas.",
     },
   ],
 
@@ -153,7 +164,7 @@ export const gpsProject = {
   ],
 
   // SECCIÓN NUEVA: Resumen / Stats
-  resumenBg: imgFondoGps,
+
   resumenCards: [
     {
       icon: GPS_ICON_PNG,
@@ -188,6 +199,7 @@ export const gpsProject = {
   // SECCIÓN 04: Etapas
   etapasDesc:
     "Comenzamos con la edificación de la Etapa 1, dando paso al desarrollo subsiguiente de cada fase hasta completar este ecosistema integral.",
+  etapasBg: GPS19,
   etapas: [
     {
       num: 1,
