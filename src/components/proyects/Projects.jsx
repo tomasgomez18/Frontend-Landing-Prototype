@@ -388,8 +388,18 @@ export const projectsData = [
     brochureUrl: DuplexLibertadBrochure,
     themeClass: "theme-duplex",
     heroStats: [
-      { icon: "Maximize", end: 87, suffix: ",37 m² total", label: "Superficie" },
-      { icon: "BedDouble", end: 2, suffix: " dormitorio 2 baños", label: "Ambientes" },
+      {
+        icon: "Maximize",
+        end: 87,
+        suffix: ",37 m² total",
+        label: "Superficie",
+      },
+      {
+        icon: "BedDouble",
+        end: 2,
+        suffix: " dormitorio 2 baños",
+        label: "Ambientes",
+      },
       { icon: "Sprout", end: 47, suffix: ",92 m²", label: "Jardín" },
       { icon: "Sun", value: "Galería + estac.", label: "Extras" },
     ],
@@ -785,10 +795,42 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
       {stats.map((s, i) => (
         <div key={i} className="info-item">
           <div className="info-icon-wrapper">{getStatIcon(s.icon)}</div>
-          <div className="info-text-wrapper" style={{ display: "flex", flexDirection: "column" }}>
-            <span className="info-val" style={{ fontSize: "1.15rem", fontWeight: "800", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "2px", lineHeight: 1.1 }}>{s.label}</span>
-            <span className="info-lab" style={{ fontSize: "0.85rem", fontWeight: "500", lineHeight: 1.1, textTransform: "lowercase" }}>
-              {s.value ? s.value : <AnimatedCounter end={s.end || 0} prefix={s.prefix || ""} suffix={s.suffix || ""} delay={1200} />}
+          <div
+            className="info-text-wrapper"
+            style={{ display: "flex", flexDirection: "column" }}
+          >
+            <span
+              className="info-val"
+              style={{
+                fontSize: "1.15rem",
+                fontWeight: "800",
+                textTransform: "uppercase",
+                letterSpacing: "0.5px",
+                marginBottom: "2px",
+                lineHeight: 1.1,
+              }}
+            >
+              {s.label}
+            </span>
+            <span
+              className="info-lab"
+              style={{
+                fontSize: "0.85rem",
+                fontWeight: "500",
+                lineHeight: 1.1,
+                textTransform: "lowercase",
+              }}
+            >
+              {s.value ? (
+                s.value
+              ) : (
+                <AnimatedCounter
+                  end={s.end || 0}
+                  prefix={s.prefix || ""}
+                  suffix={s.suffix || ""}
+                  delay={1200}
+                />
+              )}
             </span>
           </div>
         </div>
@@ -802,11 +844,14 @@ const GpsCustomView = ({ project, onBack }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [iframeContainer, setIframeContainer] = useState(null);
   const [showPlanoModal, setShowPlanoModal] = useState(false);
+  const [showBgModal, setShowBgModal] = useState(false);
 
   useEffect(() => {
     // Buscamos el contenedor del mapa estático para inyectarle el iframe interactivo
     const timer = setTimeout(() => {
-      const container = document.querySelector('.gps-master-container .map-frame');
+      const container = document.querySelector(
+        ".gps-master-container .map-frame",
+      );
       if (container) setIframeContainer(container);
     }, 200);
     return () => clearTimeout(timer);
@@ -946,6 +991,13 @@ const GpsCustomView = ({ project, onBack }) => {
 
       <div
         className="gps-etapas-row"
+        style={{
+          backgroundImage: project.etapasBg
+            ? `url(${project.etapasBg})`
+            : "none",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
       >
         <div className="gps-etapas-overlay"></div>
         <div className="gps-etapas-left">
@@ -985,14 +1037,22 @@ const GpsCustomView = ({ project, onBack }) => {
               transition={{ delay: 0.4, duration: 0.6 }}
             >
               <p>{project.etapasDesc}</p>
-            {project.planoModalImg && (
-              <button 
-                className="gps-etapas-btn" 
-                onClick={() => setShowPlanoModal(true)}
-              >
-                <Maximize size={18} /> Ver Detalle de Planta
-              </button>
-            )}
+              {project.planoModalImg && (
+                <button
+                  className="gps-etapas-btn"
+                  onClick={() => setShowPlanoModal(true)}
+                >
+                  <Maximize size={18} /> Ver Detalle de Planta
+                </button>
+              )}
+              {project.etapasBg && (
+                <button
+                  className="gps-etapas-btn mobile-only-bg-btn"
+                  onClick={() => setShowBgModal(true)}
+                >
+                  <Maximize size={18} /> Ver plano etapas
+                </button>
+              )}
             </motion.div>
           )}
         </div>
@@ -1031,16 +1091,15 @@ const GpsCustomView = ({ project, onBack }) => {
 
       {/* Nueva Galería de Características */}
       <section className="gps-features-section">
-        <div className="gps-features-grid">
+        <motion.div
+          className="gps-features-grid"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           {project.featuresGallery?.map((item, idx) => (
-            <motion.div
-              key={idx}
-              className="gps-feature-card"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: idx * 0.15, duration: 0.6, ease: "easeOut" }}
-            >
+            <div key={idx} className="gps-feature-card">
               <div className="gps-feature-image">
                 <img
                   src={item.image}
@@ -1050,10 +1109,11 @@ const GpsCustomView = ({ project, onBack }) => {
               </div>
               <div className="gps-feature-text">
                 <h4>{item.text}</h4>
+                {item.desc && <p>{item.desc}</p>}
               </div>
-            </motion.div>
+            </div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* Nuevas 3 Cards Inferiores */}
@@ -1064,15 +1124,13 @@ const GpsCustomView = ({ project, onBack }) => {
               <motion.div
                 key={idx}
                 className="gps-bottom-card"
-                initial={{ opacity: 0, rotateY: 90, scale: 0.8 }}
-                whileInView={{ opacity: 1, rotateY: 0, scale: 1 }}
-                viewport={{ once: false, margin: "-50px" }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
                 transition={{
                   delay: idx * 0.2,
-                  duration: 0.8,
-                  type: "spring",
-                  stiffness: 50,
-                  damping: 10,
+                  duration: 0.6,
+                  ease: "easeOut",
                 }}
               >
                 <div className="gps-bottom-card-inner">
@@ -1110,34 +1168,73 @@ const GpsCustomView = ({ project, onBack }) => {
       {project.mapData && (
         <div className="gps-location-wrapper-standard">
           <Location customData={project.mapData} isProjectView={true} />
-          {iframeContainer && createPortal(
-            <iframe
-              src={project.mapData.embedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0, position: 'absolute', top: 0, left: 0, zIndex: 10 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>,
-            iframeContainer
-          )}
+          {iframeContainer &&
+            createPortal(
+              <iframe
+                src={project.mapData.embedUrl}
+                width="100%"
+                height="100%"
+                style={{
+                  border: 0,
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  zIndex: 10,
+                }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>,
+              iframeContainer,
+            )}
         </div>
       )}
 
       {/* Modal para visualizar el Plano GPS en pantalla completa */}
-      {showPlanoModal && createPortal(
-        <div className="lightbox-overlay" onClick={() => setShowPlanoModal(false)}>
-          <button className="lightbox-close" onClick={() => setShowPlanoModal(false)}>×</button>
-          <img
-            src={project.planoModalImg}
-            alt="Detalle de Planta GPS"
-            className="lightbox-image"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>,
-        document.body
-      )}
+      {showPlanoModal &&
+        createPortal(
+          <div
+            className="lightbox-overlay"
+            onClick={() => setShowPlanoModal(false)}
+          >
+            <button
+              className="lightbox-close"
+              onClick={() => setShowPlanoModal(false)}
+            >
+              ×
+            </button>
+            <img
+              src={project.planoModalImg}
+              alt="Detalle de Planta GPS"
+              className="lightbox-image"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>,
+          document.body,
+        )}
+
+      {/* Modal para visualizar el Fondo Industrial en celulares */}
+      {showBgModal &&
+        createPortal(
+          <div
+            className="lightbox-overlay"
+            onClick={() => setShowBgModal(false)}
+          >
+            <button
+              className="lightbox-close"
+              onClick={() => setShowBgModal(false)}
+            >
+              ×
+            </button>
+            <img
+              src={project.etapasBg}
+              alt="Fondo Industrial"
+              className="lightbox-image"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
