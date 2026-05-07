@@ -114,21 +114,11 @@
   background-color: var(--gps-dark);
 }
 
-/* Marca de agua idéntica a la del carrusel para continuar el diseño */
-.gps-etapas-row::before {
-  content: "";
+.gps-etapas-overlay {
   position: absolute;
   inset: 0;
-  background-image: url('/img/molca_iso1.png');
-  background-repeat: repeat;
-  background-size: 60px;
-  opacity: 0.04;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.gps-etapas-overlay {
-  display: none;
+  background: rgba(0, 0, 0, 0.6); /* Capa oscura para resaltar el texto */
+  z-index: 0; /* Por debajo de los textos y la marca de agua */
 }
 
 .gps-etapas-left {
@@ -230,6 +220,11 @@
 
 .gps-etapas-btn:hover {
   background-color: var(--gps-red);
+  border-color: var(--gps-red);
+}
+
+.mobile-only-bg-btn {
+  display: none; /* Oculto en PC por defecto */
 }
 
 /* --- SECCIONES DE TIPOLOGÍA (G / P / S) --- */
@@ -445,11 +440,11 @@
     flex-direction: column;
     min-height: auto;
     padding: 60px 0; 
-    background-image: none !important; /* Ocultamos la imagen en celulares */
     background-color: #1a1a1a;
+    background-image: none !important; /* Desactivamos la imagen en celular */
   }
   .gps-etapas-overlay {
-    display: none; /* Ya no necesitamos el degradado */
+    display: block; /* Mantenemos la capa oscura en celulares para que siga resaltando la letra */
   }
   .gps-etapas-left, 
   .gps-etapas-right {
@@ -491,6 +486,9 @@
   .gps-etapas-btn {
     width: 100%;
     justify-content: center;
+  }
+  .mobile-only-bg-btn {
+    display: inline-flex; /* Lo mostramos exclusivamente en celulares */
   }
 
   /* Ajustes Resumen para no estirar el fondo */
