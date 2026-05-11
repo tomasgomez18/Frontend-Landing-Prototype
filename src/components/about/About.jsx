@@ -22,7 +22,7 @@ const pillars = [
   {
     num: "03",
     title: "VISIÓN DE DESARROLLO",
-    desc: "No construimos solo metros cuadrados. Desarrollamos proyectos con propuesta de valor clara, retorno sostenible y una experiancia auténtica para quienes eligen vivir o invertir en MOLCA.",
+    desc: "No construimos solo metros cuadrados. Desarrollamos proyectos con propuesta de valor clara, retorno sostenible y una experiencia auténtica para quienes eligen vivir o invertir en MOLCA.",
   },
   {
     num: "04",
