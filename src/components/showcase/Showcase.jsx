@@ -73,7 +73,7 @@ const projects = [
     category: "Minería de Litio y Energías Renovables",
     info: "Edificio de Seguridad, Oficina de Topografía, Oficina de RRHH, Edificio de Camiones y Oficinas modulares.",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776717761/20231205_104151_lb7r8a.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994473/LMA_Ganfeng_Lithium_dpycgx.png",
     ),
   },
   {
@@ -178,7 +178,7 @@ export const Showcase = () => {
                   position = "next2";
 
                 const isSlideVisible = position !== "hidden";
-              return (
+                return (
                   <div
                     key={project.id}
                     className={`coverflow-slide ${position}`}
@@ -196,12 +196,15 @@ export const Showcase = () => {
                         />
                         <div className="coverflow-text-overlay">
                           <span className="coverflow-meta">
-                            {project.category} • {project.info} {project.area && ` • ${project.area}`}
+                            {project.category} • {project.info}{" "}
+                            {project.area && ` • ${project.area}`}
                           </span>
                           <h3 className="coverflow-project-title">
                             {project.title}
                           </h3>
-                          <p className="coverflow-location">{project.location}</p>
+                          <p className="coverflow-location">
+                            {project.location}
+                          </p>
                         </div>
                       </>
                     ) : null}
