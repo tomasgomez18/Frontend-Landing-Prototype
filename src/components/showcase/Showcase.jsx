@@ -26,7 +26,7 @@ const projects = [
     info: "Obra Nueva",
     area: "2.200 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1776716571/IMG_4855_copia_1_kopdt6.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1776716571/IMG_4855_copia_1_kopdt6.jpg",
     ),
   },
   {
@@ -37,7 +37,7 @@ const projects = [
     info: "Remodelación",
     area: "10.300 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994475/AEROP_wygalz.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994475/AEROP_wygalz.png",
     ),
   },
   {
@@ -48,7 +48,7 @@ const projects = [
     info: "Obra Nueva",
     area: "1.200 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994474/MACRO_rtpozs.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994474/MACRO_rtpozs.png",
     ),
   },
   {
@@ -59,7 +59,7 @@ const projects = [
     category: "Universidad",
     area: "3.112 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994474/UCASAL_qswigs.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994474/UCASAL_qswigs.png",
     ),
   },
   {
@@ -70,7 +70,7 @@ const projects = [
     info: "Remodelación Total - Obra Nueva",
     area: "8.000 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994475/ypf_nsj1if.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994475/ypf_nsj1if.png",
     ),
   },
   {
@@ -80,7 +80,7 @@ const projects = [
     category: "Minería de Litio y Energías Renovables",
     info: "Edificio de Seguridad, Oficina de Topografía, Oficina de RRHH, Edificio de Camiones y Oficinas modulares.",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994473/LMA_Ganfeng_Lithium_dpycgx.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994473/LMA_Ganfeng_Lithium_dpycgx.png",
     ),
   },
   {
@@ -91,7 +91,7 @@ const projects = [
     info: "Obra Nueva",
     area: "6.500 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994474/vea_rqwbc0.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994474/vea_rqwbc0.png",
     ),
   },
   {
@@ -102,7 +102,7 @@ const projects = [
     info: "Remodelacion Total",
     area: "1.000 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994473/ICBC_babwky.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994473/ICBC_babwky.png",
     ),
   },
   {
@@ -112,7 +112,7 @@ const projects = [
     category: "Social",
     info: "Red Contra Incendio (RCI)",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994473/petroandiina_owekrz.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994473/petroandiina_owekrz.png",
     ),
   },
   {
@@ -122,7 +122,7 @@ const projects = [
     category: "",
     info: "",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1780518953/Casa_Gerala.jpg_ktx07v.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1780518953/Casa_Gerala.jpg_ktx07v.jpg",
     ),
   },
   {
@@ -132,7 +132,7 @@ const projects = [
     category: "",
     info: "",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1780518970/Casa_en_Cafayate.jpg_rswkmg.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1780518970/Casa_en_Cafayate.jpg_rswkmg.jpg",
     ),
   },
   {
@@ -142,7 +142,7 @@ const projects = [
     category: "",
     info: "",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1780518995/consultorios_Zeman-Bardeci__ywguas.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1780518995/consultorios_Zeman-Bardeci__ywguas.png",
     ),
   },
 ];
@@ -201,53 +201,63 @@ export const Showcase = () => {
 
           <div className="coverflow-wrapper">
             <div className="coverflow-track">
-              {projects.map((project, index) => {
-                let position = "hidden";
+              {(() => {
                 const total = projects.length;
-                if (index === currentIndex) position = "active";
-                else if (index === (currentIndex - 1 + total) % total)
-                  position = "prev";
-                else if (index === (currentIndex + 1) % total)
-                  position = "next";
-                else if (index === (currentIndex - 2 + total) % total)
-                  position = "prev2";
-                else if (index === (currentIndex + 2) % total)
-                  position = "next2";
+                return projects.map((project, index) => {
+                  let position = "hidden";
+                  if (index === currentIndex) position = "active";
+                  else if (index === (currentIndex - 1 + total) % total)
+                    position = "prev";
+                  else if (index === (currentIndex + 1) % total)
+                    position = "next";
+                  else if (index === (currentIndex - 2 + total) % total)
+                    position = "prev2";
+                  else if (index === (currentIndex + 2) % total)
+                    position = "next2";
 
-                const isSlideVisible = position !== "hidden";
-                return (
-                  <div
-                    key={project.id}
-                    className={`coverflow-slide ${position}`}
-                    onClick={() =>
-                      position !== "active" && setCurrentIndex(index)
-                    }
-                  >
-                    {isSlideVisible ? (
-                      <>
-                        <img
-                          src={project.img}
-                          alt={project.title}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <div className="coverflow-text-overlay">
-                          <span className="coverflow-meta">
-                            {project.category} • {project.info}{" "}
-                            {project.area && ` • ${project.area}`}
-                          </span>
-                          <h3 className="coverflow-project-title">
-                            {project.title}
-                          </h3>
-                          <p className="coverflow-location">
-                            {project.location}
-                          </p>
-                        </div>
-                      </>
-                    ) : null}
-                  </div>
-                );
-              })}
+                  const isSlideVisible = position !== "hidden";
+                  return (
+                    <div
+                      key={project.id}
+                      className={`coverflow-slide ${position}`}
+                      onClick={() =>
+                        position !== "active" && setCurrentIndex(index)
+                      }
+                      style={{
+                        willChange: isSlideVisible
+                          ? "transform, opacity, z-index"
+                          : "auto",
+                      }}
+                    >
+                      {isSlideVisible ? (
+                        <>
+                          <img
+                            src={project.img}
+                            alt={project.title}
+                            loading={position === "active" ? "eager" : "lazy"}
+                            fetchPriority={
+                              position === "active" ? "high" : "auto"
+                            }
+                            decoding="async"
+                          />
+                          <div className="coverflow-text-overlay">
+                            <span className="coverflow-meta">
+                              {project.category} • {project.info}{" "}
+                              {project.area && ` • ${project.area}`}
+                            </span>
+                            <h3 className="coverflow-project-title">
+                              {project.title}
+                            </h3>
+                            <p className="coverflow-location">
+                              {project.location}
+                            </p>
+                          </div>
+                        </>
+                      ) : null}
+                    </div>
+                  );
+                });
+              })()}
             </div>
 
             <button
@@ -285,7 +295,7 @@ export const Showcase = () => {
           </h2>
           <div className="clients-grid">
             {dummyClients.map((client, i) => (
-              <div key={i} className="client-card"> 
+              <div key={i} className="client-card">
                 <img
                   src={client.imgLogo}
                   alt={`Cliente ${i + 1}`}

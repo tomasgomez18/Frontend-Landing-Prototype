@@ -2,11 +2,25 @@ import { motion } from "motion/react";
 import "./About.css";
 import LogoConstructora from "../../assets/imgLogos/LogoConstructora.jpeg";
 import LogoDesarrolladora from "../../assets/imgLogos/LogoDesarrolladora.jpeg";
-import MovimientoDeSuelosImg from "../../assets/molca/MovimientoDeSuelos.jpg";
-import HormigonadoImg from "../../assets/molca/hormigonado.jpg";
-import ProyectosEnPozoImg from "../../assets/molca/PROYECTOSENPOZO.jpg";
-import ResidencialImg from "../../assets/molca/RESIDENCIAL.jpg";
-import ComercialIndustrialImg from "../../assets/molca/COMERCIALEINDUSTRIAL.jpg";
+import { getImageUrl } from "../../utils/cloudinary";
+
+// --- IMÁGENES CLOUDINARY ---
+// Pega el enlace de Cloudinary dentro de las comillas
+const MovimientoDeSuelosImg = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_800/v1780527196/MovimientoDeSuelos_saafnz.jpg",
+);
+const HormigonadoImg = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_800/v1780527150/hormigonado_oiljcc.jpg",
+);
+const ProyectosEnPozoImg = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_800/v1780527445/PROYECTOSENPOZO_mvt4vb.jpg",
+);
+const ResidencialImg = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_800/v1780527584/RESIDENCIAL_tr4rh9.jpg",
+);
+const ComercialIndustrialImg = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_800/v1780527099/COMERCIALEINDUSTRIAL_awyary.jpg",
+);
 
 const pillars = [
   {
@@ -69,27 +83,32 @@ const constructionServices = [
 
 const devServices = [
   {
+    id: "d01",
     title: "PROYECTOS EN POZO",
     desc: "Inversión accesible con alta valorización. Financiación y opciones de pago disponibles.",
     image: ProyectosEnPozoImg,
   },
   {
+    id: "d02",
     title: "RESIDENCIAL",
     desc: "Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio.",
     image: ResidencialImg,
   },
   {
+    id: "d03",
     title: "COMERCIAL E INDUSTRIAL",
     desc: "Infraestructura para empresas que buscan operar y crecer.",
     image: ComercialIndustrialImg,
   },
   {
+    id: "d04",
     title: "GESTIÓN INTEGRAL",
     desc: "Administración propia, expensas accesibles y acompañamiento en cada etapa del desarrollo.",
     image:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
   },
   {
+    id: "d05",
     title: "TERMINACIONES DE CALIDAD",
     desc: "Carpintería de aluminio con DVH, porcelanato, mesadas de granito, artefactos de primera línea.",
     image:
@@ -107,7 +126,7 @@ export const About = () => {
             className="about-title-col"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
           >
             <span className="about-tag">NUESTROS PILARES</span>
             <h2 className="about-main-title">
@@ -120,7 +139,7 @@ export const About = () => {
             className="about-desc-col"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
           >
             <p className="about-p">
               Cada proyecto que llevamos adelante está guiado por valores que no
@@ -136,7 +155,7 @@ export const About = () => {
           className="about-pillars-grid"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-50px" }}
           transition={{ delay: 0.2 }}
         >
           {pillars.map((p, i) => (
@@ -157,7 +176,7 @@ export const About = () => {
             className="area-column construction-area"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
             style={{ position: "relative", overflow: "hidden" }}
           >
             {/* Logo estilo Marca de Agua */}
@@ -165,6 +184,7 @@ export const About = () => {
               src={LogoConstructora}
               alt=""
               loading="lazy"
+              fetchPriority="low"
               decoding="async"
               aria-hidden="true"
               style={{
@@ -209,8 +229,7 @@ export const About = () => {
                     src={s.image}
                     alt={s.title}
                     className="service-hover-bg"
-                    loading="lazy"
-                    decoding="async"
+                    loading="eager"
                   />
                   <div className="service-hover-overlay"></div>
 
@@ -229,7 +248,7 @@ export const About = () => {
             className="area-column developer-area"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ delay: 0.2 }}
             style={{ position: "relative", overflow: "hidden" }}
           >
@@ -238,6 +257,7 @@ export const About = () => {
               src={LogoDesarrolladora}
               alt=""
               loading="lazy"
+              fetchPriority="low"
               decoding="async"
               aria-hidden="true"
               style={{
@@ -275,15 +295,14 @@ export const About = () => {
               className="area-services-grid"
               style={{ position: "relative", zIndex: 1 }}
             >
-              {devServices.map((s, i) => (
-                <div key={i} className="service-card-modern alt-style">
+              {devServices.map((s) => (
+                <div key={s.id} className="service-card-modern alt-style">
                   {/* IMAGEN DE HOVER */}
                   <img
                     src={s.image}
                     alt={s.title}
                     className="service-hover-bg"
-                    loading="lazy"
-                    decoding="async"
+                    loading="eager"
                   />
                   <div className="service-hover-overlay"></div>
 
