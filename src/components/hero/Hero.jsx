@@ -80,7 +80,7 @@ export const HeroInfoCard = () => {
           </span>
           <span className="info-lab">m² Construidos</span>
         </div>
-      </div> 
+      </div>
     </div>
   );
 };
@@ -128,13 +128,15 @@ export const Hero = ({
       </div>
       <div className="hero-container">
         <div className="hero-content-box">
-          <h1 className="hero-main-title">   
-            Construimos{" "}
-            <span className="hero-gradient-text">con visión </span>
-            y desarrollamos <span className="hero-gradient-text">futuro </span>
+          <h1 className="hero-main-title">
+            Construimos <span className="hero-gradient-text">con visión </span>y
+            desarrollamos <span className="hero-gradient-text">futuro </span>
           </h1>
           <p className="hero-description">
-          Empresa especializada en proyectos comerciales y residenciales que combinan calidad constructiva, diseño funcional y una visión integral del entorno. Cuidamos cada detalle, desde la ingeniería inicial hasta la experiencia final.
+            Empresa especializada en proyectos comerciales y residenciales que
+            combinan calidad constructiva, diseño funcional y una visión
+            integral del entorno. Cuidamos cada detalle, desde la ingeniería
+            inicial hasta la experiencia final.
           </p>
           <div className="hero-location">
             <MapPin size={18} color="#ffffff" />
@@ -142,15 +144,14 @@ export const Hero = ({
           </div>
           <div className="hero-btns-wrapper">
             <a
-              href="public\pdf\MOLCA-Brochure Institucional.pdf"
-              download="brochure-institucional.pdf"
+              href="/pdf/MOLCA-Brochure Institucional.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-main"
-              aria-label="Descargar Brochure"
-              style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content" }}
+              className="detail-brochure-btn"
+              aria-label="Ver Brochure"
+              style={{ width: "fit-content" }}
             >
-              <FileText size={18} /> Descargar Brochure
+              <FileText size={18} /> Ver Brochure
             </a>
           </div>
         </div>

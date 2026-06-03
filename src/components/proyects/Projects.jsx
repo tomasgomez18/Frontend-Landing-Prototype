@@ -21,7 +21,7 @@ import "./Projects.css";
 import Plans from "../plans/Plans";
 import Location from "../location/Location";
 const CasasDelRioBrochure = "/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
-const DuplexLibertadBrochure = "/pdf/MOLCA-Duplex Libertad-brochure.pdf";
+const DuplexVentusBrochure = "/pdf/MOLCA-BrochureDuplexVentus.pdf";
 const EdificioMitreBrochure = "/pdf/MOLCA_Mitre2695-Brochure.pdf";
 import { getImageUrl } from "../../utils/cloudinary";
 import { gpsProject } from "./gpsData";
