@@ -163,13 +163,15 @@
   display: flex;
 
   justify-content: space-between;
-  text-align: right;
+  text-align: left;
 }
 
 .gps-etapa-label-group {
   display: flex;
   align-items: center;
   gap: 20px; /* Mantenemos el espacio entre el número y el texto */
+  text-align: left;
+  flex: 1;
 }
 
 .gps-etapa-num {
