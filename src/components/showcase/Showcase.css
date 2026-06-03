@@ -251,9 +251,9 @@
 }
 
 /* =====================
-   TICKER
+   CLIENTES
    ===================== */
-.clients-ticker-wrapper {
+.clients-section-wrapper {
   margin-top: 80px;
   padding-top: 60px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -261,9 +261,11 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
-.clients-ticker-title {
+.clients-section-title {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
   letter-spacing: -2px;
@@ -273,80 +275,39 @@
   text-align: center;
 }
 
-.clients-ticker-title span {
+.clients-section-title span {
   background: linear-gradient(135deg, #ffffff, #3b6db4);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.clients-ticker {
-  display: flex;
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
   width: 100%;
-  overflow: hidden;
-  position: relative;
+  justify-items: center;
 }
 
-.clients-ticker::before,
-.clients-ticker::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 150px;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.clients-ticker::before {
-  left: 0;
-  background: linear-gradient(to right, #0d2f49, transparent);
-}
-
-.clients-ticker::after {
-  right: 0;
-  background: linear-gradient(to left, #0d2f49, transparent);
-}
-
-.clients-ticker-track {
+.client-card {
+  height: 180px;
   display: flex;
   align-items: center;
-  gap: 150px;
-  padding-right: 150px;
-  flex-shrink: 0;
-  animation: scrollTicker 50s linear infinite;
-  animation-play-state: paused;
-}
-
-.showcase-section.visible .clients-ticker-track {
-  animation-play-state: running;
-}
-
-.client-logo {
-  height: 390px;
-  padding: 0 10px;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+  justify-content: center;
   transition: transform 0.3s ease;
 }
 
-.client-logo img {
+.client-card img {
   height: 100%;
   width: auto;
   object-fit: contain;
-  filter: brightness(0) invert(1); /* Convierte los logos a blanco puro y opacidad 100% */
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* El logo interno ahora da la sensación de zoom al pasar el mouse por la card */
-.client-logo:hover img {
+.client-card:hover img {
   transform: scale(1.15);
-}
-
-@keyframes scrollTicker {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-100%, 0, 0); }
 }
 
 /* =====================
@@ -359,19 +320,23 @@
   .showcase-container {
     padding: 0 20px;
   }
-  .clients-ticker-wrapper {
+
+  .clients-section-wrapper {
     margin-top: 50px;
     padding-top: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
-  .clients-ticker-track {
-    gap: 70px;
-    padding-right: 70px;
+
+  .clients-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
   }
-  .client-logo {
-    height: 260px; /* Aumentamos también el tamaño en celulares */
-    padding: 0 6px;
+
+  .client-card {
+    height: 110px;
   }
-  
+
   .coverflow-wrapper {
     height: 380px; /* Reducimos la altura del carrusel */
   }
