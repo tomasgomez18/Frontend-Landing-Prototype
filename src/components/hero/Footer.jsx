@@ -41,7 +41,7 @@ export const Footer = () => {
               <Mail size={18} className="footer-icon-inline" />
               <div className="footer-info-text">
                 <h4>Email</h4>
-                <p>info@molcaconstructora.com.ar</p>
+                <p>ventas@molcaconstrucciones.com.ar</p>
               </div>
             </div>
           </div>
