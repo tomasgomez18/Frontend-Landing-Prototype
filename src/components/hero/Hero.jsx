@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Award, Square, Building2, MapPin, FileText } from "lucide-react";
 import "./Hero.css";
-import BrochurePdf from "../../assets/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
-
 export const AnimatedCounter = ({
   end,
   duration = 2000,
@@ -144,11 +142,13 @@ export const Hero = ({
           </div>
           <div className="hero-btns-wrapper">
             <a
-              href={BrochurePdf}
-              download="MOLCA-BrochureInstitucional.pdf"
-              className="detail-brochure-btn"
+              href="public\pdf\MOLCA-Brochure Institucional.pdf"
+              download="brochure-institucional.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-main"
               aria-label="Descargar Brochure"
-              style={{ textDecoration: "none", width: "fit-content" }}
+              style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content" }}
             >
               <FileText size={18} /> Descargar Brochure
             </a>
