@@ -20,9 +20,9 @@ import { motion } from "framer-motion";
 import "./Projects.css";
 import Plans from "../plans/Plans";
 import Location from "../location/Location";
-import CasasDelRioBrochure from "../../assets/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
-import DuplexLibertadBrochure from "../../assets/pdf/MOLCA-Duplex Libertad-brochure.pdf";
-import EdificioMitreBrochure from "../../assets/pdf/MOLCA_Mitre2695-Brochure.pdf";
+const CasasDelRioBrochure = "/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
+const DuplexVentusBrochure = "/pdf/MOLCA-BrochureDuplexVentus.pdf";
+const EdificioMitreBrochure = "/pdf/MOLCA_Mitre2695-Brochure.pdf";
 import { getImageUrl } from "../../utils/cloudinary";
 import { gpsProject } from "./gpsData";
 import "./GpsProject.css";
@@ -211,14 +211,14 @@ const LogoCR = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012162/LOGO1_bukdkc.png",
 );
 const LogoDL = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012000/LOGO1_ilahor.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1780517090/Ventus_co0ryo.png",
 );
 const LogoEM = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011868/LOGO1_o7sjkz.png",
 );
 
 export const projectsData = [
-  gpsProject,
+  { ...gpsProject, viewBrochureOnline: true },
   {
     id: 1,
     name: "Casas del Río",
@@ -231,6 +231,7 @@ export const projectsData = [
     description:
       "Ubicado en una de las zonas más tranquilas de San Lorenzo. Un desarrollo residencial pensado para quienes buscan vivir mejor, en equilibrio con la naturaleza, sin resignar confort ni ubicación. Cada metro cuadrado está diseñado para aprovechar la luz natural y potenciar la conexión armónica con el exterior.",
     brochureUrl: CasasDelRioBrochure,
+    viewBrochureOnline: true,
     themeClass: "theme-casadelrio",
     heroStats: [
       { icon: "Home", end: 3, suffix: " unidades", label: "Viviendas" },
@@ -377,15 +378,16 @@ export const projectsData = [
   },
   {
     id: 2,
-    name: "Dúplex Libertad",
+    name: "Dúplex Ventus",
     location: "Salta Capital",
     status: "EN OBRA",
-    category: "Dúplex Libertad",
+    category: "Dúplex Ventus",
     image: DL1,
     logo: LogoDL,
     description:
-      "Libertad nace como un punto de partida: un lugar estratégico para quienes eligen construir una nueva etapa, con visión, con acción y con propósito. Estos dúplex están pensados para acompañarte en ese camino, donde cada día suma, cada paso cuenta y el futuro se construye desde el presente.",
-    brochureUrl: DuplexLibertadBrochure,
+      "Ventus nace para quienes entienden que el futuro se construye con acción, con intención y con un lugar desde donde empezar.",
+    brochureUrl: DuplexVentusBrochure,
+    viewBrochureOnline: true,
     themeClass: "theme-duplex",
     heroStats: [
       {
@@ -423,7 +425,7 @@ export const projectsData = [
     planos: [
       {
         id: 201,
-        tipo: "DÚPLEX LIBERTAD",
+        tipo: "DÚPLEX VENTUS",
         subtitle: "Dúplex 2 Plantas",
         sup: "87,37 m²",
         img: DL5,
@@ -487,6 +489,7 @@ export const projectsData = [
     description:
       "Ubicado en una zona privilegiada de Salta, Mitre 2695 redefine el concepto de vivir en la ciudad. Un desarrollo diseñado con altos estándares de calidad, espacios luminosos y terminaciones exclusivas para quienes buscan confort, seguridad y cercanía a todo.",
     brochureUrl: EdificioMitreBrochure,
+    viewBrochureOnline: true,
     themeClass: "theme-mitre",
     heroStats: [
       { icon: "Home", end: 18, label: "Dptos. (unidades)" },
@@ -757,6 +760,30 @@ export const projectsData = [
       ],
     },
   },
+  {
+    id: 5,
+    name: "Casas del Milagro",
+    location: "",
+    status: "PRÓXIMAMENTE",
+    category: "Nuevos Proyectos",
+    isComingSoon: true,
+  },
+  {
+    id: 6,
+    name: "Proyecto Housing",
+    location: "",
+    status: "PRÓXIMAMENTE",
+    category: "Nuevos Proyectos",
+    isComingSoon: true,
+  },
+  {
+    id: 7,
+    name: "Edificio Siria",
+    location: "",
+    status: "PRÓXIMAMENTE",
+    category: "Nuevos Proyectos",
+    isComingSoon: true,
+  },
 ];
 
 // --- COMPONENTE SEGURO: Tarjeta de Resumen (Solo si hay datos) ---
@@ -927,12 +954,17 @@ const GpsCustomView = ({ project, onBack }) => {
             {project.brochureUrl ? (
               <a
                 href={project.brochureUrl}
-                download="GpsBrochure"
                 target="_blank"
                 rel="noopener noreferrer"
+                download={
+                  project.viewBrochureOnline ? undefined : "GpsBrochure.pdf"
+                }
                 className="btn-brochure detail-brochure-btn"
               >
-                <FileText size={18} /> Descargar Brochure
+                <FileText size={18} />{" "}
+                {project.viewBrochureOnline
+                  ? "Ver Brochure"
+                  : "Descargar Brochure"}
               </a>
             ) : (
               <button
@@ -1352,6 +1384,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                 data={viewingProject.planos}
                 projectName={viewingProject.name}
                 brochureUrl={viewingProject.brochureUrl}
+                viewBrochureOnline={viewingProject.viewBrochureOnline}
                 carouselImages={viewingProject.carouselImages}
                 technicalSpecs={viewingProject.technicalSpecs}
                 servicios={viewingProject.servicios}
@@ -1410,40 +1443,57 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
 
               {/* GRILLA ESTÁTICA DE LOS DEMÁS PROYECTOS */}
               <div className="projects-grid">
-                {otherProjects.map((project) => (
-                  <div key={project.id} className="project-card">
-                    <div className="card-image">
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="card-status">{project.status}</div>
-                    </div>
-                    <div className="card-overlay">
-                      <div className="card-info">
-                        {project.logo && (
-                          <img
-                            src={project.logo}
-                            alt={`Logo ${project.name}`}
-                            className="card-logo"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        )}
-                        <h3>{project.name}</h3>
-                        <p>{project.location}</p>
-                        <button
-                          className="card-btn"
-                          onClick={() => handleViewProject(project)}
-                        >
-                          Ver Detalles
-                        </button>
+                {otherProjects.map((project) =>
+                  project.isComingSoon ? (
+                    <div
+                      key={project.id}
+                      className="project-card coming-soon-card"
+                    >
+                      <h3 className="coming-soon-title">{project.name}</h3>
+                      <div className="card-overlay coming-soon-overlay">
+                        <div className="card-info">
+                          <h3>{project.name}</h3>
+                          <div className="coming-soon-badge">
+                            Próximamente...
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ) : (
+                    <div key={project.id} className="project-card">
+                      <div className="card-image">
+                        <img
+                          src={project.image}
+                          alt={project.name}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="card-status">{project.status}</div>
+                      </div>
+                      <div className="card-overlay">
+                        <div className="card-info">
+                          {project.logo && (
+                            <img
+                              src={project.logo}
+                              alt={`Logo ${project.name}`}
+                              className="card-logo"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          <h3>{project.name}</h3>
+                          <p>{project.location}</p>
+                          <button
+                            className="card-btn"
+                            onClick={() => handleViewProject(project)}
+                          >
+                            Ver Detalles
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ),
+                )}
               </div>
             </>
           )}

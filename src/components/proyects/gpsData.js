@@ -1,5 +1,5 @@
 import { getImageUrl } from "../../utils/cloudinary";
-import GpsBrochure from "../../assets/pdf/MOLCA-Brochure-GPS-v2.pdf";
+const GpsBrochure = "/pdf/MOLCA-Brochure-GPS-v2.pdf";
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
 const GPS1 = getImageUrl(

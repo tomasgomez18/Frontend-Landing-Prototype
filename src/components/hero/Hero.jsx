@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Award, Square, Building2, MapPin, FileText } from "lucide-react";
 import "./Hero.css";
-import BrochurePdf from "../../assets/pdf/MOLCA_Casas del Rio-Brochure Marzo.pdf";
-
 export const AnimatedCounter = ({
   end,
   duration = 2000,
@@ -82,7 +80,7 @@ export const HeroInfoCard = () => {
           </span>
           <span className="info-lab">m² Construidos</span>
         </div>
-      </div> 
+      </div>
     </div>
   );
 };
@@ -130,13 +128,15 @@ export const Hero = ({
       </div>
       <div className="hero-container">
         <div className="hero-content-box">
-          <h1 className="hero-main-title">   
-            Construimos{" "}
-            <span className="hero-gradient-text">con visión </span>
-            y desarrollamos <span className="hero-gradient-text">futuro </span>
+          <h1 className="hero-main-title">
+            Construimos <span className="hero-gradient-text">con visión </span>y
+            desarrollamos <span className="hero-gradient-text">futuro </span>
           </h1>
           <p className="hero-description">
-          Empresa especializada en proyectos comerciales y residenciales que combinan calidad constructiva, diseño funcional y una visión integral del entorno. Cuidamos cada detalle, desde la ingeniería inicial hasta la experiencia final.
+            Empresa especializada en proyectos comerciales y residenciales que
+            combinan calidad constructiva, diseño funcional y una visión
+            integral del entorno. Cuidamos cada detalle, desde la ingeniería
+            inicial hasta la experiencia final.
           </p>
           <div className="hero-location">
             <MapPin size={18} color="#ffffff" />
@@ -144,13 +144,14 @@ export const Hero = ({
           </div>
           <div className="hero-btns-wrapper">
             <a
-              href={BrochurePdf}
-              download="MOLCA-BrochureInstitucional.pdf"
+              href="/pdf/MOLCA-Brochure Institucional.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="detail-brochure-btn"
-              aria-label="Descargar Brochure"
-              style={{ textDecoration: "none", width: "fit-content" }}
+              aria-label="Ver Brochure"
+              style={{ width: "fit-content" }}
             >
-              <FileText size={18} /> Descargar Brochure
+              <FileText size={18} /> Ver Brochure
             </a>
           </div>
         </div>

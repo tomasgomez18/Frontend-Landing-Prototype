@@ -123,6 +123,7 @@ export const Plans = ({
   data,
   projectName,
   brochureUrl,
+  viewBrochureOnline,
   carouselImages,
   technicalSpecs,
   servicios,
@@ -427,10 +428,15 @@ export const Plans = ({
             {brochureUrl ? (
               <a
                 href={brochureUrl}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
+                download={
+                  viewBrochureOnline ? undefined : `${projectName}-Brochure.pdf`
+                }
                 className="btn-brochure detail-brochure-btn"
               >
-                <FileText size={18} /> Descargar Brochure
+                <FileText size={18} />{" "}
+                {viewBrochureOnline ? "Ver Brochure" : "Descargar Brochure"}
               </a>
             ) : (
               <button

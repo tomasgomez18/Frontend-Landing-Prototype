@@ -1003,6 +1003,7 @@
   align-items: center;
   gap: 10px;
   transition: all 0.3s ease;
+  text-decoration: none;
 }
 
 /* Color original esmeralda para los proyectos */
@@ -1820,5 +1821,76 @@
   .projects-section.is-viewing-details:not(.theme-gps) .static-map-image {
     object-fit: cover !important; /* 'cover' elimina el margen blanco dejando la imagen a borde completo */
     object-position: center !important; /* Asegura que quede siempre en el medio */
+  }
+}
+
+/* =========================================
+   COMING SOON CARDS (NUEVOS PROYECTOS)
+========================================= */
+.project-card.coming-soon-card {
+  height: 275px; /* Mitad de la altura de las tarjetas normales (550px) */
+  background-color: #f1f5f9; /* Color de fondo sutil */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default; /* No clickeable ya que no tiene detalles aún */
+}
+
+.coming-soon-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #94a3b8; /* Gris medio, muy sutil */
+  margin: 0;
+  transition: all 0.4s ease;
+  z-index: 1;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.coming-soon-overlay {
+  background: rgba(15, 23, 42, 0.85); /* Fondo que cubre y oscurece */
+  justify-content: center; /* Centramos el texto horizontalmente */
+  align-items: center;
+  padding: 20px;
+}
+
+.project-card.coming-soon-card:hover .coming-soon-title {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  background-color: #3b6db4; /* Azul de acento (combinable) */
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 0;
+  margin-top: 15px;
+}
+
+.coming-soon-badge::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+  animation: pulse-dot-white 2s infinite;
+}
+
+@media (max-width: 768px) {
+  .project-card.coming-soon-card {
+    height: 220px;
+  }
+  .coming-soon-title {
+    display: none; /* Ocultamos el título de fondo porque en móviles el overlay oscuro y cartel siempre están visibles */
   }
 }

@@ -6,9 +6,16 @@ import "./Showcase.css";
 const logoModules = import.meta.glob("../../assets/clientes/*.png", {
   eager: true,
 });
-const logos = Object.values(logoModules).map((module) => module.default);
 
-const dummyClients = logos.map((logo) => ({ imgLogo: logo }));
+const sortedLogos = Object.entries(logoModules)
+  .sort(([pathA], [pathB]) => {
+    const numA = parseInt(pathA.match(/(\d+)\.png$/)?.[1] || 0, 10);
+    const numB = parseInt(pathB.match(/(\d+)\.png$/)?.[1] || 0, 10);
+    return numA - numB;
+  })
+  .map(([, module]) => module.default);
+
+const dummyClients = sortedLogos.map((logo) => ({ imgLogo: logo }));
 
 const projects = [
   {
@@ -106,6 +113,36 @@ const projects = [
     info: "Red Contra Incendio (RCI)",
     img: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1777994473/petroandiina_owekrz.png",
+    ),
+  },
+  {
+    id: 10,
+    title: "Casa Gerala",
+    location: "",
+    category: "",
+    info: "",
+    img: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1780518953/Casa_Gerala.jpg_ktx07v.jpg",
+    ),
+  },
+  {
+    id: 11,
+    title: "Casa en Cafayate",
+    location: "",
+    category: "",
+    info: "",
+    img: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1780518970/Casa_en_Cafayate.jpg_rswkmg.jpg",
+    ),
+  },
+  {
+    id: 12,
+    title: "Consultorios Zeman-Bardeci",
+    location: "",
+    category: "",
+    info: "",
+    img: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1780518995/consultorios_Zeman-Bardeci__ywguas.png",
     ),
   },
 ];
@@ -241,24 +278,20 @@ export const Showcase = () => {
           </div>
         </div>
 
-        {/* Cinta de logos */}
-        <div className="clients-ticker-wrapper">
-          <h2 className="clients-ticker-title">
+        {/* Sección de Clientes */}
+        <div className="clients-section-wrapper">
+          <h2 className="clients-section-title">
             Clientes que <span>confían en nosotros</span>
           </h2>
-          <div className="clients-ticker">
-            {[...Array(2)].map((_, trackIndex) => (
-              <div key={`track-${trackIndex}`} className="clients-ticker-track">
-                {dummyClients.map((client, i) => (
-                  <div key={`${trackIndex}-${i}`} className="client-logo">
-                    <img
-                      src={client.imgLogo}
-                      alt={`Cliente ${i + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                ))}
+          <div className="clients-grid">
+            {dummyClients.map((client, i) => (
+              <div key={i} className="client-card"> 
+                <img
+                  src={client.imgLogo}
+                  alt={`Cliente ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             ))}
           </div>
