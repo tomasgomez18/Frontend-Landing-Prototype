@@ -1,5 +1,5 @@
 import { getImageUrl } from "../../utils/cloudinary";
-const GpsBrochure = "/pdf/MOLCA-Brochure-GPS-v2.pdf";
+const GpsBrochure = "/pdf/MOLCA-BrochureGPS.pdf";
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
 const GPS1 = getImageUrl(
@@ -280,7 +280,7 @@ export const gpsProject = {
       "https://www.google.com/maps/place/GPS/@-24.8214184,-65.492722,753m/data=!3m2!1e3!4b1!4m6!3m5!1s0x941be9ae5beb24c9:0xdba08d296affc9fe!8m2!3d-24.8214184!4d-65.492722!16s%2Fg%2F11m6r0f459?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
     points: [
       { name: "Aeropuerto", time: "10 min", icon: "Navigation" },
-      { name: "Centro de Salta", time: "8 min", icon: "Factory" },
+      { name: "Centro de Salta", time: "20 min", icon: "Factory" },
       { name: "San Lorenzo Chico", time: "5 min", icon: "Navigation" },
       { name: "San Luis", time: "5 min", icon: "Factory" },
     ],
