@@ -1,4 +1,11 @@
-import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Instagram,
+  Facebook,
+  Linkedin,
+} from "lucide-react";
 import "./Footer.css";
 
 export const Footer = () => {
@@ -59,13 +66,31 @@ export const Footer = () => {
             <div className="footer-socials-wrapper">
               <h4 className="footer-socials-title">Seguinos</h4>
               <div className="footer-socials">
-                <a href="https://www.instagram.com/molcaconstructora/" target="_blank" rel="noreferrer" className="social-link" aria-label="Instagram">
+                <a
+                  href="https://www.instagram.com/molcaconstructora/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-link"
+                  aria-label="Instagram"
+                >
                   <Instagram size={18} />
                 </a>
-                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social-link" aria-label="Facebook">
+                <a
+                  href="https://www.facebook.com/constructoramolca/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-link"
+                  aria-label="Facebook"
+                >
                   <Facebook size={18} />
                 </a>
-                <a href="https://www.linkedin.com/company/molca/" target="_blank" rel="noreferrer" className="social-link" aria-label="LinkedIn">
+                <a
+                  href="https://www.linkedin.com/company/molca/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-link"
+                  aria-label="LinkedIn"
+                >
                   <Linkedin size={18} />
                 </a>
               </div>
