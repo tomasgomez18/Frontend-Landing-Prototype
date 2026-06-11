@@ -112,7 +112,7 @@ const DL7 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304752/axo_planta_alta_am5ayd.png",
 );
 const DL8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777846792/Dise%C3%B1o_sin_t%C3%ADtulo_1_mc8nhp.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1781202619/nuevoMapa_zljds7.png",
 );
 const DLLogo = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886748/DL_duplex_evtuaz.png",
@@ -235,7 +235,12 @@ export const projectsData = [
     themeClass: "theme-casadelrio",
     heroStats: [
       { icon: "Home", end: 3, suffix: " unidades", label: "Viviendas" },
-      { icon: "Maximize", end: 102, suffix: " m²", label: "Sup. desde" },
+      {
+        icon: "Maximize",
+        value: "Entre 126/142 m²",
+        suffix: " m²",
+        label: "Superficie",
+      },
       { icon: "Layers", value: "1 y 2 plantas", label: "Tipología" },
       { icon: "MapPin", value: "San Lorenzo", label: "Ubicación" },
     ],
@@ -464,16 +469,16 @@ export const projectsData = [
     ],
     mapData: {
       locationDesc:
-        "Ubicado en la zona del Hiper Libertad, este proyecto es el punto de proyección perfecto. Te conecta rápido, sin depender del centro. Ideal para quienes están en etapa de crecimiento.",
+        "Ubicado en la zona del Ex Hiper Libertad, este proyecto es el punto de proyección perfecto. Te conecta rápido, sin depender del centro. Ideal para quienes están en etapa de crecimiento.",
       mapImage: DL8, // <--- IMAGEN DEL MAPA DUPLEX LIBERTAD (Cambiala luego)
       embedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.987654321!2d-65.495!3d-24.740!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ0JzA2LjAiUyA2NcKwMjknMTYuOCJX!5e0!3m2!1ses!2sar!4v1710000000000",
       linkUrl: "https://maps.app.goo.gl/UsiLAWKudGtk7sfaA",
       points: [
-        { name: "Hiper Libertad", time: "2 min", icon: "ShoppingBag" },
+        { name: "Ex Hiper Libertad", time: "2 min", icon: "ShoppingBag" },
         { name: "Jockey Club", time: "5 min", icon: "MapPin" },
         { name: "Centro de Convenciones", time: "5 min", icon: "Users" },
-        { name: "Paseo Libertad", time: "2 min", icon: "Users" },
+        { name: "Estadio Martearena", time: "8 min", icon: "Users" },
       ],
     },
   },
@@ -756,7 +761,7 @@ export const projectsData = [
         { name: "UNSA", time: "3 min", icon: "GraduationCap" },
         { name: "UCASAL", time: "5 min", icon: "BookOpen" },
         { name: "Polo Club", time: "3 min", icon: "GraduationCap" },
-        { name: "BAL SALTA", time: "5 min", icon: "BookOpen" },
+        { name: "Shopping Portal", time: "5 min", icon: "BookOpen" },
       ],
     },
   },
@@ -845,7 +850,6 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
                 fontSize: "0.85rem",
                 fontWeight: "500",
                 lineHeight: 1.1,
-                textTransform: "lowercase",
               }}
             >
               {s.value ? (
