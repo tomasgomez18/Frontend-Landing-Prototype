@@ -567,7 +567,9 @@ export const Plans = ({
               id="especificaciones-section"
               className="typology-specs-section"
             >
-              <div className="typology-specs-container">
+              <div
+                className={`typology-specs-container ${selected.hideServicios && selected.hideTerminaciones ? "centered-specs" : ""}`}
+              >
                 {/* Columna 1: Logo y Título */}
                 <div className="typology-logo-col">
                   {selected.typologyLogo ? (
@@ -661,107 +663,120 @@ export const Plans = ({
                   )}
                 </div>
 
-                <div className="typ-divider"></div>
-
                 {/* Columna 3: Ambientes */}
-                <div className="typology-content-col">
-                  <div className="typ-specs-group">
-                    <h5 className="tech-h5">
-                      {selected.leftTitle || "Ambientes"}
-                    </h5>
-                    {(() => {
-                      let items = [];
-                      if (
-                        currentFloorData.features &&
-                        currentFloorData.features.length > 0
-                      ) {
-                        items = [...items, ...currentFloorData.features];
-                      } else {
-                        if (
-                          currentFloorData.dormitorios &&
-                          currentFloorData.dormitorios !== "-" &&
-                          currentFloorData.dormitorios !== "0"
-                        ) {
-                          items.push({
-                            text: `${currentFloorData.dormitorios} Dormitorios`,
-                            icon: "BedDouble",
-                          });
-                        }
-                        if (
-                          currentFloorData.baños &&
-                          currentFloorData.baños !== "-"
-                        ) {
-                          items.push({
-                            text: `${currentFloorData.baños} Baños`,
-                            icon: "Bath",
-                          });
-                        }
-                      }
-                      return (
-                        <div>
-                          {items.map((f, i) => {
-                            const isObj = typeof f === "object";
-                            const text = isObj ? f.text : f;
-                            const icon =
-                              isObj && f.icon ? (
-                                getFeatureIcon(f.icon)
-                              ) : (
-                                <ChevronRight size={16} />
-                              );
-                            return (
-                              <div key={i} className="tech-item">
-                                <span className="tech-icon-detail">{icon}</span>
-                                <span>{text}</span>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      );
-                    })()}
-                  </div>
-                </div>
-
-                {/* Columna NUEVA: Servicios */}
-                {servicios && servicios.length > 0 && (
+                {!selected.hideAmbientes && (
                   <>
                     <div className="typ-divider"></div>
                     <div className="typology-content-col">
                       <div className="typ-specs-group">
-                        <h5 className="tech-h5">Servicios</h5>
-                        {servicios.map((s, i) => (
-                          <div key={i} className="tech-item">
-                            <span className="tech-bullet">•</span>
-                            <span>{s}</span>
-                          </div>
-                        ))}
+                        {!selected.hideLeftTitle && (
+                          <h5 className="tech-h5">
+                            {selected.leftTitle || "Ambientes"}
+                          </h5>
+                        )}
+                        {(() => {
+                          let items = [];
+                          if (
+                            currentFloorData.features &&
+                            currentFloorData.features.length > 0
+                          ) {
+                            items = [...items, ...currentFloorData.features];
+                          } else {
+                            if (
+                              currentFloorData.dormitorios &&
+                              currentFloorData.dormitorios !== "-" &&
+                              currentFloorData.dormitorios !== "0"
+                            ) {
+                              items.push({
+                                text: `${currentFloorData.dormitorios} Dormitorios`,
+                                icon: "BedDouble",
+                              });
+                            }
+                            if (
+                              currentFloorData.baños &&
+                              currentFloorData.baños !== "-"
+                            ) {
+                              items.push({
+                                text: `${currentFloorData.baños} Baños`,
+                                icon: "Bath",
+                              });
+                            }
+                          }
+                          return (
+                            <div>
+                              {items.map((f, i) => {
+                                const isObj = typeof f === "object";
+                                const text = isObj ? f.text : f;
+                                const icon =
+                                  isObj && f.icon ? (
+                                    getFeatureIcon(f.icon)
+                                  ) : (
+                                    <ChevronRight size={16} />
+                                  );
+                                return (
+                                  <div key={i} className="tech-item">
+                                    <span className="tech-icon-detail">
+                                      {icon}
+                                    </span>
+                                    <span>{text}</span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          );
+                        })()}
                       </div>
                     </div>
                   </>
                 )}
 
-                <div className="typ-divider"></div>
+                {/* Columna NUEVA: Servicios */}
+                {servicios &&
+                  servicios.length > 0 &&
+                  !selected.hideServicios && (
+                    <>
+                      <div className="typ-divider"></div>
+                      <div className="typology-content-col">
+                        <div className="typ-specs-group">
+                          <h5 className="tech-h5">Servicios</h5>
+                          {servicios.map((s, i) => (
+                            <div key={i} className="tech-item">
+                              <span className="tech-bullet">•</span>
+                              <span>{s}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
 
                 {/* Columna 4: Calidad */}
-                <div className="typology-content-col">
-                  <div className="typ-specs-group">
-                    <h5 className="tech-h5">
-                      {selected.rightTitle || "Terminaciones"}
-                    </h5>
-                    {(() => {
-                      let list = [];
-                      currentSpecs.forEach((spec) => {
-                        if (spec.features) list = [...list, ...spec.features];
-                        else if (spec.desc) list.push(spec.desc);
-                      });
-                      return list.map((t, i) => (
-                        <div key={i} className="tech-item">
-                          <span className="tech-bullet">•</span>
-                          <span>{t}</span>
-                        </div>
-                      ));
-                    })()}
-                  </div>
-                </div>
+                {!selected.hideTerminaciones && (
+                  <>
+                    <div className="typ-divider"></div>
+                    <div className="typology-content-col">
+                      <div className="typ-specs-group">
+                        <h5 className="tech-h5">
+                          {selected.rightTitle || "Terminaciones"}
+                        </h5>
+                        {(() => {
+                          let list = [];
+                          currentSpecs.forEach((spec) => {
+                            if (spec.features)
+                              list = [...list, ...spec.features];
+                            else if (spec.desc) list.push(spec.desc);
+                          });
+                          return list.map((t, i) => (
+                            <div key={i} className="tech-item">
+                              <span className="tech-bullet">•</span>
+                              <span>{t}</span>
+                            </div>
+                          ));
+                        })()}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
