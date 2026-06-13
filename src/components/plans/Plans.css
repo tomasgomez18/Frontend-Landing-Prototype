@@ -236,6 +236,16 @@ justify-content: space-around;
   gap: 20px; /* Reducido para dar lugar a la nueva columna */
 }
 
+/* Centrado elegante cuando se ocultan las columnas de servicios y terminaciones */
+.typology-specs-container.centered-specs {
+  justify-content: center;
+  gap: 80px;
+}
+.typology-specs-container.centered-specs .typology-content-col,
+.typology-specs-container.centered-specs .typology-sup-col {
+  flex: 0 1 auto;
+}
+
 .typology-logo-col {
   flex: 0 0 200px; /* Ancho ajustado para 4 columnas */
   display: flex;
@@ -409,6 +419,7 @@ justify-content: space-around;
     align-items: center; 
     text-align: center; 
   }
+  .typology-specs-container.centered-specs { gap: 20px; }
   .typ-divider { width: 80%; height: 1px; margin: 10px 0; }
   .typ-sup-block { align-items: center; }
   .typ-info-row { flex-direction: column; gap: 30px; }
@@ -778,13 +789,13 @@ justify-content: space-around;
 }
 
 .tech-tab-button.active {
-  background: #5D632B;
+  background: #338546;
   color: white;
-  box-shadow: 0 4px 10px rgba(93, 99, 43, 0.3);
+  box-shadow: 0 4px 10px rgba(51, 133, 70, 0.4);
 }
 
 /* Colores dinámicos según el proyecto */
-.projects-section.theme-casadelrio .tech-tab-button.active { background: #5D632B; box-shadow: 0 4px 10px rgba(93, 99, 43, 0.3); }
+.projects-section.theme-casadelrio .tech-tab-button.active { background: #338546; box-shadow: 0 4px 10px rgba(51, 133, 70, 0.4); }
 .projects-section.theme-duplex .tech-tab-button.active { background: #5B5956; box-shadow: 0 4px 10px rgba(91, 89, 86, 0.3); }
 .projects-section.theme-mitre .tech-tab-button.active { background: #5d4d4a; box-shadow: 0 4px 10px rgba(93, 77, 74, 0.3); }
 .projects-section.theme-nuevo .tech-tab-button.active { background: #334155; box-shadow: 0 4px 10px rgba(51, 65, 85, 0.3); }
