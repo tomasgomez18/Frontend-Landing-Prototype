@@ -182,9 +182,9 @@
 }
 
 .coverflow-project-title {
-  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
   color: #ffffff;
-  font-weight: 900;
+  font-weight: 650;
   margin: 0 0 10px 0;
   letter-spacing: -1px;
   line-height: 1.1;

@@ -55,7 +55,7 @@ const projects = [
     id: 4,
     title: "UCASAL",
     location: "Salta",
-    info: "Obra Nueva Auditorio y Esc. de Música",
+    info: "Obra nueva Auditorio y Esc. de Música",
     category: "Universidad",
     area: "3.112 m²",
     img: getImageUrl(
@@ -76,8 +76,8 @@ const projects = [
   {
     id: 6,
     title: "LMA Ganfeng Lithium",
-    location: "Salta - Salar del Llullaillaco",
-    category: "Minería de Litio y Energías Renovables",
+    location: "Salta - Salar del Lullaillaco",
+    category: "",
     info: "Edificio de Seguridad, Oficina de Topografía, Oficina de RRHH, Edificio de Camiones y Oficinas modulares.",
     img: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994473/LMA_Ganfeng_Lithium_dpycgx.png",
@@ -117,8 +117,8 @@ const projects = [
   },
   {
     id: 10,
-    title: "Casa Gerala",
-    location: "",
+    title: "Casa en Altos de San Lorenzo",
+    location: "Villa San Lorenzo - Salta",
     category: "",
     info: "",
     img: getImageUrl(
@@ -242,8 +242,9 @@ export const Showcase = () => {
                           />
                           <div className="coverflow-text-overlay">
                             <span className="coverflow-meta">
-                              {project.category} • {project.info}{" "}
-                              {project.area && ` • ${project.area}`}
+                              {[project.category, project.info, project.area]
+                                .filter(Boolean)
+                                .join(" • ")}
                             </span>
                             <h3 className="coverflow-project-title">
                               {project.title}
