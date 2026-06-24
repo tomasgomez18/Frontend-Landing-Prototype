@@ -40,7 +40,7 @@ export const Footer = () => {
               <Phone size={18} className="footer-icon-inline" />
               <div className="footer-info-text">
                 <h4>Teléfono</h4>
-                <p>+54 9 387 412-4191</p>
+                <p>+54 9 387 267-4545</p>
               </div>
             </div>
 
