@@ -1396,7 +1396,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
 
               {/* PROYECTO ESTRELLA (GPS) DE ANCHO COMPLETO */}
               {starProject && (
-                <div className="star-project-wrapper">
+                <div className="star-project-wrapper disabled">
                   {starProject.logo && (
                     <img
                       src={starProject.logo}
@@ -1421,6 +1421,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                     <button
                       className="card-btn star-btn"
                       onClick={() => handleViewProject(starProject)}
+                      disabled
                     >
                       Ver Detalles
                     </button>

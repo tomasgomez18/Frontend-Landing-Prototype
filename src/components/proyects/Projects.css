@@ -363,6 +363,21 @@
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
 }
 
+.star-project-wrapper.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none; /* Evita cualquier interacción con la tarjeta */
+}
+
+.star-project-wrapper.disabled .star-project-image::after {
+  opacity: 1; /* Muestra el degradado para la legibilidad del texto */
+}
+
+.star-project-wrapper.disabled .star-project-content {
+  opacity: 1; /* Muestra el contenido (título, etc.) */
+  transform: translateY(0);
+}
+
 .star-project-image {
   position: absolute;
   inset: 0;
