@@ -1395,8 +1395,8 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
               </div>
 
               {/* PROYECTO ESTRELLA (GPS) DE ANCHO COMPLETO */}
-              {starProject && (
-                <div className="star-project-wrapper disabled">
+              {/*  {starProject && (
+                <div className="star-project-wrapper">
                   {starProject.logo && (
                     <img
                       src={starProject.logo}
@@ -1405,7 +1405,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                     />
                   )}
                   <div className="star-project-image">
-                    {/* Usamos el headerImage porque suele ser apaisada y se ve mejor de fondo */}
+                   
                     <img
                       src={starProject.headerImage || starProject.image}
                       alt={starProject.name}
@@ -1421,13 +1421,12 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                     <button
                       className="card-btn star-btn"
                       onClick={() => handleViewProject(starProject)}
-                      disabled
                     >
                       Ver Detalles
                     </button>
                   </div>
                 </div>
-              )}
+              )} */}
 
               {/* GRILLA ESTÁTICA DE LOS DEMÁS PROYECTOS */}
               <div className="projects-grid">
