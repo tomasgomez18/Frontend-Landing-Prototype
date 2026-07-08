@@ -750,7 +750,7 @@ export const projectsData = [
   },
   {
     id: 5,
-    name: "Casas del Milagro",
+    name: "Proyecto Osadía",
     location: "",
     status: "PRÓXIMAMENTE",
     category: "Nuevos Proyectos",
