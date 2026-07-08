@@ -15,7 +15,7 @@ const galleryImages = [
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011874/LOGO3_uxscee.png",
     ),
   },
-  {
+  /*  {
     id: 9,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
@@ -25,7 +25,7 @@ const galleryImages = [
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
-  },
+  }, */
   {
     id: 2,
     src: getImageUrl(
@@ -48,7 +48,8 @@ const galleryImages = [
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",
     ),
   },
-  {
+  ,
+  /* {
     id: 10,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-4-_1_zewgfs.jpg",
@@ -58,8 +59,7 @@ const galleryImages = [
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
-  },
-  {
+  } */ {
     id: 4,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012106/CR4_xiwqge.png",
@@ -81,7 +81,7 @@ const galleryImages = [
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011874/LOGO3_uxscee.png",
     ),
   },
-  {
+  /* {
     id: 11,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-3-_1_om3hbh.jpg",
@@ -91,7 +91,7 @@ const galleryImages = [
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
-  },
+  }, */
   {
     id: 6,
     src: getImageUrl(
@@ -114,7 +114,7 @@ const galleryImages = [
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012173/LOGO4_cvwbtm.png",
     ),
   },
-  {
+  /* {
     id: 12,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-8-_1_kltwkx.jpg",
@@ -124,7 +124,7 @@ const galleryImages = [
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
     ),
-  },
+  }, */
   {
     id: 8,
     src: getImageUrl(
