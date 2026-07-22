@@ -37,7 +37,7 @@ const projects = [
     info: "Remodelación",
     area: "10.300 m²",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994475/AEROP_wygalz.png",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1784745123/aerop_fasvd5.png",
     ),
   },
   {
