@@ -14,6 +14,10 @@ import {
   BedDouble,
   Sprout,
   Sun,
+  KeyRound,
+  CircleDollarSign,
+  Pickaxe,
+  TreeDeciduous,
 } from "lucide-react";
 import { HeroInfoCard, AnimatedCounter } from "../hero/Hero";
 import { motion } from "framer-motion";
@@ -23,8 +27,11 @@ import Location from "../location/Location";
 const CasasDelRioBrochure = "/pdf/MOLCA_CasasdelRio.pdf";
 const DuplexVentusBrochure = "/pdf/MOLCA_DuplexVentus.pdf";
 const EdificioMitreBrochure = "/pdf/MOLCA_EdificioMitre.pdf";
+const OsadiaBrochure = "/pdf/MOLCA-BrochureOSADÍA.pdf";
 import { getImageUrl } from "../../utils/cloudinary";
 import { gpsProject } from "./gpsData";
+import { gs01Project } from "./gs01Data";
+import Gs01View from "./Gs01View";
 import "./GpsProject.css";
 
 // --- LLAMADAS A CLOUDINARY ---
@@ -133,7 +140,7 @@ const EM5 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
 );
 const EM7 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776744118/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_fill,g_auto,w_1920,h_1200/v1776744118/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
 );
 const EM8 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1777083425/EM6_h6hnx3.jpg",
@@ -184,6 +191,63 @@ const EM22 = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1777847018/Dise%C3%B1o_sin_t%C3%ADtulo_2_zh5eph.png",
 );
 
+// --- IMÁGENES OSADÍA  ---
+
+const OS1 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/1_l9ohbp.jpg",
+);
+const OS1_WIDE = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_fill,g_auto,w_1920,h_1080/v1787458698/1_l9ohbp.jpg",
+); // Recorte panorámico 16:9 para el hero
+const OS1_CARD = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/c_fill,g_auto,w_1440,h_680/v1787458698/1_l9ohbp.jpg",
+); // Recorte ancho para la card del home
+const OS2 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/2_ddpyfz.jpg",
+);
+const OS3 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458700/osadia_plano_3x_ehswdv.png",
+);
+const OS4 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458704/axo_3x_gw7pbl.png",
+);
+const OS5 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458713/4_fizu4g.png",
+);
+const OS6 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458713/8_gkajoe.png",
+);
+const OS7 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/mapa_rqznoa.png",
+);
+const OS8 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458717/9_oaq9jw.png",
+); // ¿Por qué elegir Osadía?
+const OS9 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458714/5_dw7hnn.png",
+); // ¿Por qué elegir Osadía?
+const OS10 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458714/6_xcfbbc.png",
+); // ¿Por qué elegir Osadía?
+const OS11 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458712/7_upbvz9.png",
+); // ¿Por qué elegir Osadía?
+const OS12 = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458697/3_qjrkuh.jpg",
+); // ¿Por qué elegir Osadía?
+const OS_FRENTE = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458697/frente_3x_hibpfk.png",
+); // ¿Por qué elegir Osadía?
+const OS_CORTE = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458697/corte_A-A_3x_x8n7ff.png",
+); // ¿Por qué elegir Osadía?
+const OS_CONTRAFRENTE = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458696/contrafrente_3x_ck0au4.png",
+); // ¿Por qué elegir Osadía?
+const OSLogo = getImageUrl(
+  "https://res.cloudinary.com/da1hje3a1/image/upload/e_colorize:30,co_white/v1787458698/osadia_isologo_3x_ibaqnk.png",
+);
+
 // --- LOGOS DE TIPOLOGÍAS Y FOTOS PARA TARJETA AZUL ---
 const CRLOGOa = getImageUrl(
   "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886718/2plantas_u5al8x.png",
@@ -219,10 +283,11 @@ const LogoEM = getImageUrl(
 
 export const projectsData = [
   { ...gpsProject, viewBrochureOnline: true },
+  { ...gs01Project, viewBrochureOnline: true },
   {
     id: 1,
     name: "Casas del Río",
-    location: "San Lorenzo, Salta",
+    location: "San Lorenzo | Salta",
     status: "EN OBRA",
     category: "Casas del Río",
     image: CR1,
@@ -434,6 +499,7 @@ export const projectsData = [
         subtitle: "Dúplex 2 Plantas",
         sup: "87,37 m²",
         img: DL5,
+        hideHeroTabs: true,
         typologyLogo: CRLOGOa, // <-- ACÁ ES DONDE VA, ADENTRO DE LA TIPOLOGÍA
         specsImages: [DL4, DL3], // <-- Puse 2 fotos porque el dúplex tiene Planta Baja y Alta
         carouselImages: [DL1, DL2, DL3, DL4],
@@ -491,6 +557,7 @@ export const projectsData = [
     image: EM1,
     logo: LogoEM,
     typologyLogo: EMLOGO,
+    headerImage: EM7,
     description:
       "Ubicado en una zona privilegiada de Salta, Mitre 2695 redefine el concepto de vivir en la ciudad. Un desarrollo diseñado con altos estándares de calidad, espacios luminosos y terminaciones exclusivas para quienes buscan confort, seguridad y cercanía a todo.",
     brochureUrl: EdificioMitreBrochure,
@@ -751,26 +818,85 @@ export const projectsData = [
   {
     id: 5,
     name: "Proyecto Osadía",
-    location: "",
-    status: "PRÓXIMAMENTE",
-    category: "Nuevos Proyectos",
-    isComingSoon: true,
-  },
-  {
-    id: 6,
-    name: "Proyecto Housing",
-    location: "",
-    status: "PRÓXIMAMENTE",
-    category: "Nuevos Proyectos",
-    isComingSoon: true,
-  },
-  {
-    id: 7,
-    name: "Edificio Siria",
-    location: "",
-    status: "PRÓXIMAMENTE",
-    category: "Nuevos Proyectos",
-    isComingSoon: true,
+    location: "La Ciénega, San Lorenzo | Salta",
+    status: "LLAVE EN MANO",
+    category: "Viviendas",
+    image: OS1_CARD,
+    logo: OSLogo,
+    headerImage: OS1_WIDE,
+    description:
+      "Osadía nace para quienes entienden que construir una vida con sentido también implica animarse a elegir un nuevo comienzo. Un proyecto exclusivo de tres viviendas en La Ciénega, San Lorenzo.",
+    brochureUrl: OsadiaBrochure,
+    viewBrochureOnline: true,
+    hideHeroTabs: true,
+    themeClass: "theme-osadia",
+    heroStats: [
+      { icon: "Home", end: 3, suffix: " unidades", label: "Viviendas" },
+      {
+        icon: "Maximize",
+        value: "113 m²",
+        suffix: " m²",
+        label: "Superficie",
+      },
+      {
+        icon: "CircleDollarSign",
+        value: " ",
+        label: "Sin expensas",
+      },
+      { icon: "KeyRound", value: " ", label: "Llave en mano" },
+    ],
+    servicios: ["Gas", "Energía eléctrica", "Instalación sanitaria completa"],
+    technicalSpecs: [
+      {
+        icon: "Award",
+        title: "Calidad y Servicios",
+        features: [
+          "Carpintería de aluminio con DVH",
+          "Pisos porcelanato",
+          "Artefactos y grifería de primera calidad",
+          "Mesadas de granito",
+          "Muebles bajo mesada en MDF",
+          "Placares en dormitorios",
+          "Preinstalación para aire acondicionado y calefacción",
+        ],
+      },
+    ],
+    planos: [
+      {
+        id: 501,
+        tipo: "VIVIENDA OSADÍA",
+        subtitle: "Casa de 1 Planta",
+        sup: "113 m²",
+        supLabel: "Construidos",
+        img: OS4,
+        typologyLogo: OSLogo,
+        specsImages: [OS4],
+        carouselImages: [OS5, OS6, OS2, OS8, OS9, OS10, OS11, OS12],
+        axonometriaImages: [OS1],
+        planoImages: [OS3],
+        features: [
+          { text: "Living comedor integrado", icon: "Sofa" },
+          { text: "Cocina", icon: "Utensils" },
+          { text: "2 Dormitorios (1 en suite)", icon: "BedDouble" },
+          { text: "1 Baño completo", icon: "Bath" },
+          { text: "Garage techado (1 auto)", icon: "Car" },
+          { text: "Galería con asador", icon: "FlameKindling" },
+        ],
+      },
+    ],
+    mapData: {
+      locationDesc:
+        "A minutos de la ciudad, en el barrio Septiembre, San Lorenzo Chico, el verde sigue marcando el ritmo. Un entorno donde la naturaleza, la tranquilidad y la cercanía conviven en equilibrio, para quienes se animan a elegir una forma diferente de vivir.",
+      mapImage: OS7,
+      embedUrl: "https://maps.app.goo.gl/N5k736TaaNx5Vy9z6",
+      linkUrl: "https://maps.app.goo.gl/qwTmWPkXQPAs57QK8",
+      points: [
+        { name: "Circunvalación Oeste", time: "2 min", icon: "Navigation" },
+        { name: "Centro de Salta", time: "14 min", icon: "Factory" },
+        { name: "Aeropuerto", time: "13 min", icon: "Factory" },
+        { name: "YPF", time: "2 min", icon: "Navigation" },
+      ],
+    },
   },
 ];
 
@@ -798,6 +924,14 @@ const ProjectSpecificInfoCard = ({ stats, themeClass }) => {
         return <Sprout size={24} strokeWidth={1.5} />;
       case "Sun":
         return <Sun size={24} strokeWidth={1.5} />;
+      case "KeyRound":
+        return <KeyRound size={24} strokeWidth={1.5} />;
+      case "CircleDollarSign":
+        return <CircleDollarSign size={24} strokeWidth={1.5} />;
+      case "Pickaxe":
+        return <Pickaxe size={24} strokeWidth={1.5} />;
+      case "TreeDeciduous":
+        return <TreeDeciduous size={24} strokeWidth={1.5} />;
       default:
         return <Maximize size={24} strokeWidth={1.5} />;
     }
@@ -995,7 +1129,7 @@ const GpsCustomView = ({ project, onBack }) => {
                 >
                   <img
                     src={img}
-                    alt={`Galería GPS ${index + 1}`}
+                    alt={`Galería ${project.name} ${index + 1}`}
                     loading="lazy"
                   />
                 </div>
@@ -1332,13 +1466,19 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
 
   // Separamos el proyecto estrella (GPS tiene el id: 4) de los demás
   const starProject = projectsData.find((p) => p.id === 4);
-  const otherProjects = projectsData.filter((p) => p.id !== 4);
+  const originalProjects = projectsData.filter((p) => p.id !== 4 && p.id < 5);
+  const newProjects = projectsData.filter((p) => p.id > 4);
 
   return (
     <section
       id="proyecto"
       className={`projects-section ${viewingProject ? "is-viewing-details " + viewingProject.themeClass : ""}`}
-      style={viewingProject?.themeClass === "theme-gps" ? { padding: 0 } : {}}
+      style={
+        viewingProject?.themeClass === "theme-gps" ||
+        viewingProject?.themeClass === "theme-gs01"
+          ? { padding: 0 }
+          : {}
+      }
     >
       {viewingProject && (
         <button
@@ -1363,6 +1503,8 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       )}
       {viewingProject?.themeClass === "theme-gps" ? (
         <GpsCustomView project={viewingProject} onBack={handleBack} />
+      ) : viewingProject?.themeClass === "theme-gs01" ? (
+        <Gs01View project={viewingProject} onBack={handleBack} />
       ) : (
         <div className="projects-container">
           {viewingProject ? (
@@ -1378,6 +1520,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                 description={viewingProject.description}
                 onBack={handleBack}
                 headerImage={viewingProject.headerImage || viewingProject.image}
+                hideHeroTabs={viewingProject.hideHeroTabs}
               />
               {viewingProject.mapData && (
                 <Location
@@ -1429,7 +1572,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
 
               {/* GRILLA ESTÁTICA DE LOS DEMÁS PROYECTOS */}
               <div className="projects-grid">
-                {otherProjects.map((project) =>
+                {originalProjects.map((project) =>
                   project.isComingSoon ? (
                     <div
                       key={project.id}
@@ -1446,7 +1589,10 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                       </div>
                     </div>
                   ) : (
-                    <div key={project.id} className="project-card">
+                    <div
+                      key={project.id}
+                      className={`project-card ${project.themeClass || ""}`}
+                    >
                       <div className="card-image">
                         <img
                           src={project.image}
@@ -1481,6 +1627,67 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
                   ),
                 )}
               </div>
+
+              {/* NUEVOS PROYECTOS (Osadía + GS01): mitad de ancho,
+                  mismo alto que el proyecto estrella */}
+              {newProjects.length > 0 && (
+                <div className="projects-grid half-grid">
+                  {newProjects.map((project) =>
+                    project.isComingSoon ? (
+                      <div
+                        key={project.id}
+                        className="project-card coming-soon-card"
+                      >
+                        <h3 className="coming-soon-title">{project.name}</h3>
+                        <div className="card-overlay coming-soon-overlay">
+                          <div className="card-info">
+                            <h3>{project.name}</h3>
+                            <div className="coming-soon-badge">
+                              Próximamente...
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        key={project.id}
+                        className={`project-card ${project.themeClass || ""}`}
+                      >
+                        {project.logo && (
+                          <img
+                            src={project.logo}
+                            alt={`Logo ${project.name}`}
+                            className="half-card-logo"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                        <div className="card-image">
+                          <img
+                            src={project.image}
+                            alt={project.name}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div className="card-status">{project.status}</div>
+                        </div>
+                        <div className="card-overlay">
+                          <div className="card-info half-card-info">
+                            <h3>{project.name}</h3>
+                            <p>{project.location}</p>
+                            <button
+                              className="card-btn star-btn"
+                              onClick={() => handleViewProject(project)}
+                            >
+                              Ver Detalles
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ),
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>
