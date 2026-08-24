@@ -250,10 +250,10 @@ justify-content: space-around;
   flex: 0 0 200px; /* Ancho ajustado para 4 columnas */
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
   text-align: center;
-  gap: 15px;
+  gap: 2px;
   
 }
 
@@ -269,6 +269,23 @@ justify-content: space-around;
 /* Efecto de zoom al mantener el hover exclusivamente sobre el logo de los proyectos (Casas del Río, GPS, etc.) */
 .typology-logo-col img:hover {
   transform: scale(1.15);
+}
+
+/* Logo de tipología de Osadía un poco más chico que el resto */
+.theme-osadia .typology-logo-col img {
+  height: auto;
+}
+.theme-osadia .typology-logo-col {
+ display: flex;
+ flex-direction: column;
+/*  justify-content: space-around; */
+ align-self: center;
+}
+.theme-osadia .typology-logo-col {
+ display: flex;
+ flex-direction: column;
+ align-self: last baseline;
+ gap: 45px;
 }
 
 .typology-logo-placeholder {
@@ -317,6 +334,9 @@ justify-content: space-around;
 
 .projects-section.theme-duplex .typ-title-top,
 .projects-section.theme-duplex .typ-title-bottom { color: #5B5956; }
+
+.projects-section.theme-osadia .typ-title-top { color: #5B5956 }
+.projects-section.theme-osadia .typ-title-bottom { color: #5B5956}
 
 .projects-section.theme-mitre .typ-title-top,
 .projects-section.theme-mitre .typ-title-bottom { color: #5d4d4a; }
