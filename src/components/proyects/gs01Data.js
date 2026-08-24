@@ -41,7 +41,7 @@ export const gs01Project = {
   id: 6,
   name: "GS01",
   location: "Barrio Septiembre, San Lorenzo Chico | Salta",
-  status: "EN VENTA",
+  status: "PRÓXIMAMENTE",
   category: "Galpones e Industria",
   themeClass: "theme-gs01",
   image: GS01_PORTADA_CARD,
