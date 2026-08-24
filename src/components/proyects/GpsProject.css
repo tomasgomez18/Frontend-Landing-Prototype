@@ -636,4 +636,10 @@
   .gps-bottom-cards-grid {
     grid-template-columns: 1fr;
   }
+  .gps-bottom-card-title {
+    font-size: 1.1rem;
+  }
+  .gps-bottom-card-back p {
+    font-size: 0.9rem;
+  }
 }
