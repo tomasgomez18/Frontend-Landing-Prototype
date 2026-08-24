@@ -38,6 +38,17 @@ const galleryImages = [
     ),
   },
   {
+    id: 15,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458245/GS-01_FACHADA_003_bvhag9.png",
+    ),
+    title: "GS01",
+    size: "large",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/e_colorize:100,co_rgb:FF6B00/v1787458242/Recurso_29_3x_fikg9d.png",
+    ),
+  },
+  {
     id: 3,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011484/DL5_lz0xql.png",
@@ -83,6 +94,18 @@ const galleryImages = [
     ),
   },
   {
+    id: 17,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458712/7_upbvz9.png",
+    ),
+    title: "Proyecto Osadía",
+    size: "small",
+    logoClass: "gallery-logo-osadia",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/e_colorize:30,co_white/v1787458698/osadia_isologo_3x_ibaqnk.png",
+    ),
+  },
+  {
     id: 11,
     src: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-3-_1_om3hbh.jpg",
@@ -91,6 +114,18 @@ const galleryImages = [
     size: "small",
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_40_2x_aajvzc.png",
+    ),
+  },
+  {
+    id: 14,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/1_l9ohbp.jpg",
+    ),
+    title: "Proyecto Osadía",
+    size: "wide",
+    logoClass: "gallery-logo-osadia",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/e_colorize:30,co_white/v1787458698/osadia_isologo_3x_ibaqnk.png",
     ),
   },
   {
@@ -135,6 +170,30 @@ const galleryImages = [
     size: "small",
     logo: getImageUrl(
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",
+    ),
+  },
+  {
+    id: 13,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/2_ddpyfz.jpg",
+    ),
+    title: "Proyecto Osadía",
+    size: "small",
+    logoClass: "gallery-logo-osadia",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/e_colorize:30,co_white/v1787458698/osadia_isologo_3x_ibaqnk.png",
+    ),
+  },
+
+  {
+    id: 16,
+    src: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458249/GS-01_INTERIOR_copia1_xfxk8y.png",
+    ),
+    title: "GS01",
+    size: "small",
+    logo: getImageUrl(
+      "https://res.cloudinary.com/da1hje3a1/image/upload/e_colorize:100,co_rgb:FF6B00/v1787458242/Recurso_29_3x_fikg9d.png",
     ),
   },
 ];
@@ -209,7 +268,7 @@ export const Gallery = () => {
                   <img
                     src={img.logo}
                     alt="Logo Proyecto"
-                    className="gallery-project-logo"
+                    className={`gallery-project-logo ${img.logoClass || ""}`}
                   />
                 )}
                 <div className="gallery-text-content">

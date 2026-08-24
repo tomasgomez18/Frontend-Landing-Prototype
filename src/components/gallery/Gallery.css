@@ -112,6 +112,11 @@
   transform: translateY(0);
   opacity: 1;
 }
+
+/* Logo de Osadía un poco más chico en la galería */
+.gallery-project-logo.gallery-logo-osadia {
+  max-height: 20px;
+}
 .lightbox {
   position: fixed;
   inset: 0;
