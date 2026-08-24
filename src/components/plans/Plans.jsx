@@ -130,6 +130,7 @@ export const Plans = ({
   description,
   onBack,
   headerImage,
+  hideHeroTabs,
 }) => {
   const [selected, setSelected] = useState(
     data && data.length > 0 ? data[0] : null,
@@ -319,6 +320,8 @@ export const Plans = ({
   };
 
   const renderTabs = (isBottom = false) => {
+    // Si el proyecto tiene hideHeroTabs, no mostramos los botones de tipologías (solo el de brochure)
+    if (hideHeroTabs) return null;
     const isDropOpen = isBottom ? isBottomDropdownOpen : isDropdownOpen;
     const setIsDropOpen = isBottom
       ? setIsBottomDropdownOpen
