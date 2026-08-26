@@ -59,7 +59,7 @@ const galleryImages = [
       "https://res.cloudinary.com/da1hje3a1/image/upload/v1776012009/LOGO4_ncjsoc.png",
     ),
   },
-  ,
+
   {
     id: 10,
     src: getImageUrl(

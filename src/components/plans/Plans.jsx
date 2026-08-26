@@ -7,10 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
-  Settings,
-  Grid as GridIcon,
   Droplets,
-  Award,
   Sofa,
   Utensils,
   Flame,
@@ -49,7 +46,7 @@ const textVariants = {
 };
 
 // --- Componente: Carrusel Centrado (Cover Flow) ---
-const ProjectCarousel = ({ images, isSold, children }) => {
+const ProjectCarousel = ({ images, children }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isCarouselVisible, setIsCarouselVisible] = useState(false);
   const carouselRef = useRef(null);
@@ -169,26 +166,20 @@ export const Plans = ({
     },
   ];
 
-  const getIcon = (name) => {
-    switch (name) {
-      case "Settings":
-        return <Settings size={28} />;
-      case "Grid":
-        return <GridIcon size={28} />;
-      case "Droplets":
-        return <Droplets size={28} />;
-      case "Award":
-        return <Award size={28} />;
-      default:
-        return <Settings size={28} />;
-    }
-  };
+  // Sincronizar la tipología seleccionada con los datos (ajuste durante el render)
+  const [prevData, setPrevData] = useState(data);
+  if (data !== prevData) {
+    setPrevData(data);
+    setSelected(data && data.length > 0 ? data[0] : null);
+  }
 
-  useEffect(() => {
-    if (data && data.length > 0) {
-      setSelected(data[0]);
-    }
-  }, [data]);
+  // Al cambiar de tipología se resetea el índice de planta/nivel
+  // (ajuste de estado durante el render, sin effects)
+  const [prevSelected, setPrevSelected] = useState(selected);
+  if (selected !== prevSelected) {
+    setPrevSelected(selected);
+    setImageIndex(0);
+  }
 
   if (!data || data.length === 0 || !selected) return null;
 
@@ -211,11 +202,6 @@ export const Plans = ({
     selected.technicalSpecs ||
     technicalSpecs ||
     defaultSpecs;
-
-  // --- Efecto para el carrusel automático de las vistas técnicas (Plantas) ---
-  useEffect(() => {
-    setImageIndex(0);
-  }, [selected]);
 
   // --- Función para renderizar los iconos dinámicos de la distribución ---
   const getFeatureIcon = (name) => {
@@ -520,7 +506,7 @@ export const Plans = ({
                 "relative" /* Necesario para que la marca de agua quede contenida aquí */,
             }}
           >
-            <ProjectCarousel images={currentImages} isSold={selected.vendida}>
+            <ProjectCarousel images={currentImages}>
               {/* Contenedor de Botoneras (Tipologías) dentro del carrusel, en la parte inferior */}
               <div className="top-tabs-wrapper" id="botonera-inferior">
                 {(projectName === "Mitre 2695" ||
