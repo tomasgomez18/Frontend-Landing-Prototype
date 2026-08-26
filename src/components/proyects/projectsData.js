@@ -792,7 +792,7 @@ export const projectsData = [
     id: 5,
     name: "Proyecto Osadía",
     location: "La Ciénega, San Lorenzo | Salta",
-    status: "LLAVE EN MANO",
+    status: "EN OBRA",
     category: "Viviendas",
     image: OS1_CARD,
     logo: OSLogo,
