@@ -16,17 +16,9 @@
 
 .theme-osadia .back-btn,
 .theme-osadia .planos-title,
-.theme-osadia .spec-card h4,
-.theme-osadia .spec-icon svg,
-.theme-osadia .mini-stat svg,
 .theme-osadia .point-icon svg,
 .theme-osadia .location-title {
   color: #806F5C !important;
-}
-
-.theme-osadia .plano-features-list li::before {
-  content: '✓';
-  color: #1D6E68;
 }
 
 .theme-osadia .planos-tag,

@@ -10,17 +10,9 @@
 
 .theme-mitre .back-btn,
 .theme-mitre .planos-title,
-.theme-mitre .spec-card h4,
-.theme-mitre .spec-icon svg,
-.theme-mitre .mini-stat svg,
 .theme-mitre .point-icon svg,
 .theme-mitre .location-title {
   color: #64514B!important;
-}
-
-.theme-mitre .plano-features-list li::before {
-  content: '✓';
-  color: #5d4d4a;
 }
 
 .theme-mitre .planos-tag,
@@ -96,8 +88,6 @@
 }
 
 .projects-section.theme-mitre .text-dot.active { background-color: #5d4d4a !important; }
-
-.theme-mitre .custom-list-icon { color: #5d4d4a; }
 
 /* --- Detalle: títulos de tipología y botonera --- */
 .projects-section.theme-mitre .typ-title-top,

@@ -2,20 +2,6 @@
   margin-bottom: 80px;
 }
 
-.align-left-desktop {
-  text-align: left;
-}
-
-.planos-header {
-  margin-bottom: 2rem;
-}
-
-.planos-header .planos-tag {
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 11px;
-} 
-
 .planos-title {
   font-size: 3rem;
   letter-spacing: -2px;
@@ -33,15 +19,6 @@
   font-weight: 400;
   margin-top: 20px;
   max-width: 800px;
-}
-
-.planos-tabs-container {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 2rem;
 }
 
 .planos-tabs {
@@ -83,46 +60,6 @@
   grid-template-columns: 1.5fr 1fr;
   gap: 50px;
   align-items: center;
-}
-
-.plano-img-wrapper {
-  background: white;
-  position: relative;
-  border-radius: 0;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-  overflow: hidden;
-}
-
-.plano-img-wrapper img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-/* --- Indicadores del Carrusel --- */
-.carousel-indicators {
-  position: absolute;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-  z-index: 10;
-}
-
-.carousel-dot {
-  width: 25px;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.4);
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.carousel-dot.active {
-  background: rgba(255, 255, 255, 0.95);
-  width: 40px;
 }
 
 .btn-brochure {
@@ -336,11 +273,6 @@ justify-content: space-around;
   color: #090909;
 }
 
-.typ-sup-icon {
-  color: #d8dde3;
-  margin-bottom: 5px;
-}
-
 .typ-sup-val {
   font-size: 1.8rem;
   font-weight: 800;
@@ -371,14 +303,6 @@ justify-content: space-around;
   font-size: 0.95rem;
   line-height: 1.6;
   margin: 0;
-}
-
-.typ-info-row {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap; /* Permite que fluya horizontalmente */
-  gap: 40px;
-  width: 100%;
 }
 
 .typ-specs-group {
@@ -497,12 +421,6 @@ justify-content: space-around;
   -webkit-transform: translateZ(0);
 }
 
-.tech-info-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
 .tech-h5 {
   color: var(--cafe);
   text-transform: uppercase;
@@ -511,12 +429,6 @@ justify-content: space-around;
   letter-spacing: 2px;
   margin-bottom: 15px;
   opacity: 0.9;
-}
-
-.tech-list-2col {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 15px; /* Espacio horizontal entre las dos columnas */
 }
 
 .tech-item {
@@ -756,10 +668,6 @@ justify-content: space-around;
   padding: 12px;
   gap: 20px;
   z-index: 20;
-}
-
-.bottom-tabs-title {
-  display: none;
 }
 
 .bottom-tabs-container .detail-tab-btn {

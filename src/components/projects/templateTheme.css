@@ -13,17 +13,9 @@
 
 .theme-nuevo .back-btn,
 .theme-nuevo .planos-title,
-.theme-nuevo .spec-card h4,
-.theme-nuevo .spec-icon svg,
-.theme-nuevo .mini-stat svg,
 .theme-nuevo .point-icon svg,
 .theme-nuevo .location-title {
   color: #334155 !important; /* Color de textos e iconos */
-}
-
-.theme-nuevo .plano-features-list li::before {
-  content: '✓';
-  color: #334155;
 }
 
 .theme-nuevo .planos-tag,
@@ -48,8 +40,6 @@
 }
 
 .projects-section.theme-nuevo .text-dot.active { background-color: #334155 !important; }
-
-.theme-nuevo .custom-list-icon { color: #535533; }
 
 /* Detalle: títulos de tipología y botonera */
 .projects-section.theme-nuevo .typ-title-top,

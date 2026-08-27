@@ -10,17 +10,9 @@
 
 .theme-duplex .back-btn,
 .theme-duplex .planos-title,
-.theme-duplex .spec-card h4,
-.theme-duplex .spec-icon svg,
-.theme-duplex .mini-stat svg,
 .theme-duplex .point-icon svg,
 .theme-duplex .location-title {
   color: #5B5956 !important;
-}
-
-.theme-duplex .plano-features-list li::before {
-  content: '✓';
-  color: #5B5956;
 }
 
 .theme-duplex .planos-tag,
@@ -85,8 +77,6 @@
 }
 
 .projects-section.theme-duplex .text-dot.active { background-color: #5B5956 !important; }
-
-.theme-duplex .custom-list-icon { color: #5B5956; }
 
 /* --- Detalle: títulos de tipología y botonera --- */
 .projects-section.theme-duplex .typ-title-top,

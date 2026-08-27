@@ -10,17 +10,9 @@
 
 .theme-casadelrio .back-btn,
 .theme-casadelrio .planos-title,
-.theme-casadelrio .spec-card h4,
-.theme-casadelrio .spec-icon svg,
-.theme-casadelrio .mini-stat svg,
 .theme-casadelrio .point-icon svg,
 .theme-casadelrio .location-title {
   color: #5D632B !important;
-}
-
-.theme-casadelrio .plano-features-list li::before {
-  content: '✓';
-  color: #5D632B;
 }
 
 .theme-casadelrio .planos-tag,
@@ -88,8 +80,6 @@
 }
 
 .projects-section.theme-casadelrio .text-dot.active { background-color: #5D632B !important; }
-
-.theme-casadelrio .custom-list-icon { color: #5D632B; }
 
 /* --- Detalle: títulos de tipología y botonera --- */
 .projects-section.theme-casadelrio .typ-title-top,
