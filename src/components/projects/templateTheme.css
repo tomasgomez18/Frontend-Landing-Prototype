@@ -1,0 +1,58 @@
+/* =========================================
+   TEMA NUEVO PROYECTO (PLANTILLA)
+   Copiá este archivo como <tuProyecto>.css, renombrá
+   "theme-nuevo" por tu themeClass, cambiá los colores
+   e importalo desde tu <Proyecto>View.jsx.
+   Los textos viven en data.js de tu carpeta de proyecto.
+========================================= */
+.theme-nuevo .pin-dot { background-color: #334155 !important; }
+
+.theme-nuevo {
+  background-color: #eae8e3 !important; /* Color de fondo principal */
+}
+
+.theme-nuevo .back-btn,
+.theme-nuevo .planos-title,
+.theme-nuevo .spec-card h4,
+.theme-nuevo .spec-icon svg,
+.theme-nuevo .mini-stat svg,
+.theme-nuevo .point-icon svg,
+.theme-nuevo .location-title {
+  color: #334155 !important; /* Color de textos e iconos */
+}
+
+.theme-nuevo .plano-features-list li::before {
+  content: '✓';
+  color: #334155;
+}
+
+.theme-nuevo .planos-tag,
+.theme-nuevo .location-tag {
+  color: #334155 !important; 
+  background-color: #e2e8f0 !important; /* Fondo de las pequeñas etiquetas */
+}
+
+.theme-nuevo .tab-btn.active,
+.theme-nuevo .bottom-tabs-container .detail-tab-btn:hover,
+.theme-nuevo .bottom-tabs-container .detail-tab-btn.active,
+.theme-nuevo .btn-brochure,
+.theme-nuevo .btn-google-maps {
+  background-color: #334155 !important; /* Color de fondo de los botones */
+  color: white !important; 
+  border-color: #334155 !important;
+}
+
+/* Carrusel */
+.projects-section.theme-nuevo .project-detail-carousel {
+  background-color: #0f172a; /* Slate oscuro */
+}
+
+.projects-section.theme-nuevo .text-dot.active { background-color: #334155 !important; }
+
+.theme-nuevo .custom-list-icon { color: #535533; }
+
+/* Detalle: títulos de tipología y botonera */
+.projects-section.theme-nuevo .typ-title-top,
+.projects-section.theme-nuevo .typ-title-bottom { color: #641414; }
+
+.projects-section.theme-nuevo .tech-tab-button.active { background: #334155; box-shadow: 0 4px 10px rgba(51, 65, 85, 0.3); }

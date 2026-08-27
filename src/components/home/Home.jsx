@@ -1,6 +1,6 @@
 import { Suspense, lazy } from "react";
 import { Hero } from "../hero/Hero";
-import { Projects } from "../proyects/Projects";
+import { Projects } from "../projects/Projects";
 import { WelcomeScreen } from "../welcomeScreen/WelcomeScreen";
 import { WhatsAppButton } from "../contact/WhatsAppButton";
 

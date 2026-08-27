@@ -1,29 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FileText,
-  BedDouble,
-  Bath,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  Droplets,
-  Sofa,
-  Utensils,
-  Flame,
-  Sun,
-  Car,
-  SunSnow,
-  FlameKindling,
-  WashingMachine,
-  Warehouse,
-  Sprout,
-  Armchair,
-  Store,
-  CloudSun,
-  Coffee,
-} from "lucide-react";
+import { FileText, ChevronDown } from "lucide-react";
 import "./Plans.css";
+import ProjectCarousel from "./ProjectCarousel";
+import TypologySpecs from "./TypologySpecs";
+import TechnicalViewer from "./TechnicalViewer";
+import Lightbox from "./Lightbox";
 
 const heroContentVariants = {
   hidden: { opacity: 0 },
@@ -45,77 +27,6 @@ const textVariants = {
   },
 };
 
-// --- Componente: Carrusel Centrado (Cover Flow) ---
-const ProjectCarousel = ({ images, children }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isCarouselVisible, setIsCarouselVisible] = useState(false);
-  const carouselRef = useRef(null);
-
-  useEffect(() => {
-    const element = carouselRef.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsCarouselVisible(entry.isIntersecting),
-      { threshold: 0.2 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!images || images.length === 0 || !isCarouselVisible) return;
-    const interval = setInterval(() => {
-      setActiveIndex((current) => (current + 1) % images.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [images, isCarouselVisible]);
-
-  if (!images || images.length === 0) return null;
-
-  const handleNext = () => setActiveIndex((prev) => (prev + 1) % images.length);
-  const handlePrev = () =>
-    setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
-
-  return (
-    <div className="project-detail-carousel" ref={carouselRef}>
-      <button className="pd-nav-btn prev" onClick={handlePrev}>
-        <ChevronLeft size={24} />
-      </button>
-      <div className="pd-carousel-track">
-        {images.map((src, index) => {
-          let position = "hidden";
-          if (index === activeIndex) position = "active";
-          else if (index === (activeIndex - 1 + images.length) % images.length)
-            position = "prev";
-          else if (index === (activeIndex + 1) % images.length)
-            position = "next";
-
-          return (
-            <div
-              key={index}
-              className={`pd-slide ${position}`}
-              onClick={() => setActiveIndex(index)}
-            >
-              <img
-                src={src}
-                alt={`Slide ${index}`}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          );
-        })}
-      </div>
-      <button className="pd-nav-btn next" onClick={handleNext}>
-        <ChevronRight size={24} />
-      </button>
-      {children}
-    </div>
-  );
-};
-
 export const Plans = ({
   data,
   projectName,
@@ -128,6 +39,7 @@ export const Plans = ({
   onBack,
   headerImage,
   hideHeroTabs,
+  useDropdownTabs,
 }) => {
   const [selected, setSelected] = useState(
     data && data.length > 0 ? data[0] : null,
@@ -202,48 +114,6 @@ export const Plans = ({
     selected.technicalSpecs ||
     technicalSpecs ||
     defaultSpecs;
-
-  // --- Función para renderizar los iconos dinámicos de la distribución ---
-  const getFeatureIcon = (name) => {
-    switch (name) {
-      case "Sofa":
-        return <Sofa size={16} />;
-      case "Utensils":
-        return <Utensils size={16} />;
-      case "BedDouble":
-        return <BedDouble size={16} />;
-      case "Bath":
-        return <Bath size={16} />;
-      case "Flame":
-        return <Flame size={16} />;
-      case "Droplets":
-        return <Droplets size={16} />;
-      case "Sun":
-        return <Sun size={16} />;
-      case "Car":
-        return <Car size={16} />;
-      case "SunSnow":
-        return <SunSnow size={16} />;
-      case "FlameKindling":
-        return <FlameKindling size={16} />;
-      case "WashingMachine":
-        return <WashingMachine size={16} />;
-      case "Warehouse":
-        return <Warehouse size={16} />;
-      case "Sprout":
-        return <Sprout size={16} />;
-      case "Armchair":
-        return <Armchair size={16} />;
-      case "Storefront":
-        return <Store size={16} />;
-      case "CloudSun":
-        return <CloudSun size={16} />;
-      case "Coffee":
-        return <Coffee size={16} />;
-      default:
-        return null;
-    }
-  };
 
   // --- Función para hacer scroll automático hacia el visor ---
   const scrollToViewer = () => {
@@ -324,8 +194,8 @@ export const Plans = ({
           justifyContent: isBottom ? "center" : "flex-start",
         }}
       >
-        {projectName === "Mitre 2695" ||
-        (projectName === "Casas del Río" && isBottom && isMobile) ? (
+        {useDropdownTabs === "always" ||
+        (useDropdownTabs === "bottom-mobile" && isBottom && isMobile) ? (
           <div
             className={`custom-dropdown-hover ${isDropOpen ? "is-open" : ""}`}
           >
@@ -509,8 +379,7 @@ export const Plans = ({
             <ProjectCarousel images={currentImages}>
               {/* Contenedor de Botoneras (Tipologías) dentro del carrusel, en la parte inferior */}
               <div className="top-tabs-wrapper" id="botonera-inferior">
-                {(projectName === "Mitre 2695" ||
-                  projectName === "Casas del Río") &&
+                {useDropdownTabs &&
                   data.length > 1 && (
                     <div className="bottom-tabs-container">
                       {renderTabs(true)}
@@ -552,416 +421,27 @@ export const Plans = ({
             </ProjectCarousel>
 
             {/* === NUEVA SECCIÓN DE ESPECIFICACIONES HORIZONTALES === */}
-            <div
-              id="especificaciones-section"
-              className="typology-specs-section"
-            >
-              <div
-                className={`typology-specs-container ${selected.hideServicios && selected.hideTerminaciones ? "centered-specs" : ""}`}
-              >
-                {/* Columna 1: Logo y Título */}
-                <div className="typology-logo-col">
-                  {selected.typologyLogo ? (
-                    <img src={selected.typologyLogo} alt="Logo Tipología" />
-                  ) : (
-                    <div className="typology-logo-placeholder">
-                      <span>Logo</span>
-                      <span>Tipología</span>
-                    </div>
-                  )}
-                  <h3 className="typ-title-logo">
-                    {(() => {
-                      const text = currentFloorData.subtitle || selected.tipo;
-                      if (typeof text !== "string") return text;
+            <TypologySpecs
+              selected={selected}
+              currentFloorData={currentFloorData}
+              currentSpecs={currentSpecs}
+              servicios={servicios}
+            />
 
-                      let part1 = text;
-                      let part2 = "";
-                      const lowerText = text.toLowerCase();
-
-                      if (lowerText.startsWith("casa de ")) {
-                        part1 = text.substring(0, 7);
-                        part2 = text.substring(8);
-                      } else if (lowerText.startsWith("depto. de ")) {
-                        part1 = text.substring(0, 6);
-                        part2 = text.substring(10);
-                      } else if (lowerText.startsWith("depto. ")) {
-                        part1 = text.substring(0, 6);
-                        part2 = text.substring(7);
-                      } else if (lowerText.startsWith("dúplex ")) {
-                        part1 = text.substring(0, 6);
-                        part2 = text.substring(7);
-                      } else if (lowerText.startsWith("general del ")) {
-                        part1 = text.substring(0, 11);
-                        part2 = text.substring(12);
-                      } else if (lowerText === "1 dormitorio") {
-                        part1 = "Depto.";
-                        part2 = "1 Dormitorio";
-                      } else if (lowerText.startsWith("planta ")) {
-                        part1 = text.substring(0, 6);
-                        part2 = text.substring(7);
-                      }
-
-                      if (!part2) {
-                        return (
-                          <span className="typ-title-bottom">{part1}</span>
-                        );
-                      }
-
-                      return (
-                        <>
-                          <span className="typ-title-top">{part1}</span>
-                          <span className="typ-title-bottom">{part2}</span>
-                        </>
-                      );
-                    })()}
-                  </h3>
-                </div>
-
-                <div className="typ-divider"></div>
-
-                {/* Columna 2: Metros Cuadrados */}
-                <div className="typology-sup-col">
-                  {currentFloorData.sup && (
-                    <div className="typ-sup-block">
-                      <span className="typ-sup-val">
-                        {currentFloorData.sup}
-                      </span>
-                      <span className="typ-sup-lbl">
-                        {currentFloorData.supLabel || "Totales"}
-                      </span>
-                    </div>
-                  )}
-                  {currentFloorData.sup2 && (
-                    <div className="typ-sup-block">
-                      <span
-                        className="typ-sup-val"
-                        style={{ fontSize: "1.4rem" }}
-                      >
-                        {currentFloorData.sup2}
-                      </span>
-                      <span
-                        className="typ-sup-lbl"
-                        style={{ fontSize: "1rem", color: "#64748b" }}
-                      >
-                        {currentFloorData.sup2Label}
-                      </span>
-                    </div>
-                  )}
-                  {currentFloorData.detalle && (
-                    <p className="typ-detalle">{currentFloorData.detalle}</p>
-                  )}
-                </div>
-
-                {/* Columna 3: Ambientes */}
-                {!selected.hideAmbientes && (
-                  <>
-                    <div className="typ-divider"></div>
-                    <div className="typology-content-col">
-                      <div className="typ-specs-group">
-                        {!selected.hideLeftTitle && (
-                          <h5 className="tech-h5">
-                            {selected.leftTitle || "Ambientes"}
-                          </h5>
-                        )}
-                        {(() => {
-                          let items = [];
-                          if (
-                            currentFloorData.features &&
-                            currentFloorData.features.length > 0
-                          ) {
-                            items = [...items, ...currentFloorData.features];
-                          } else {
-                            if (
-                              currentFloorData.dormitorios &&
-                              currentFloorData.dormitorios !== "-" &&
-                              currentFloorData.dormitorios !== "0"
-                            ) {
-                              items.push({
-                                text: `${currentFloorData.dormitorios} Dormitorios`,
-                                icon: "BedDouble",
-                              });
-                            }
-                            if (
-                              currentFloorData.baños &&
-                              currentFloorData.baños !== "-"
-                            ) {
-                              items.push({
-                                text: `${currentFloorData.baños} Baños`,
-                                icon: "Bath",
-                              });
-                            }
-                          }
-                          return (
-                            <div>
-                              {items.map((f, i) => {
-                                const isObj = typeof f === "object";
-                                const text = isObj ? f.text : f;
-                                const icon =
-                                  isObj && f.icon ? (
-                                    getFeatureIcon(f.icon)
-                                  ) : (
-                                    <ChevronRight size={16} />
-                                  );
-                                return (
-                                  <div key={i} className="tech-item">
-                                    <span className="tech-icon-detail">
-                                      {icon}
-                                    </span>
-                                    <span>{text}</span>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          );
-                        })()}
-                      </div>
-                    </div>
-                  </>
-                )}
-
-                {/* Columna NUEVA: Servicios */}
-                {servicios &&
-                  servicios.length > 0 &&
-                  !selected.hideServicios && (
-                    <>
-                      <div className="typ-divider"></div>
-                      <div className="typology-content-col">
-                        <div className="typ-specs-group">
-                          <h5 className="tech-h5">Servicios</h5>
-                          {servicios.map((s, i) => (
-                            <div key={i} className="tech-item">
-                              <span className="tech-bullet">•</span>
-                              <span>{s}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  )}
-
-                {/* Columna 4: Calidad */}
-                {!selected.hideTerminaciones && (
-                  <>
-                    <div className="typ-divider"></div>
-                    <div className="typology-content-col">
-                      <div className="typ-specs-group">
-                        <h5 className="tech-h5">
-                          {selected.rightTitle || "Terminaciones"}
-                        </h5>
-                        {(() => {
-                          let list = [];
-                          currentSpecs.forEach((spec) => {
-                            if (spec.features)
-                              list = [...list, ...spec.features];
-                            else if (spec.desc) list.push(spec.desc);
-                          });
-                          return list.map((t, i) => (
-                            <div key={i} className="tech-item">
-                              <span className="tech-bullet">•</span>
-                              <span>{t}</span>
-                            </div>
-                          ));
-                        })()}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* === AQUÍ RENDERIZAREMOS EL NUEVO COMPONENTE === */}
-            <div className="technical-view-main">
-              <div className="tech-viewport">
-                {/* Capa superpuesta (Izquierda): Ahora es una Foto (Card Azul) */}
-                <div className="tech-specs-wrapper">
-                  <div className="tech-specs-overlay">
-                    <img
-                      src={
-                        selected.specsImages && selected.specsImages[imageIndex]
-                          ? selected.specsImages[imageIndex]
-                          : selected.specsImage || selected.img
-                      }
-                      alt="Especificaciones Visuales"
-                      className="clickable-img"
-                      loading="eager"
-                      decoding="sync"
-                      onClick={() =>
-                        setZoomedData({
-                          images: selected.specsImages || [
-                            selected.specsImage || selected.img,
-                          ],
-                          index:
-                            selected.specsImages &&
-                            selected.specsImages[imageIndex]
-                              ? imageIndex
-                              : 0,
-                        })
-                      }
-                    />
-                  </div>
-                </div>
-
-                {/* Capa de fondo (Centro): Plano */}
-                <div className="tech-plano-layer">
-                  <div className="tech-plano-container">
-                    <motion.img
-                      key={`plano-${selected.id}-${imageIndex}`}
-                      src={
-                        selected.planoImages
-                          ? selected.planoImages[imageIndex]
-                          : selected.img
-                      }
-                      className="tech-plano-img clickable-img"
-                      alt="Plano Técnico"
-                      onClick={() =>
-                        setZoomedData({
-                          images: selected.planoImages || [selected.img],
-                          index: imageIndex,
-                        })
-                      }
-                      initial={{
-                        opacity: 0,
-                      }}
-                      animate={{
-                        opacity: 1,
-                      }}
-                      transition={{ duration: 0.8, ease: "easeInOut" }}
-                      loading="eager"
-                      decoding="sync"
-                    />
-                  </div>
-                </div>
-
-                {/* Capa superpuesta (Arriba): Axonometría */}
-                <div className="tech-axo-wrapper">
-                  <motion.div
-                    key={`axo-${selected.id}-${imageIndex}`}
-                    className="tech-axo-overlay"
-                    initial={{
-                      opacity: isMobile ? 1 : 0,
-                      x: isMobile ? 0 : 60,
-                    }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: isMobile ? 0 : 0.6,
-                      delay: isMobile ? 0 : 0.2,
-                    }}
-                  >
-                    <img
-                      src={
-                        selected.axonometriaImages
-                          ? selected.axonometriaImages[imageIndex]
-                          : selected.img
-                      }
-                      alt="Vista Axonométrica"
-                      className="clickable-img"
-                      loading="eager"
-                      decoding="sync"
-                      onClick={() =>
-                        setZoomedData({
-                          images: selected.axonometriaImages || [selected.img],
-                          index: imageIndex,
-                        })
-                      }
-                    />
-                  </motion.div>
-                </div>
-              </div>
-
-              {/* Botonera de Plantas/Niveles para TIPOLOGÍA A (Debajo del visor) */}
-              {selected.planoImages &&
-                selected.planoImages.length > 1 &&
-                selected.tipo === "TIPOLOGÍA A" && (
-                  <div className="tech-tabs-container">
-                    {selected.planoImages.map((_, idx) => {
-                      const label =
-                        selected.floorData &&
-                        selected.floorData[idx] &&
-                        selected.floorData[idx].tabLabel
-                          ? selected.floorData[idx].tabLabel
-                          : idx === 0
-                            ? "Planta Baja"
-                            : idx === 1
-                              ? "Planta Alta"
-                              : `Nivel ${idx + 1}`;
-                      return (
-                        <button
-                          key={idx}
-                          onClick={() => setImageIndex(idx)}
-                          className={`tech-tab-button ${imageIndex === idx ? "active" : ""}`}
-                        >
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-            </div>
+            {/* === VISOR TÉCNICO (PLANO / AXONOMETRÍA / FOTO) === */}
+            <TechnicalViewer
+              selected={selected}
+              imageIndex={imageIndex}
+              setImageIndex={setImageIndex}
+              isMobile={isMobile}
+              onZoom={setZoomedData}
+            />
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* --- Lightbox / Modal para ampliar imágenes --- */}
-      <AnimatePresence>
-        {zoomedData && (
-          <motion.div
-            className="lightbox-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setZoomedData(null)}
-          >
-            <button
-              className="lightbox-close"
-              onClick={() => setZoomedData(null)}
-            >
-              ✕
-            </button>
-
-            {zoomedData.images.length > 1 && (
-              <button
-                className="lightbox-nav prev"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setZoomedData({
-                    ...zoomedData,
-                    index:
-                      (zoomedData.index - 1 + zoomedData.images.length) %
-                      zoomedData.images.length,
-                  });
-                }}
-              >
-                <ChevronLeft size={40} />
-              </button>
-            )}
-
-            <motion.img
-              src={zoomedData.images[zoomedData.index]}
-              alt="Ampliación"
-              className="lightbox-image"
-              initial={{ scale: 0.8 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.8 }}
-              onClick={(e) => e.stopPropagation()} // Evita que se cierre al hacer clic en la foto
-            />
-
-            {zoomedData.images.length > 1 && (
-              <button
-                className="lightbox-nav next"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setZoomedData({
-                    ...zoomedData,
-                    index: (zoomedData.index + 1) % zoomedData.images.length,
-                  });
-                }}
-              >
-                <ChevronRight size={40} />
-              </button>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Lightbox zoomedData={zoomedData} setZoomedData={setZoomedData} />
     </div>
   );
 };

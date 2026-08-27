@@ -118,11 +118,6 @@
   transition: opacity 0.4s ease, transform 2s ease; /* Crecimiento suave y continuo */
 }
 
-/* El logo de GS01 es alto y angosto: lo agrandamos para que no se vea tan chico */
-.projects-grid.half-grid .project-card.theme-gs01 .half-card-logo {
-  max-height: 150px;
-}
-
 /* Overlay estilo GPS: degradado horizontal con contenido a la izquierda */
 .projects-grid.half-grid .card-overlay {
   background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.5) 50%, transparent 100%);
@@ -189,14 +184,6 @@
   0%, 100% { transform: scale(0.95); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
   50% { transform: scale(1.1); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
 }
-
-/* --- Colores del Pin según el Tema --- */
-.theme-casadelrio .pin-dot { background-color: #5D632B !important; }
-.theme-duplex .pin-dot { background-color: #5B5956 !important; }
-.theme-mitre .pin-dot { background-color: #5d4d4a !important; }
-.theme-nuevo .pin-dot { background-color: #334155 !important; }
-.theme-osadia .pin-dot { background-color: #1D6E68 !important; }
-.theme-gs01 .pin-dot { background-color: #E8A33D !important; }
 
 /* En celulares las cards mitad se comportan igual que GPS:
    logo centrado arriba siempre visible + texto centrado abajo */
@@ -334,17 +321,6 @@
 .project-card:hover .card-logo {
   transform: scale(1.4); /* Hace que el logo se agrande un 10% al poner el mouse */
   transition: transform 2s ease; /* Hace que el crecimiento sea suave */
-}
-
-/* Logo de Osadía un poco más chico que el resto */
-.project-card.theme-osadia .card-logo {
-  width: 30%;
-  /* max-height: 150px; */
-}
-
-.project-card.theme-gs01 .card-logo {
-  width: 18%;
-
 }
 
 .card-info h3 {
@@ -657,209 +633,6 @@
 
 .back-btn:hover {
   transform: translateX(-5px);
-}
-.theme-casadelrio {
-  background-color: #eae8e3 !important;
-}
-
-.theme-casadelrio .back-btn,
-.theme-casadelrio .planos-title,
-.theme-casadelrio .spec-card h4,
-.theme-casadelrio .spec-icon svg,
-.theme-casadelrio .mini-stat svg,
-.theme-casadelrio .point-icon svg,
-.theme-casadelrio .location-title {
-  color: #5D632B !important;
-}
-
-.theme-casadelrio .plano-features-list li::before {
-  content: '✓';
-  color: #5D632B;
-}
-
-.theme-casadelrio .planos-tag,
-.theme-casadelrio .location-tag {
-  color: #5D632B !important;
-  background-color:#acb9396c !important;
-}
-
-.theme-casadelrio .tab-btn.active,
-.theme-casadelrio .btn-brochure,
-.theme-casadelrio .btn-google-maps {
-  background-color: #338546 !important;
-  color: white !important;
-  border-color: #338546 !important;
-}
-
-.theme-casadelrio .btn-brochure:hover {
-  background-color: #4A4F22 !important;
-  background-color: #246132 !important; /* Nuevo verde oscuro para el hover */
-}
-
-.theme-duplex {
-  background-color: #eae8e3 !important;
-}
-
-.theme-duplex .back-btn,
-.theme-duplex .planos-title,
-.theme-duplex .spec-card h4,
-.theme-duplex .spec-icon svg,
-.theme-duplex .mini-stat svg,
-.theme-duplex .point-icon svg,
-.theme-duplex .location-title {
-  color: #5B5956 !important;
-}
-
-.theme-duplex .plano-features-list li::before {
-  content: '✓';
-  color: #5B5956;
-}
-
-.theme-duplex .planos-tag,
-.theme-duplex .location-tag {
-  color: #5B5956 !important;
-  background-color: rgba(91, 89, 86, 0.1) !important;
-  border: 1px solid rgba(91, 89, 86, 0.2);
-}
-
-.theme-duplex .tab-btn.active,
-.theme-duplex .btn-brochure,
-.theme-duplex .btn-google-maps {
-  background-color: #5B5956 !important;
-  color: white !important;
-  border-color: #5B5956 !important;
-}
-
-.theme-duplex .btn-brochure:hover,
-.theme-duplex .btn-google-maps:hover {
-  background-color: #464442 !important;
-}
-.theme-mitre {
-  background-color: #eae8e3 !important;
-}
-
-.theme-mitre .back-btn,
-.theme-mitre .planos-title,
-.theme-mitre .spec-card h4,
-.theme-mitre .spec-icon svg,
-.theme-mitre .mini-stat svg,
-.theme-mitre .point-icon svg,
-.theme-mitre .location-title {
-  color: #64514B!important;
-}
-
-.theme-mitre .plano-features-list li::before {
-  content: '✓';
-  color: #5d4d4a;
-}
-
-.theme-mitre .planos-tag,
-.theme-mitre .location-tag {
-  color: #5d4d4a !important;
-  background-color: #e2dbda !important;
-}
-
-.theme-mitre .tab-btn.active,
-.theme-mitre .btn-brochure,
-.theme-mitre .btn-google-maps {
-  background-color: #5d4d4a !important;
-  color: white !important;
-  border-color: #5d4d4a !important;
-}
-
-.theme-mitre .btn-brochure:hover {
-  background-color: #463a38 !important;
-}
-
-.theme-mitre .img-overlay {
-  background: rgba(93, 77, 74, 0.7) !important;
-}
-
-.theme-mitre .planos-title span,
-.theme-mitre .mini-stat span {
-  color: #7a6a67 !important;
-}
-
-.theme-mitre .plano-img-wrapper {
-  box-shadow: 0 20px 40px rgba(93, 77, 74, 0.1) !important;
-}
-
-.theme-osadia {
-  background-color: #eae8e3 !important;
-}
-
-.theme-osadia .back-btn,
-.theme-osadia .planos-title,
-.theme-osadia .spec-card h4,
-.theme-osadia .spec-icon svg,
-.theme-osadia .mini-stat svg,
-.theme-osadia .point-icon svg,
-.theme-osadia .location-title {
-  color: #806F5C !important;
-}
-
-.theme-osadia .plano-features-list li::before {
-  content: '✓';
-  color: #1D6E68;
-}
-
-.theme-osadia .planos-tag,
-.theme-osadia .location-tag {
-  color: #ffffff !important;
-  background-color: rgba(101, 76, 52, 0.3) !important;
-  border: 1px solid rgba(101, 76, 52, 0.4) !important;
-}
-
-.theme-osadia .tab-btn.active,
-.theme-osadia .btn-brochure,
-.theme-osadia .btn-google-maps {
-  background-color: #654c34 !important;
-  color: white !important;
-  border-color: #654c34 !important;
-}
-
-.theme-osadia .btn-brochure:hover,
-.theme-osadia .btn-google-maps:hover {
-  background-color: #654c34 !important;
-}
-
-/* =========================================
-   TEMA 4: NUEVO PROYECTO (Plantilla)
-   Cambia los colores cuando tengas el diseño
-========================================= */
-.theme-nuevo {
-  background-color: #eae8e3 !important; /* Color de fondo principal */
-}
-
-.theme-nuevo .back-btn,
-.theme-nuevo .planos-title,
-.theme-nuevo .spec-card h4,
-.theme-nuevo .spec-icon svg,
-.theme-nuevo .mini-stat svg,
-.theme-nuevo .point-icon svg,
-.theme-nuevo .location-title {
-  color: #334155 !important; /* Color de textos e iconos */
-}
-
-.theme-nuevo .plano-features-list li::before {
-  content: '✓';
-  color: #334155;
-}
-
-.theme-nuevo .planos-tag,
-.theme-nuevo .location-tag {
-  color: #334155 !important; 
-  background-color: #e2e8f0 !important; /* Fondo de las pequeñas etiquetas */
-}
-
-.theme-nuevo .tab-btn.active,
-.theme-nuevo .bottom-tabs-container .detail-tab-btn:hover,
-.theme-nuevo .bottom-tabs-container .detail-tab-btn.active,
-.theme-nuevo .btn-brochure,
-.theme-nuevo .btn-google-maps {
-  background-color: #334155 !important; /* Color de fondo de los botones */
-  color: white !important; 
-  border-color: #334155 !important;
 }
 
 /* Estandarizar el tamaño de las imágenes del detalle para que Edificio Mitre y los demás queden iguales */
@@ -1214,247 +987,11 @@
   60% { transform: translateY(-5px) translateX(-50%); }
 }
 
-/* =========================================
-   COLORES DEL TÍTULO PARA CADA PROYECTO
-========================================= */
-
-/* Color del título en Casas del Río */
-.projects-section.theme-casadelrio .detail-hero-content .detail-hero-title span {
-  font-size: 5rem;
-  font-weight: 800 !important; /* Lo hacemos bien grueso e imponente */
-  color: #f0f5b8 !important; /* Un verde lima sólido y brillante */
-  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6); /* Sombra oscura para despegarlo del fondo */
-}
-
-/* Color del título en Duplex Libertad */
-.projects-section.theme-duplex .detail-hero-content .detail-hero-title span {
-  font-size: 5rem;
-  font-weight: 800 !important; /* Mismo grosor que Casas del Río */
-  color: #d1cfcd !important;
-  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
-}
-
-/* =========================================
-   TOQUE TAUPE PARA DUPLEX LIBERTAD (BANNER)
-========================================= */
-.theme-duplex .detail-hero-overlay {
-  background: linear-gradient(135deg, rgba(28, 31, 37, 0.627) 40%, rgba(91, 89, 86, 0.256), rgba(55, 53, 51, 0.925) 100%);
-}
-
-.projects-section.theme-duplex .detail-hero-content .detail-brochure-btn {
-  background: #5B5956 !important;
-  border-color: #5B5956 !important;
-}
-
-.projects-section.theme-duplex .detail-hero-content .detail-brochure-btn:hover {
-  background: #464442 !important;
-}
-
-.projects-section.theme-duplex .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-duplex .detail-hero-content .detail-tab-btn.active,
-.projects-section.theme-duplex .bottom-tabs-container .detail-tab-btn:hover,
-.projects-section.theme-duplex .bottom-tabs-container .detail-tab-btn.active {
-  background: #5B5956 !important;
-  color: #ffffff !important;
-  border-color: #5B5956 !important;
-}
-
-/* Color del título en Osadía */
-.projects-section.theme-osadia .detail-hero-content .detail-hero-title span {
-  font-size: 4rem;
-  font-weight: 800 !important;
-  color: #e3ded8 !important;
-  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.838);
-}
-
-/* TOQUE VERDE AZULADO PARA OSADÍA (BANNER) */
-.theme-osadia .detail-hero-overlay {
-   background: linear-gradient(135deg, rgba(28, 31, 37, 0.549) 40%, rgba(91, 89, 86, 0.256), rgba(55, 53, 51, 0.925) 100%);
-}
-
-.projects-section.theme-osadia .detail-hero-content .detail-brochure-btn {
-  background: #654c34 !important;
-  border-color: #654c34 !important;
-}
-
-.projects-section.theme-osadia .detail-hero-content .detail-brochure-btn:hover {
-  background: rgb(77, 54, 29) !important;
-}
-
-.projects-section.theme-osadia .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-osadia .detail-hero-content .detail-tab-btn.active,
-.projects-section.theme-osadia .bottom-tabs-container .detail-tab-btn:hover,
-.projects-section.theme-osadia .bottom-tabs-container .detail-tab-btn.active {
-  background: #996e3d !important;
-  color: #ffffff !important;
-  border-color: #996e3d !important;
-}
-
-/* Color del título en Edificio Mitre */
-.projects-section.theme-mitre .detail-hero-content .detail-hero-title span {
-  font-size: 5rem;
-  font-weight: 800 !important;
-  color: #f4ebe9 !important;
-  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
-}
-
-/* =========================================
-   TOQUE CAFÉ PARA EDIFICIO MITRE (BANNER)
-========================================= */
-.theme-mitre .detail-hero-overlay {
-  background: linear-gradient(135deg, rgba(30, 20, 18, 0.704) 40%, rgba(93, 77, 74, 0.4), rgba(0, 0, 0, 0.737) 100%);
-}
-
-.projects-section.theme-mitre .detail-hero-content .detail-brochure-btn {
-  background: #5d4d4a !important;
-  border-color: #5d4d4a !important;
-}
-
-.projects-section.theme-mitre .detail-hero-content .detail-brochure-btn:hover {
-  background: #463a38 !important;
-}
-
-.projects-section.theme-mitre .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-mitre .detail-hero-content .detail-tab-btn.active,
-.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn:hover,
-.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn.active {
-  background: #5d4d4a !important;
-  color: #ffffff !important;
-  border-color: #5d4d4a !important;
-}
-
-/* Color del título en GPS */
-.projects-section.theme-gps .detail-hero-content .detail-hero-title span {
-  font-size: 5rem;
-  font-weight: 800 !important;
-  color: #e4e4e7 !important;
-  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
-}
-
-/* =========================================
-   TOQUE ROJO/GRIS PARA GPS (BANNER)
-========================================= */
-.theme-gps .detail-hero-overlay {
-  background: linear-gradient(135deg, rgba(39, 39, 42, 0.559) 20%, rgba(39, 39, 42, 0.3) 100%);
-}
-
-.projects-section.theme-gps .detail-hero-content .detail-brochure-btn {
-  background: #E35336 !important;
-  border-color: #E35336 !important;
-}
-
-.projects-section.theme-gps .detail-hero-content .detail-brochure-btn:hover {
-  background: #c2432a !important; /* Un terracota un poco más oscuro al pasar el mouse */
-}
-
-.projects-section.theme-gps .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-gps .detail-hero-content .detail-tab-btn.active,
-.projects-section.theme-gps .bottom-tabs-container .detail-tab-btn:hover,
-.projects-section.theme-gps .bottom-tabs-container .detail-tab-btn.active {
-  background: #E35336 !important;
-  color: #ffffff !important;
-  border-color: #E35336 !important;
-}
-
-/* Color del título en GS01 */
-.projects-section.theme-gs01 .detail-hero-content .detail-hero-title span {
-  font-size: 5rem;
-  font-weight: 800 !important;
-  color: #f5e6c8 !important;
-  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
-}
-
-/* TOQUE DORADO PARA GS01 (BANNER) */
-.theme-gs01 .detail-hero-overlay {
-  background: linear-gradient(135deg, rgba(20, 24, 29, 0.65) 20%, rgba(20, 24, 29, 0.35) 100%);
-}
-
-.projects-section.theme-gs01 .detail-hero-content .detail-brochure-btn {
-  background: #c9581f !important;
-  border-color: #c9581f !important;
-}
-
-.projects-section.theme-gs01 .detail-hero-content .detail-brochure-btn:hover {
-  background: #9c551a !important;
-}
-
-.projects-section.theme-gs01 .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-gs01 .detail-hero-content .detail-tab-btn.active,
-.projects-section.theme-gs01 .bottom-tabs-container .detail-tab-btn:hover,
-.projects-section.theme-gs01 .bottom-tabs-container .detail-tab-btn.active {
-  background: #E8A33D !important;
-  color: #ffffff !important;
-  border-color: #E8A33D !important;
-}
-
-/* =========================================
-   TOQUE VERDE PARA CASAS DEL RÍO (BANNER)
-========================================= */
-.theme-casadelrio .detail-hero-overlay {
-  /* Gradiente verde oscuro y elegante característico del proyecto */
-  background: linear-gradient(135deg, rgba(2, 4, 0, 0.619) 50% , rgba(107, 163, 90, 0.163) , rgba(78, 157, 9, 0.245) 100%);
-}
-
-.projects-section.theme-casadelrio .detail-hero-content .detail-brochure-btn {
-  background: rgb(93, 99, 43) !important;
-  border-color: #5D632B !important;
-  background: #338546 !important;
-  border-color: #338546 !important;
-}
-
-.projects-section.theme-casadelrio .detail-hero-content .detail-brochure-btn:hover {
-  background: #44481b !important;
-  background: #246132 !important; /* Nuevo verde oscuro para el hover */
-  border-color: #246132 !important;
-}
-
-.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn:hover,
-.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn.active,
-.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn:hover,
-.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn.active {
-  background: #338546 !important;
-  color: #ffffff !important;
-  border-color: #338546 !important;
-}
-
-.projects-section.theme-casadelrio .detail-hero-content .planos-tag {
-  color: #d9f99d !important;
-  border-color: rgba(217, 249, 157, 0.3);
-}
-
-.projects-section.theme-duplex .detail-hero-content .planos-tag {
-  color: #e5e4e2 !important;
-  border-color: rgba(229, 228, 226, 0.3);
-}
-
-.projects-section.theme-mitre .detail-hero-content .planos-tag {
-  color: #e2dbda !important;
-  border-color: rgba(226, 219, 218, 0.3);
-}
-
 @media (max-width: 768px) {
   .detail-hero-banner {
     padding: 80px 20px 40px; /* Más espacio superior en celular */
   }
   .detail-hero-overlay {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);
-  }
-  .theme-casadelrio .detail-hero-overlay {
-    background: linear-gradient(135deg, rgba(2, 4, 0, 0.566) 60% , rgba(107, 163, 90, 0.228) , rgba(87, 93, 81, 0.245) 100%);
-  }
-  .theme-duplex .detail-hero-overlay {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 50%, rgba(91, 89, 86, 0.3) 100%);
-  }
-  .theme-mitre .detail-hero-overlay {
-    background: linear-gradient(135deg, rgba(20, 15, 14, 0.732) 50%, rgba(93, 77, 74, 0.3) 100%);
-  }
-  .theme-gps .detail-hero-overlay {
-    background: linear-gradient(135deg, rgba(20, 20, 23, 0.646) 50%, rgba(20, 20, 23, 0.4) 100%);
-  }
-  .theme-gs01 .detail-hero-overlay {
-    background: linear-gradient(135deg, rgba(14, 17, 21, 0.7) 50%, rgba(20, 24, 29, 0.4) 100%);
-  }
-  .theme-osadia .detail-hero-overlay {
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);
   }
   .detail-hero-tabs {
@@ -1507,12 +1044,6 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  .theme-osadia .detail-hero-overlay {
-   background: linear-gradient(135deg, rgba(28, 31, 37, 0.549) 40%, rgba(91, 89, 86, 0.256), rgba(55, 53, 51, 0.925) 100%);
-}
-.theme-duplex .detail-hero-overlay {
-  background: linear-gradient(135deg, rgba(28, 31, 37, 0.8) 40%, rgba(91, 89, 86, 0.4), rgba(91, 89, 86, 0.6) 100%);
-}
 }
 
 /* =========================================
@@ -1548,28 +1079,8 @@
 
 /* =========================================
    FONDOS DEL CARRUSEL POR PROYECTO
+   (los colores de cada tema viven en el CSS de cada proyecto)
 ========================================= */
-.projects-section.theme-casadelrio .project-detail-carousel {
-  background-color: rgb(93, 99, 43) ; /* Verde oscuro elegante */
-}
-.projects-section.theme-duplex .project-detail-carousel {
-  background-color: #2b2a28; /* Taupe oscuro elegante */
-}
-.projects-section.theme-mitre .project-detail-carousel {
-  background-color: #2c2422; /* Café oscuro elegante */
-}
-.projects-section.theme-nuevo .project-detail-carousel {
-  background-color: #0f172a; /* Slate oscuro */
-}
-.projects-section.theme-gps .project-detail-carousel {
-  background-color: #1a1a1a; /* Gris muy oscuro casi negro */
-}
-.projects-section.theme-gs01 .project-detail-carousel {
-  background-color: #14181d; /* Gris azulado muy oscuro */
-}
-.projects-section.theme-osadia .project-detail-carousel {
-  background-color: #806F5C; /* Verde azulado oscuro */
-}
 
 .pd-carousel-track {
   position: relative;
@@ -1732,14 +1243,8 @@
   z-index: 10;
 }
 
-/* Colores temáticos para el punto activo de cada proyecto */
-.projects-section.theme-casadelrio .text-dot.active { background-color: #5D632B !important; }
-.projects-section.theme-duplex .text-dot.active { background-color: #5B5956 !important; }
-.projects-section.theme-mitre .text-dot.active { background-color: #5d4d4a !important; }
-.projects-section.theme-nuevo .text-dot.active { background-color: #334155 !important; }
-.projects-section.theme-osadia .text-dot.active { background-color: #3b3a39 !important; }
-.projects-section.theme-gs01 .text-dot.active { background-color: #E8A33D !important; }
-
+/* Colores temáticos para el punto activo de cada proyecto
+   (viven en el CSS de cada proyecto) */
 
 .card-section {
   margin-top: 15px;
@@ -1792,11 +1297,8 @@
   justify-content: center;
 }
 
-/* Coloreamos los íconos automáticamente según el proyecto */
-.theme-casadelrio .custom-list-icon { color: #5D632B; }
-.theme-duplex .custom-list-icon { color: #5B5956; }
-.theme-mitre .custom-list-icon { color: #5d4d4a; }
-.theme-nuevo .custom-list-icon { color: #535533; }
+/* Coloreamos los íconos automáticamente según el proyecto
+   (viven en el CSS de cada proyecto) */
 
 /* --- Mini Carrusel de Imágenes --- */
 .mini-card-carousel {
@@ -1849,165 +1351,6 @@
 }
 
 /* =========================================
-   NUEVA GALERÍA DE CARACTERÍSTICAS GPS (BENTO GRID)
-========================================= */
-.gps-features-section {
-  width: 100%;
-  background-color: var(--gps-dark);
- 
-  padding: 80px; /* Ajustamos el padding al 5% para que el contenido ocupe el 90% */
-  z-index: 20;
-  position: relative;
-}
-
-.gps-features-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 320px);
-  grid-template-rows: repeat(2, 400px); /* Aumentamos la altura de las filas para hacer las fotos más imponentes */
-  gap: 20px;
-  width: 100%;
-  max-width: 1200px;
-  max-width: 1800px; /* Ampliamos el tope máximo para pantallas muy grandes */
-  margin: 0 auto;
-}
-
-.gps-feature-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px; /* Bordes redondeados modernos */
-  border-radius: 0; /* Bordes totalmente rectos, estilo industrial/brutalista */
-  background: #000;
-  cursor: default;
-}
-
-/* 1. Ecosistema (Grande horizontal) */
-.gps-feature-card:nth-child(1) {
-  grid-area: 1 / 1 / 2 / 3;
-}
-
-/* 2. Paseo Comercial (Vertical alta) */
-/* 2. Paseo Comercial (Grande horizontal abajo) */
-.gps-feature-card:nth-child(2) {
-  grid-area: 1 / 3 / 3 / 4;
-  grid-area: 2 / 1 / 3 / 3;
-}
-
-/* 3. Seguridad (Cuadrada) */
-/* 3. Seguridad (Cuadrada arriba a la derecha) */
-.gps-feature-card:nth-child(3) {
-  grid-area: 2 / 1 / 3 / 2;
-  grid-area: 1 / 3 / 2 / 4;
-}
-
-/* 4. Funcionalidad (Cuadrada) */
-/* 4. Funcionalidad (Cuadrada abajo a la derecha) */
-.gps-feature-card:nth-child(4) {
-  grid-area: 2 / 2 / 3 / 3;
-  grid-area: 2 / 3 / 3 / 4;
-}
-
-.gps-feature-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.gps-feature-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: filter 0.6s ease;
-}
-
-.gps-feature-card:hover .gps-feature-image img {
-  filter: brightness(0.4) blur(4px); /* Oscurece y desenfoca sutilmente */
-}
-
-.gps-feature-text {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 40%, transparent 100%);
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  text-align: left;
-}
-
-.gps-feature-text h4 {
-  color: #fff;
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.3;
-  text-shadow: 0 4px 10px rgba(0,0,0,0.8); /* Sombra más fuerte para contrastar la foto */
-}
-
-.gps-feature-text p {
-  color: #ffffff;
-  font-size: 1rem;
-  line-height: 1.6;
-  font-weight: 400;
-  margin: 0;
-  max-height: 0; /* Oculto por defecto */
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.6s ease, opacity 0.6s ease, margin-top 0.6s ease;
-  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
-}
-
-.gps-feature-card:hover .gps-feature-text p {
-  max-height: 250px; /* Le da lugar para que aparezca */
-  opacity: 1;
-  margin-top: 15px; /* Lo separa del título al aparecer */
-}
-
-/* --- Responsive --- */
-@media (max-width: 1024px) {
-  .gps-features-section {
-    padding: 60px 5%;
-  }
-  .gps-features-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto;
-  }
-  
-  /* En tablets, 2 arriba y 2 abajo */
-  .gps-feature-card:nth-child(1) { grid-area: 1 / 1 / 2 / 3; height: 300px; }
-  .gps-feature-card:nth-child(2) { grid-area: 2 / 1 / 3 / 2; height: 300px; }
-  .gps-feature-card:nth-child(3) { grid-area: 2 / 2 / 3 / 3; height: 300px; }
-  .gps-feature-card:nth-child(4) { grid-area: 3 / 1 / 4 / 3; height: 300px; }
-  /* En tablets adaptamos para que acompañe la nueva jerarquía */
-  .gps-feature-card:nth-child(1) { grid-area: 1 / 1 / 2 / 3; height: 300px; } /* Ecosistema (Ancha) */
-  .gps-feature-card:nth-child(2) { grid-area: 2 / 1 / 3 / 3; height: 300px; } /* Paseo Comercial (Ancha) */
-  .gps-feature-card:nth-child(3) { grid-area: 3 / 1 / 4 / 2; height: 300px; } /* Seguridad (Mitad) */
-  .gps-feature-card:nth-child(4) { grid-area: 3 / 2 / 4 / 3; height: 300px; } /* Funcionalidad (Mitad) */
-}
-
-@media (max-width: 768px) {
-  .gps-features-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-  
-  /* En celulares, todo apilado */
-  .gps-feature-card:nth-child(1),
-  .gps-feature-card:nth-child(2),
-  .gps-feature-card:nth-child(3),
-  .gps-feature-card:nth-child(4) {
-    grid-area: auto; /* Resetea el grid-area */
-    height: 250px;
-    height: 300px; /* Más altura también en celulares */
-  }
-  .gps-feature-text h4 {
-    font-size: 1.2rem;
-  }
-}
-
-/* =========================================
    ESTADÍSTICAS DEL HERO EN LOS PROYECTOS
 ========================================= */
 .project-info-card-overlay {
@@ -2030,12 +1373,6 @@
 
 .project-info-card-overlay .info-icon-wrapper {
   color: #ffffff !important;
-}
-
-/* Excepción para GPS y GS01: Lo empujamos al borde derecho de la pantalla para que no tape sus textos más largos */
-.projects-section.theme-gps .project-info-card-overlay,
-.projects-section.theme-gs01 .project-info-card-overlay {
-  right: 40px;
 }
 
 @media (max-width: 1023px) {

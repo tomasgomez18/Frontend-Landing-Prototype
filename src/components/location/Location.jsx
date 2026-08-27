@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { MapPin, Clock, Car } from "lucide-react";
+import { MapPin, Car, Clock } from "lucide-react";
+import { getPointIcon } from "../../utils/icons";
 import "./Location.css";
 
 export const Location = ({ customData, isProjectView = false }) => {
@@ -16,19 +17,6 @@ export const Location = ({ customData, isProjectView = false }) => {
   const mapImage =
     customData?.mapImage ||
     "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304674/plano_gral_predio_h567q1.png";
-
-  const getIcon = (iconName) => {
-    switch (iconName) {
-      case "MapPin":
-        return <MapPin size={18} />;
-      case "Clock":
-        return <Clock size={18} />;
-      case "Car":
-        return <Car size={18} />;
-      default:
-        return <MapPin size={18} />;
-    }
-  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -84,7 +72,7 @@ export const Location = ({ customData, isProjectView = false }) => {
               >
                 <div className="point-icon">
                   {typeof item.icon === "string"
-                    ? getIcon(item.icon)
+                    ? getPointIcon(item.icon)
                     : item.icon}
                 </div>
                 <div className="point-text">

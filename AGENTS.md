@@ -29,8 +29,8 @@ npm run preview  # previsualizar el build
 | `react` / `react-dom` ^19 | ✅ | Framework |
 | `vite` + `@vitejs/plugin-react` | ✅ | Build/dev |
 | `@studio-freight/lenis` | ✅ | Scroll suave global. **La instancia vive en `window.lenis`** |
-| `framer-motion` | ✅ | Animaciones en `Projects.jsx`, `Plans.jsx`, `Location.jsx` |
-| `motion` (alias `motion/react`) | ✅ | Animaciones en `About.jsx`, `Showcase.jsx`, `WelcomeScreen.jsx`. **Es el mismo paquete que framer-motion** (API idéntica) |
+| `framer-motion` | ✅ | Animaciones en `gps/GpsView.jsx`, `Plans.jsx`, `Location.jsx` |
+| `motion` (alias `motion/react`) | ✅ | Animaciones en `About.jsx`, `Showcase.jsx`, `WelcomeScreen.jsx`, `gs01/Gs01View.jsx`. **Es el mismo paquete que framer-motion** (API idéntica) |
 | `lucide-react` | ✅ | Iconos |
 | `sweetalert2` | ⚠️ | **Instalado pero NO se usa en ningún componente.** No importarlo |
 | `eslint`, plugins | ✅ | Solo lint |
@@ -60,27 +60,64 @@ index.html
 
 ### Flujo de "Ver Detalles" (MUY IMPORTANTE, es el corazón del proyecto)
 1. `Projects.handleViewProject(project)` setea `viewingProject` y llama `onProjectView(true)` → `isViewingProject = true` en `App`.
-2. Con `isViewingProject=true`: `Navbar` cambia sus secciones a (`inicio-back`, `proyectos-back`, `ubicacion`), `Home` oculta Hero/Gallery/About/Showcase y `Projects` muestra el detalle (`Plans` o `GpsCustomView`).
+2. Con `isViewingProject=true`: `Navbar` cambia sus secciones a (`inicio-back`, `proyectos-back`, `ubicacion`), `Home` oculta Hero/Gallery/About/Showcase y `Projects` resuelve la vista de detalle desde el **registro `projectViews.js`** (mapeo `themeClass` → componente, ej. `theme-gps` → `GpsView`). **Las vistas son lazy** (`React.lazy`): se descargan solo al abrir el proyecto.
 3. Cerrar: `handleBack` → `onProjectView(false)`. Además existe el **evento global** `window.dispatchEvent(new Event("closeProjectView"))` que `Projects` escucha (`window.addEventListener("closeProjectView", ...)`) — es la solución infalible de cierre, usada por el Navbar.
 
 **Regla:** al agregar cualquier forma de navegación, usá `window.lenis.scrollTo` SIEMPRE con fallback a `scrollIntoView`/`window.scrollTo` (mismo patrón que `Navbar.scrollToSection`, `Plans.scrollToViewer`, `Projects.handleBack`).
 
 ### Lazy loading
-`Home.jsx` importa `About`, `Showcase`, `Gallery`, `Footer` con `React.lazy` + `Suspense` (patrón con `.then((module) => ({ default: module.X }))` porque son `export const`). No convertir a import estático sin revisar impacto de bundle.
+`Home.jsx` importa `About`, `Showcase`, `Gallery`, `Footer` con `React.lazy` + `Suspense` (patrón con `.then((module) => ({ default: module.X }))` porque son `export const`). No convertir a import estático sin revisar impacto de bundle. Lo mismo aplica a las vistas de proyecto en `projectViews.js`.
+
+### Componentes compartidos
+- `src/components/ui/` — `HeroInfoCard` + `AnimatedCounter` (tarjeta de stats del hero, usada por `Hero` y por `Projects`).
+- `src/components/projects/shared/` — `ProjectHeroBanner`, `FeaturesGallery`, `BottomCards` (secciones comunes de las vistas custom GPS/GS01; el prefijo `gps-`/`gs01-` de las clases se pasa por prop).
 
 ## 5. Datos de proyectos (dónde se edita el contenido)
 
-### `src/components/proyects/Projects.jsx`
-- Constantes de imágenes Cloudinary (CR1..CR21, DL1..DL8, EM1..EM22, logos, fotos de cards) al inicio.
-- `projectsData` (exportado): array de proyectos. **El GPS (`id: 4`) NO está en este archivo** — se inserta desde `gpsData.js` con `{ ...gpsProject, viewBrochureOnline: true }`.
-- Proyectos con `isComingSoon: true` (ids 5, 6, 7) se renderizan como tarjeta "Próximamente".
+### Estructura de carpetas (UN proyecto = UNA carpeta)
+
+```
+src/components/projects/
+├── Projects.jsx        <- grilla + router (resuelve la vista vía projectViews.js)
+├── Projects.css        <- SOLO estilos genéricos (grilla, cards, hero detalle, carrusel)
+├── ProjectCard.jsx     <- tarjeta de la grilla (variantes "grid" y "half") + ComingSoonCard
+├── StandardProjectView.jsx <- detalle estándar (Plans + mapa), fallback del router
+├── projectsData.js     <- agregador: junta los 6 proyectos en un array
+├── projectViews.js     <- REGISTRO LAZY (React.lazy): themeClass -> componente de detalle
+├── templateTheme.css   <- plantilla .theme-nuevo para proyectos futuros
+├── shared/             <- ProjectHeroBanner, FeaturesGallery, BottomCards (vistas custom)
+├── gps/                <- data.js + GpsView.jsx + GpsView.css
+├── gs01/               <- data.js + Gs01View.jsx + Gs01View.css
+├── casasDelRio/        <- data.js + CasasDelRioView.jsx + casasDelRio.css
+├── ventus/             <- data.js + VentusView.jsx + ventus.css
+├── mitre/              <- data.js + MitreView.jsx + mitre.css
+└── osadia/             <- data.js + OsadiaView.jsx + osadia.css
+```
+
+**Para agregar un proyecto nuevo:**
+1. Copiá `templateTheme.css` a `tuProyecto/tuProyecto.css` y renombrá `theme-nuevo` por tu `themeClass`.
+2. Creá `tuProyecto/data.js` (exporta `tuProyectoProject` con `id`, `name`, `themeClass`, `planos[]`, `mapData`, etc.).
+3. Creá `tuProyecto/TuProyectoView.jsx` (podés copiar `CasasDelRioView.jsx` si usa el detalle estándar).
+4. Registrá el `themeClass` en `projectViews.js` y agregá el proyecto al array de `projectsData.js`.
+
+**Para modificar un proyecto:** tocá SOLO su carpeta (data.js para textos/imágenes, su `.css` para colores, su `View.jsx` para estructura). No toques `Projects.jsx` ni `Plans.jsx`.
+
+### `src/components/projects/projectsData.js`
+- Array de proyectos. **El GPS (`id: 4`) NO está acá** — se inserta desde `gps/data.js` con `{ ...gpsProject, viewBrochureOnline: true }`. Igual GS01 (`gs01/data.js`).
+- Proyectos con `isComingSoon: true` se renderizan como tarjeta "Próximamente".
 - `starProject` = el de `id: 4` (GPS) → se muestra en ancho completo. Los demás en grilla.
 
-### `src/components/proyects/gpsData.js`
-- `gpsProject` con `themeClass: "theme-gps"` → dispara `GpsCustomView` (vista industrial custom con etapas, bottomCards, featuresGallery, modales con `createPortal`).
+### `src/components/projects/gps/GpsView.jsx` (y `gs01/Gs01View.jsx`)
+- Vistas custom (industrial brutalista) con etapas, bottomCards, featuresGallery, modales con `createPortal`. `Gs01View` embebe `Plans` adentro y oculta el hero propio con CSS.
 
-### `src/components/proyects/Projects.jsx` → `Plans` (detalle general)
-Props clave de `Plans`: `data` (planos/tipologías), `projectName`, `brochureUrl`, `viewBrochureOnline`, `carouselImages`, `technicalSpecs`, `servicios`, `description`, `onBack`, `headerImage`.
+### `Plans` (motor de detalle estándar, compartido)
+Props clave de `Plans`: `data` (planos/tipologías), `projectName`, `brochureUrl`, `viewBrochureOnline`, `carouselImages`, `technicalSpecs`, `servicios`, `description`, `onBack`, `headerImage`, `hideHeroTabs`, `useDropdownTabs`.
+
+`Plans.jsx` es un orquestador: sus secciones viven en `src/components/plans/`:
+- `ProjectCarousel.jsx` — carrusel cover-flow con botoneras adentro
+- `TypologySpecs.jsx` — specs horizontales (logo, m², ambientes, servicios, terminaciones)
+- `TechnicalViewer.jsx` — visor técnico (foto card azul + plano + axonometría + tabs de planta)
+- `Lightbox.jsx` — modal de ampliación de imágenes
 
 **Estructura de una tipología (`planos[]`) — campos que lee `Plans.jsx`:**
 - `id`, `tipo`, `subtitle`, `sup` / `supLabel`, `sup2` / `sup2Label`
@@ -100,28 +137,27 @@ En `public/pdf/` (MOLCA_Brochure Institucional.pdf, MOLCA_CasasdelRio.pdf, MOLCA
 - **Todas** las imágenes remotas pasan por `getImageUrl()` de `src/utils/cloudinary.js`.
 - Acepta URL completa (inyecta `f_auto,q_auto` automáticamente) o publicId.
 - Cloud name: `da1hje3a1`.
-- **No** pegar URLs de Cloudinary directo en `src`/`href` (excepto el video del Hero y las URLs de `etapas[].icon` en gpsData.js, que ya están crudas).
+- **No** pegar URLs de Cloudinary directo en `src`/`href` (excepto el video del Hero y las URLs de `etapas[].icon` en gps/data.js, que ya están crudas).
 - Imágenes locales del proyecto: `public/img/` (se referencian como `/img/...`) y `src/assets/` (se importan como módulo, ej. logos de clientes y logos constructora/desarrolladora).
 - Algunas URLs ya traen `c_scale,w_1200` o `c_scale,w_800` (optimización de ancho) — respetar el patrón existente al agregar imágenes grandes.
 
 ## 7. Archivos que NO se tocan (basura o huérfanos)
 
 - **`MOLDES.md`** — archivo scratch con CSS/JSX viejo de una versión anterior del Showcase. **Ignorarlo, no copiar nada de ahí.**
-- **`src/components/proyects/TechnicalSpecs.jsx`** + `.css` — huérfano, no se importa.
+- **`src/components/projects/TechnicalSpecs.jsx`** + `.css` — huérfano, no se importa.
 - **`src/components/plans/TipologiaCarousel.jsx`** + `.css` — huérfano, no se importa.
 - `dist/`, `node_modules/` — generados.
 
 ## 8. Iconos de datos (strings, no componentes)
 
-Los datos usan nombres de iconos como strings. Mapeos existentes:
+Los datos usan nombres de iconos como strings. **Todos los mapeos viven en `src/utils/icons.jsx`** (un solo lugar, un solo switch por categoría):
 
-- `Projects.jsx` `getStatIcon` (heroStats): `Maximize`, `Home`, `Layers`, `MapPin`, `Store`, `Warehouse`, `Car`, `BedDouble`, `Sprout`, `Sun`
-- `Plans.jsx` `getFeatureIcon` (features): `Sofa`, `Utensils`, `BedDouble`, `Bath`, `Flame`, `Droplets`, `Sun`, `Car`, `SunSnow`, `FlameKindling`, `WashingMachine`, `Warehouse`, `Sprout`, `Armchair`, `Storefront` (→ Store), `CloudSun`, `Coffee`
-- `Plans.jsx` `getIcon` (specs): `Settings`, `Grid`, `Droplets`, `Award`
-- `Location.jsx` `getIcon` (points): `MapPin`, `Clock`, `Car` (y strings de gpsData: `Navigation`, `Factory`)
-- `GpsCustomView` `getBottomCardIcon`: `Store`, `Warehouse`, `Maximize`, o URL de imagen de logo
+- `getStatIcon` (heroStats de proyectos): `Maximize`, `Home`, `Layers`, `MapPin`, `Store`, `Warehouse`, `Car`, `BedDouble`, `Sprout`, `Sun`, `KeyRound`, `CircleDollarSign`, `Pickaxe`, `TreeDeciduous`
+- `getFeatureIcon` (features de tipologías): `Sofa`, `Utensils`, `BedDouble`, `Bath`, `Flame`, `Droplets`, `Sun`, `Car`, `SunSnow`, `FlameKindling`, `WashingMachine`, `Warehouse`, `Sprout`, `Armchair`, `Storefront` (→ Store), `CloudSun`, `Coffee`
+- `getPointIcon` (points de mapas): `MapPin`, `Clock`, `Car` (y strings de gps/data.js: `Navigation`, `Factory` — caen al default)
+- `getBottomCardIcon` (cards flip-3D): `Store`, `Warehouse`, `Maximize`, o URL de imagen de logo (GPS agrega zoom propio en `GpsView`)
 
-**Regla:** si agregás un icono nuevo en datos, agregá su caso al switch correspondiente o el default lo reemplaza.
+**Regla:** si agregás un icono nuevo en datos, agregá su caso en `utils/icons.jsx` o el default lo reemplaza.
 
 ## 9. Convenciones de código
 
@@ -137,7 +173,7 @@ Los datos usan nombres de iconos como strings. Mapeos existentes:
 1. **`window.lenis` puede ser null** (ej. tras desmontar App) — siempre con fallback.
 2. **`scrollRestoration = 'manual'`** en App — no quitar.
 3. **`WelcomeScreen`** bloquea scroll 2.5s al montar — si se testea rápido, esperar.
-4. **`GpsCustomView`** inyecta el iframe de Google Maps con `createPortal` sobre `.map-frame` con un `setTimeout(200ms)` — no cambiar el selector `.gps-master-container .map-frame`.
+4. **`GpsView`** inyecta el iframe de Google Maps con `createPortal` sobre `.map-frame` con un `setTimeout(200ms)` — no cambiar el selector `.gps-master-container .map-frame`.
 5. **Navbar en modo proyecto** usa ids `inicio-back`/`proyectos-back` que NO existen en el DOM (mapeo especial en el scroll-spy) — no "corregirlo" a menos que se cambie la lógica completa.
 6. **Imágenes en galería de clientes**: `Showcase.jsx` carga `src/assets/clientes/*.png` con `import.meta.glob` y las **ordena numéricamente por nombre** (`1.png`...`35.png`). Al agregar un logo nuevo, nombrarlo con número correlativo.
 7. **IDs duplicados**: `Hero` y la sección `#inicio`; `Gallery` también usa `id="galeria"` — las secciones de Home envuelven componentes que YA tienen su id; no agregar ids repetidos.

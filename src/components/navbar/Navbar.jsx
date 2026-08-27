@@ -10,7 +10,6 @@ import {
 import "./Navbar.css";
 
 export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
   const [isAtBottom, setIsAtBottom] = useState(false);
 
@@ -48,8 +47,6 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
     const handleScroll = () => {
       if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
       debounceTimeout.current = setTimeout(() => {
-        setIsScrolled(window.scrollY > 100);
-
         // Detectar si el usuario llegó al final de la página (Footer).
         // Aumentamos a 200px para que se oculte apenas el Footer empieza a aparecer.
         const scrollPosition = window.innerHeight + window.scrollY;

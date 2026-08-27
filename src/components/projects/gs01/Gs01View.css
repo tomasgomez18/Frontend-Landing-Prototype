@@ -632,3 +632,67 @@
     font-size: 0.9rem;
   }
 }
+
+/* =========================================
+   BLOQUES THEME-GS01 (extraídos de Projects.css)
+========================================= */
+.theme-gs01 .pin-dot { background-color: #E8A33D !important; }
+
+/* El logo de GS01 es alto y angosto: lo agrandamos para que no se vea tan chico */
+.projects-grid.half-grid .project-card.theme-gs01 .half-card-logo {
+  max-height: 150px;
+}
+
+.project-card.theme-gs01 .card-logo {
+  width: 18%;
+
+}
+
+/* Color del título en GS01 */
+.projects-section.theme-gs01 .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important;
+  color: #f5e6c8 !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* TOQUE DORADO PARA GS01 (BANNER) */
+.theme-gs01 .detail-hero-overlay {
+  background: linear-gradient(135deg, rgba(20, 24, 29, 0.65) 20%, rgba(20, 24, 29, 0.35) 100%);
+}
+
+.projects-section.theme-gs01 .detail-hero-content .detail-brochure-btn {
+  background: #c9581f !important;
+  border-color: #c9581f !important;
+}
+
+.projects-section.theme-gs01 .detail-hero-content .detail-brochure-btn:hover {
+  background: #9c551a !important;
+}
+
+.projects-section.theme-gs01 .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-gs01 .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-gs01 .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-gs01 .bottom-tabs-container .detail-tab-btn.active {
+  background: #E8A33D !important;
+  color: #ffffff !important;
+  border-color: #E8A33D !important;
+}
+
+/* Carrusel */
+.projects-section.theme-gs01 .project-detail-carousel {
+  background-color: #14181d; /* Gris azulado muy oscuro */
+}
+
+.projects-section.theme-gs01 .text-dot.active { background-color: #E8A33D !important; }
+
+/* Tarjeta de stats del hero empujada al borde derecho (textos largos) */
+.projects-section.theme-gs01 .project-info-card-overlay {
+  right: 40px;
+}
+
+@media (max-width: 768px) {
+  .theme-gs01 .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(14, 17, 21, 0.7) 50%, rgba(20, 24, 29, 0.4) 100%);
+  }
+}

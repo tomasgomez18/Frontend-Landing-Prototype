@@ -1,4 +1,4 @@
-import { getImageUrl } from "../../utils/cloudinary";
+import { getImageUrl } from "../../../utils/cloudinary";
 const GpsBrochure = "/pdf/MOLCA_GPS.pdf";
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
