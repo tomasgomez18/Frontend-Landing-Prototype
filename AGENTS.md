@@ -143,9 +143,6 @@ En `public/pdf/` (MOLCA_Brochure Institucional.pdf, MOLCA_CasasdelRio.pdf, MOLCA
 
 ## 7. Archivos que NO se tocan (basura o huérfanos)
 
-- **`MOLDES.md`** — archivo scratch con CSS/JSX viejo de una versión anterior del Showcase. **Ignorarlo, no copiar nada de ahí.**
-- **`src/components/projects/TechnicalSpecs.jsx`** + `.css` — huérfano, no se importa.
-- **`src/components/plans/TipologiaCarousel.jsx`** + `.css` — huérfano, no se importa.
 - `dist/`, `node_modules/` — generados.
 
 ## 8. Iconos de datos (strings, no componentes)
