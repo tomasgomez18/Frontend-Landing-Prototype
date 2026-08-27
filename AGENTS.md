@@ -60,7 +60,7 @@ index.html
 
 ### Flujo de "Ver Detalles" (MUY IMPORTANTE, es el corazón del proyecto)
 1. `Projects.handleViewProject(project)` setea `viewingProject` y llama `onProjectView(true)` → `isViewingProject = true` en `App`.
-2. Con `isViewingProject=true`: `Navbar` cambia sus secciones a (`inicio-back`, `proyectos-back`, `ubicacion`), `Home` oculta Hero/Gallery/About/Showcase y `Projects` resuelve la vista de detalle desde el **registro `projectViews.js`** (mapeo `themeClass` → componente, ej. `theme-gps` → `GpsView`). **Las vistas son lazy** (`React.lazy`): se descargan solo al abrir el proyecto.
+2. Con `isViewingProject=true`: `Navbar` cambia sus secciones a (`inicio-back`, `proyectos-back`, `ubicacion`), `Home` oculta Hero/Gallery/About/Showcase y `Projects` resuelve la vista de detalle desde el **registro `projectViews.js`** (mapeo `themeClass` → componente, ej. `theme-gps` → `GpsView`). **Las vistas son lazy** (`React.lazy`): se descargan solo al abrir el proyecto, y `prefetchView(themeClass)` las precarga al pasar el mouse por la card.
 3. Cerrar: `handleBack` → `onProjectView(false)`. Además existe el **evento global** `window.dispatchEvent(new Event("closeProjectView"))` que `Projects` escucha (`window.addEventListener("closeProjectView", ...)`) — es la solución infalible de cierre, usada por el Navbar.
 
 **Regla:** al agregar cualquier forma de navegación, usá `scrollTo` de `src/utils/scroll.js` (centraliza `window.lenis.scrollTo` + fallback a `window.scrollTo`). NO escribas la lógica de lenis a mano en cada componente.
