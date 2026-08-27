@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Guía interna de edición (NO se sube a GitHub)
+ROADMAP-EDICION.md
