@@ -1,10 +1,17 @@
 // Tarjeta de proyecto de la grilla del home (variantes: "grid" y "half").
 // La usa Projects.jsx para las dos grillas (proyectos originales y nuevos).
+// Al pasar el mouse se precarga la vista del proyecto (prefetch).
+import { prefetchView } from "./projectViews";
+
 export const ProjectCard = ({ project, onView, variant = "grid" }) => {
   const isHalf = variant === "half";
 
   return (
-    <div className={`project-card ${project.themeClass || ""}`}>
+    <div
+      className={`project-card ${project.themeClass || ""}`}
+      onMouseEnter={() => prefetchView(project.themeClass)}
+      onFocus={() => prefetchView(project.themeClass)}
+    >
       {isHalf && project.logo && (
         <img
           src={project.logo}

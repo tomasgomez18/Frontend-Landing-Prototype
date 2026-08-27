@@ -5,7 +5,7 @@ import "./Projects.css";
 import { getStatIcon } from "../../utils/icons";
 import { scrollTo } from "../../utils/scroll";
 import { projectsData } from "./projectsData";
-import { projectViews } from "./projectViews";
+import { projectViews, prefetchView } from "./projectViews";
 import { ProjectCard, ComingSoonCard } from "./ProjectCard";
 
 // Vista estándar (fallback para proyectos sin vista registrada)
@@ -192,7 +192,11 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
 
               {/* PROYECTO ESTRELLA (GPS) DE ANCHO COMPLETO */}
               {starProject && (
-                <div className="star-project-wrapper">
+                <div
+                  className="star-project-wrapper"
+                  onMouseEnter={() => prefetchView(starProject.themeClass)}
+                  onFocus={() => prefetchView(starProject.themeClass)}
+                >
                   {starProject.logo && (
                     <img
                       src={starProject.logo}
