@@ -63,7 +63,7 @@ index.html
 2. Con `isViewingProject=true`: `Navbar` cambia sus secciones a (`inicio-back`, `proyectos-back`, `ubicacion`), `Home` oculta Hero/Gallery/About/Showcase y `Projects` resuelve la vista de detalle desde el **registro `projectViews.js`** (mapeo `themeClass` → componente, ej. `theme-gps` → `GpsView`). **Las vistas son lazy** (`React.lazy`): se descargan solo al abrir el proyecto.
 3. Cerrar: `handleBack` → `onProjectView(false)`. Además existe el **evento global** `window.dispatchEvent(new Event("closeProjectView"))` que `Projects` escucha (`window.addEventListener("closeProjectView", ...)`) — es la solución infalible de cierre, usada por el Navbar.
 
-**Regla:** al agregar cualquier forma de navegación, usá `window.lenis.scrollTo` SIEMPRE con fallback a `scrollIntoView`/`window.scrollTo` (mismo patrón que `Navbar.scrollToSection`, `Plans.scrollToViewer`, `Projects.handleBack`).
+**Regla:** al agregar cualquier forma de navegación, usá `scrollTo` de `src/utils/scroll.js` (centraliza `window.lenis.scrollTo` + fallback a `window.scrollTo`). NO escribas la lógica de lenis a mano en cada componente.
 
 ### Lazy loading
 `Home.jsx` importa `About`, `Showcase`, `Gallery`, `Footer` con `React.lazy` + `Suspense` (patrón con `.then((module) => ({ default: module.X }))` porque son `export const`). No convertir a import estático sin revisar impacto de bundle. Lo mismo aplica a las vistas de proyecto en `projectViews.js`.

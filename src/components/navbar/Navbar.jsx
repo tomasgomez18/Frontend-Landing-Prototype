@@ -8,6 +8,7 @@ import {
   PencilRuler,
 } from "lucide-react";
 import "./Navbar.css";
+import { scrollTo } from "../../utils/scroll";
 
 export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
   const [activeSection, setActiveSection] = useState("inicio");
@@ -89,36 +90,14 @@ export const Navbar = ({ isViewingProject, setIsViewingProject }) => {
       // Definimos a dónde tiene que escrollear después de cerrar el proyecto
       const targetId = sectionId === "inicio-back" ? "inicio" : "proyecto";
 
-      setTimeout(() => {
-        if (window.lenis) {
-          window.lenis.scrollTo(`#${targetId}`, {
-            offset: 0,
-            duration: 1,
-            immediate: false,
-          });
-        } else {
-          document
-            .getElementById(targetId)
-            ?.scrollIntoView({ behavior: "smooth" });
-          if (targetId === "inicio") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }
-        }
-      }, 100);
+      scrollTo(`#${targetId}`, { offset: 0, duration: 1, delay: 100 });
       return;
     }
 
-    if (window.lenis) {
-      window.lenis.scrollTo(`#${sectionId}`, {
-        offset: sectionId === "showcase" ? 60 : 0,
-        duration: 1,
-        immediate: false,
-      });
-    } else {
-      document
-        .getElementById(sectionId)
-        ?.scrollIntoView({ behavior: "smooth" });
-    }
+    scrollTo(`#${sectionId}`, {
+      offset: sectionId === "showcase" ? 60 : 0,
+      duration: 1,
+    });
   };
   return (
     <>

@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { HeroInfoCard, AnimatedCounter } from "../ui/HeroInfoCard";
 import "./Projects.css";
 import { getStatIcon } from "../../utils/icons";
+import { scrollTo } from "../../utils/scroll";
 import { projectsData } from "./projectsData";
 import { projectViews } from "./projectViews";
 import { ProjectCard, ComingSoonCard } from "./ProjectCard";
@@ -116,27 +117,13 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
   const handleViewProject = (project) => {
     setViewingProject(project);
     if (onProjectView) onProjectView(true);
-    setTimeout(() => {
-      if (window.lenis) {
-        window.lenis.scrollTo("#proyecto", { offset: 0, immediate: true });
-      } else {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
-    }, 10);
+    scrollTo("top", { immediate: true, delay: 10 });
   };
 
   const handleBack = () => {
     setViewingProject(null);
     if (onProjectView) onProjectView(false);
-    setTimeout(() => {
-      if (window.lenis) {
-        window.lenis.scrollTo("#proyecto", { offset: -80, duration: 0.8 });
-      } else {
-        document
-          .getElementById("proyecto")
-          ?.scrollIntoView({ behavior: "smooth" });
-      }
-    }, 10);
+    scrollTo("#proyecto", { offset: -80, duration: 0.8, delay: 10 });
   };
 
   // La vista de detalle se resuelve desde el registro (projectViews.js).

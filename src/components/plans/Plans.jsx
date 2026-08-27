@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FileText, ChevronDown } from "lucide-react";
+import { scrollTo } from "../../utils/scroll";
 import "./Plans.css";
 import ProjectCarousel from "./ProjectCarousel";
 import TypologySpecs from "./TypologySpecs";
@@ -117,38 +118,12 @@ export const Plans = ({
 
   // --- Función para hacer scroll automático hacia el visor ---
   const scrollToViewer = () => {
-    setTimeout(() => {
-      if (window.lenis) {
-        window.lenis.scrollTo("#planos-viewer-section", {
-          offset: -80,
-          duration: 0.8,
-        });
-      } else {
-        const element = document.getElementById("planos-viewer-section");
-        if (element) {
-          const y = element.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
-      }
-    }, 50);
+    scrollTo("#planos-viewer-section", { offset: -80, duration: 0.8, delay: 50 });
   };
 
   // --- Función para hacer scroll hacia las especificaciones (terminaciones) ---
   const scrollToSpecs = () => {
-    setTimeout(() => {
-      if (window.lenis) {
-        window.lenis.scrollTo("#botonera-inferior", {
-          offset: -25,
-          duration: 0.8,
-        });
-      } else {
-        const element = document.getElementById("botonera-inferior");
-        if (element) {
-          const y = element.getBoundingClientRect().top + window.scrollY - 100;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
-      }
-    }, 50);
+    scrollTo("#botonera-inferior", { offset: -25, duration: 0.8, delay: 50 });
   };
 
   // --- Función para cambiar de pestaña y hacer scroll ---
