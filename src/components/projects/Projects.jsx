@@ -1,8 +1,7 @@
 import { useState, useEffect, Suspense, lazy } from "react";
 import { ChevronLeft } from "lucide-react";
-import { HeroInfoCard, AnimatedCounter } from "../ui/HeroInfoCard";
+import { HeroInfoCard } from "../ui/HeroInfoCard";
 import "./Projects.css";
-import { getStatIcon } from "../../utils/icons";
 import { scrollTo } from "../../utils/scroll";
 import { projectsData } from "./projectsData";
 import { projectViews, prefetchView } from "./projectViews";
@@ -14,58 +13,6 @@ const StandardProjectView = lazy(() => import("./StandardProjectView"));
 const viewFallback = (
   <div style={{ minHeight: "100vh", backgroundColor: "#0f172a" }} />
 );
-
-
-const ProjectSpecificInfoCard = ({ stats }) => {
-  if (!stats || stats.length === 0) return null;
-
-  return (
-    <div className="hero-info-card">
-      {stats.map((s, i) => (
-        <div key={i} className="info-item">
-          <div className="info-icon-wrapper">{getStatIcon(s.icon)}</div>
-          <div
-            className="info-text-wrapper"
-            style={{ display: "flex", flexDirection: "column" }}
-          >
-            <span
-              className="info-val"
-              style={{
-                fontSize: "1.15rem",
-                fontWeight: "800",
-                textTransform: "uppercase",
-                letterSpacing: "0.5px",
-                marginBottom: "2px",
-                lineHeight: 1.1,
-              }}
-            >
-              {s.label}
-            </span>
-            <span
-              className="info-lab"
-              style={{
-                fontSize: "0.85rem",
-                fontWeight: "500",
-                lineHeight: 1.1,
-              }}
-            >
-              {s.value ? (
-                s.value
-              ) : (
-                <AnimatedCounter
-                  end={s.end || 0}
-                  prefix={s.prefix || ""}
-                  suffix={s.suffix || ""}
-                  delay={1200}
-                />
-              )}
-            </span>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
 
 export const Projects = ({ isViewingProject, onProjectView }) => {
   const [viewingProject, setViewingProject] = useState(null);
@@ -159,14 +106,7 @@ export const Projects = ({ isViewingProject, onProjectView }) => {
       )}
       {viewingProject && (
         <div className="project-info-card-overlay">
-          {viewingProject.heroStats ? (
-            <ProjectSpecificInfoCard
-              stats={viewingProject.heroStats}
-              themeClass={viewingProject.themeClass}
-            />
-          ) : (
-            <HeroInfoCard />
-          )}
+          <HeroInfoCard stats={viewingProject.heroStats} />
         </div>
       )}
       {ViewComponent ? (
