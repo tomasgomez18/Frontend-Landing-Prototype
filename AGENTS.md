@@ -177,3 +177,10 @@ Los datos usan nombres de iconos como strings. **Todos los mapeos viven en `src/
 8. **`#root` tiene `overflow-x: hidden`** — animaciones que se salgan del viewport horizontal quedarán recortadas.
 9. Fuente global: `Inter` (index.html + index.css con `!important`).
 10. Fondo base del body: `#0d2f49`; el CSS por componente define sus propios fondos (ej. `#0f172a` en secciones oscuras).
+
+## 11. Contador de visitas (Netlify Function + Upstash Redis)
+
+- `netlify/functions/visits.mjs` (ruta `/api/visits`): `POST` suma 1 visita con `INCR`; `GET ?key=...` devuelve el total solo con la clave secreta (página HTML para los dueños; JSON si el cliente no acepta HTML).
+- `src/utils/visits.js` (`trackVisit`) se llama desde un `useEffect` de `App.jsx`: solo corre en producción real (no en `npm run dev` ni en deploy previews, que tienen `--` en el hostname) y usa `sessionStorage` para no contar los refresh (F5).
+- Variables de entorno en Netlify (NO van en el repo): `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `VISITS_KEY`.
+- No romper: si Upstash o la función fallan, la web sigue igual (todo va en `try/catch` y el `POST` público nunca revela el número). No agregar redirects catch-all que tapen `/api/visits`.

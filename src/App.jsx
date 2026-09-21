@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Lenis from '@studio-freight/lenis'
 import { Navbar } from './components/navbar/Navbar'
 import { Home } from './components/home/Home'
+import { trackVisit } from './utils/visits'
 
 export const App = () => {
   const [isViewingProject, setIsViewingProject] = useState(false);
@@ -34,6 +35,11 @@ export const App = () => {
       lenis.destroy();
       window.lenis = null;
     };
+  }, []);
+
+  useEffect(() => {
+    // Suma 1 visita por sesión (solo en producción). No afecta la UI.
+    trackVisit();
   }, []);
 
   return (
