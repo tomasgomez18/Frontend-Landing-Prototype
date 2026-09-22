@@ -132,7 +132,7 @@ const projects = [
     category: "",
     info: "",
     img: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1780518970/Casa_en_Cafayate.jpg_rswkmg.jpg",
+      "https://res.cloudinary.com/da1hje3a1/image/upload/v1790104785/Casa_en_Cafayate.jpg_1_vamzp2.jpg",
     ),
   },
   {
