@@ -105,12 +105,7 @@ export const Footer = () => {
               &copy; {currentYear} Molca Desarrolladora. Todos los derechos
               reservados.
             </p>
-            <a
-              target="_blank"
-              href="https://www.instagram.com/nexuscode.desarrollo/"
-              rel="noreferrer"
-              className="footer-developer"
-            >
+            <a target="_blank" rel="noreferrer" className="footer-developer">
               Desarrollo Web by <span>NexusCode</span>
             </a>
           </div>
