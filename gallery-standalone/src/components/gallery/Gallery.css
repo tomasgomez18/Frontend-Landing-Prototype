@@ -1,0 +1,213 @@
+.gallery-section {
+  padding: 120px 0;
+  background-color: #0f3b62; 
+  color: #f8fafc;
+}
+.gallery-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.gallery-header {
+  text-align: center; 
+  margin-bottom: 70px;
+}
+.gallery-tag {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  color: #94a3b8;
+}
+.gallery-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+.gallery-title span {
+  font-weight: 300;
+  color: #94a3b8;
+}
+.gallery-accordion {
+  display: flex;
+  width: 100%;
+  height: 550px;
+  gap: 15px;
+}
+.gallery-accordion-item {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+  filter: brightness(0.3);
+}
+.gallery-accordion-item.active {
+  flex: 6;
+  filter: brightness(1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.gallery-accordion-item > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.gallery-accordion-item.active:hover > img {
+  transform: scale(1.03);
+}
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.gallery-accordion-item.active .gallery-overlay {
+  opacity: 1;
+}
+.gallery-text-content {
+  display: flex;
+  align-items: center;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+  border-left: 2px solid rgba(255, 255, 255, 0.4);
+  padding-left: 15px;
+}
+.gallery-accordion-item.active .gallery-text-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+.gallery-text-content p {
+  color: white;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gallery-project-logo {
+  width: auto;
+  max-width: 120px;
+  max-height: 45px;
+  object-fit: contain;
+  object-position: left bottom;
+  margin-bottom: 15px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s;
+}
+.gallery-accordion-item.active .gallery-project-logo {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Logo de Osadía un poco más chico en la galería */
+.gallery-project-logo.gallery-logo-osadia {
+  max-height: 20px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.lightbox-main-img {
+  max-width: 90vw;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6);
+}
+.close-btn {
+  position: absolute;
+  top: 40px;
+  right: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.close-btn:hover { 
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg) scale(1.1);
+}
+.lightbox-caption {
+  margin-top: 25px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #f8fafc;
+  letter-spacing: 1px;
+}
+.lightbox-watermark {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  max-width: 120px;
+  opacity: 0.4;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .gallery-accordion {
+    height: 700px;
+    flex-direction: column; /* En pantallas pequeñas se apilan verticalmente */
+  }
+  .gallery-accordion-item {
+    flex: 1;
+  }
+  .gallery-accordion-item.active {
+    flex: 5;
+  }
+  .gallery-overlay {
+    padding: 25px;
+  }
+  .close-btn {
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+  }
+}
+@media (max-width: 600px) {
+  .gallery-container {
+    padding: 0 20px;
+  }
+  .lightbox-watermark {
+    bottom: 20px;
+    right: 20px;
+    max-width: 80px;
+  }
+}
+body.lightbox-active .nav-desktop,
+body.lightbox-active .nav-mobile,
+body.lightbox-active .whatsapp-float-btn {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

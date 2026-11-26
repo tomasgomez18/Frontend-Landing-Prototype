@@ -1,6 +1,6 @@
 import { getImageUrl } from "../../../utils/cloudinary";
 
-const OsadiaBrochure = "/pdf/MOLCA-BrochureOSADÍA.pdf";
+const OsadiaBrochure = "/pdf/MOLCA-Desarrollos-Osadia.pdf";
 
 // --- IMÁGENES OSADÍA ---
 

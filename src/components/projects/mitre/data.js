@@ -1,6 +1,6 @@
 import { getImageUrl } from "../../../utils/cloudinary";
 
-const EdificioMitreBrochure = "/pdf/MOLCA_EdificioMitre.pdf";
+const EdificioMitreBrochure = "/pdf/MOLCA-Brochure Mitre.pdf";
 
 // --- LLAMADAS A CLOUDINARY (Edificio Mitre) ---
 const EM1 = getImageUrl(

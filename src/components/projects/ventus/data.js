@@ -1,6 +1,6 @@
 import { getImageUrl } from "../../../utils/cloudinary";
 
-const DuplexVentusBrochure = "/pdf/MOLCA_DuplexVentus.pdf";
+const DuplexVentusBrochure = "/pdf/MOLCA-Desarrollos-Ventus.pdf";
 
 // Logo de tipología compartido con Casas del Río (duplicado a propósito
 // para que cada proyecto sea independiente y no importe de otro).

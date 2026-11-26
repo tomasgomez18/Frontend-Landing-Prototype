@@ -62,7 +62,7 @@ export const Hero = ({
           </div>
           <div className="hero-btns-wrapper">
             <a
-              href="/pdf/MOLCA-Brochure Institucional_2026_.pdf"
+              href="/pdf/MOLCA-Constructora_2026_low.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="detail-brochure-btn"

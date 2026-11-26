@@ -1,5 +1,5 @@
 import getImageUrl from "../../../utils/cloudinary";
-const Gs01Brochure = "/pdf/MOLCA-BrochureGS01.pdf";
+const Gs01Brochure = "/pdf/MOLCA-Desarrollos-GS01.pdf";
 
 // --- IMÁGENES GS01 (temporales, extraídas del brochure) ---
 const GS01_PORTADA = getImageUrl(
